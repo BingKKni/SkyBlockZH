@@ -25,6 +25,8 @@ public final class RenderMixinHarness {
 			check(loader, "net.minecraft.client.gui.GuiGraphicsExtractor", "io/github/bingkkni/skyzh/hook/PriorityText", "mayResolve");
 			check(loader, "net.minecraft.client.renderer.blockentity.AbstractSignRenderer",
 				"io/github/bingkkni/skyzh/text/SignDisplayCache$Owner", "skyzh$displayCache");
+			check(loader, "net.minecraft.client.renderer.entity.EntityRenderer",
+				"io/github/bingkkni/skyzh/hook/NameTag$Extraction", "display");
 			Class<?> sign = Class.forName("net.minecraft.world.level.block.entity.SignText", false, loader);
 			if (!loader.loadClass("io.github.bingkkni.skyzh.text.SignDisplayCache$Owner").isAssignableFrom(sign))
 				throw new AssertionError("SignText instance cache mixin was not applied");

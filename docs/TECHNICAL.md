@@ -221,7 +221,7 @@ explicit references across surfaces, refreshing existing chat and tooltips when 
   completion or exceptions; High restores the custom panel. Wrappers preserve third-party settings, data,
   arguments and return values.
 
-Lunar 26.2 - 26.3 name tags use a vanilla extraction scope: on verified SkyBlock only, temporarily replace
+Lunar 26.1 - 26.3 name tags use a vanilla extraction scope: on verified SkyBlock only, temporarily replace
 its display-state name field while Lunar builds its RETURN-stage cache, restoring the original on completion
 or exception. Entity names and Lunar classes are untouched. Other clients skip this path after a single
 read-only font-bridge probe. Lunar's custom sidebar uses `high` or `force` to translate complete known server
