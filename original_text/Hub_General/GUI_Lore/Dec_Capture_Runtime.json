@@ -1,0 +1,4685 @@
+{
+  "source": "SkyZH_Logs 双机运行时采集",
+  "fetched_at": "2026-12-01",
+  "verified_ingame": true,
+  "lines": [
+    {
+      "id": "dec_lore_fishing_speed_upgrade",
+      "context": "钓鱼技能升级预览：钓鱼速度提升",
+      "raw": "§fGrants §a+§8%1$s➜§a%2$s§f §b☂ Fishing Speed§f.",
+      "text": "Grants +%1$s➜%2$s ☂ Fishing Speed.",
+      "placeholders": [
+        {
+          "token": "%1$s",
+          "type": "number",
+          "example": "28",
+          "desc": "升级前钓鱼速度"
+        },
+        {
+          "token": "%2$s",
+          "type": "number",
+          "example": "29",
+          "desc": "升级后钓鱼速度"
+        }
+      ],
+      "translate": true,
+      "zh": "☂ 钓鱼速度 +%1$s➜%2$s。",
+      "segments": [
+        {
+          "color": "§f",
+          "text": "Grants ",
+          "zh": "",
+          "omit": true,
+          "order": 0
+        },
+        {
+          "color": "§a",
+          "text": "+",
+          "zh": " +",
+          "order": 2
+        },
+        {
+          "color": "§8",
+          "text": "%1$s➜",
+          "zh": "%1$s➜",
+          "order": 3
+        },
+        {
+          "color": "§a",
+          "text": "%2$s",
+          "zh": "%2$s",
+          "order": 4
+        },
+        {
+          "color": "§f",
+          "text": " ",
+          "zh": "",
+          "omit": true,
+          "order": 5
+        },
+        {
+          "color": "§b",
+          "text": "☂ Fishing Speed",
+          "zh": "☂ 钓鱼速度",
+          "order": 1
+        },
+        {
+          "color": "§f",
+          "text": ".",
+          "zh": "。",
+          "order": 6
+        }
+      ],
+      "samples": [
+        [
+          "    §fGrants §a+§828➜§a29§f §b Fishing Speed§f."
+        ]
+      ]
+    },
+    {
+      "id": "dec_lore_trawler_damage_upgrade",
+      "context": "钓鱼技能升级预览：对海洋生物增伤",
+      "raw": "§fDeal §8%1$s➜§a%2$s§f more damage to §3Sea Creatures§f.",
+      "text": "Deal %1$s➜%2$s more damage to Sea Creatures.",
+      "placeholders": [
+        {
+          "token": "%1$s",
+          "type": "number",
+          "example": "112",
+          "desc": "升级前增伤"
+        },
+        {
+          "token": "%2$s",
+          "type": "percentage",
+          "example": "116%",
+          "desc": "升级后增伤"
+        }
+      ],
+      "translate": true,
+      "zh": "对海洋生物造成的伤害提高 %1$s➜%2$s。",
+      "segments": [
+        {
+          "color": "§f",
+          "text": "Deal ",
+          "zh": "对",
+          "order": 0
+        },
+        {
+          "color": "§8",
+          "text": "%1$s➜",
+          "zh": "%1$s➜",
+          "order": 3
+        },
+        {
+          "color": "§a",
+          "text": "%2$s",
+          "zh": "%2$s",
+          "order": 4
+        },
+        {
+          "color": "§f",
+          "text": " more damage to ",
+          "zh": "造成的伤害提高 ",
+          "order": 2
+        },
+        {
+          "color": "§3",
+          "text": "Sea Creatures",
+          "zh": "海洋生物",
+          "order": 1
+        },
+        {
+          "color": "§f",
+          "text": ".",
+          "zh": "。",
+          "order": 5
+        }
+      ],
+      "samples": [
+        [
+          "    §fDeal §8112➜§a116%§f more damage to §3Sea",
+          "    §3Creatures§f."
+        ]
+      ]
+    },
+    {
+      "id": "dec_lore_trawler_damage_flat",
+      "context": "钓鱼技能满级或单级说明：对海洋生物增伤",
+      "raw": "§fDeal §a%1$s§f more damage to §3Sea Creatures§f.",
+      "text": "Deal %1$s more damage to Sea Creatures.",
+      "placeholders": [
+        {
+          "token": "%1$s",
+          "type": "percentage",
+          "example": "200%",
+          "desc": "增伤百分比"
+        }
+      ],
+      "translate": true,
+      "zh": "对海洋生物造成的伤害提高 %1$s。",
+      "segments": [
+        {
+          "color": "§f",
+          "text": "Deal ",
+          "zh": "对",
+          "order": 0
+        },
+        {
+          "color": "§a",
+          "text": "%1$s",
+          "zh": "%1$s",
+          "order": 3
+        },
+        {
+          "color": "§f",
+          "text": " more damage to ",
+          "zh": "造成的伤害提高 ",
+          "order": 2
+        },
+        {
+          "color": "§3",
+          "text": "Sea Creatures",
+          "zh": "海洋生物",
+          "order": 1
+        },
+        {
+          "color": "§f",
+          "text": ".",
+          "zh": "。",
+          "order": 4
+        }
+      ],
+      "samples": [
+        [
+          "    §fDeal §a200%§f more damage to §3Sea",
+          "    §3Creatures§f."
+        ]
+      ]
+    },
+    {
+      "id": "dec_lore_mining_fortune_multiple_ore",
+      "context": "挖矿技能等级说明：提供挖掘时运",
+      "raw": "§fGrants §a+%1$s§f §6☘ Mining Fortune§f, which increases your chance for multiple ore drops.",
+      "text": "Grants +%1$s ☘ Mining Fortune, which increases your chance for multiple ore drops.",
+      "placeholders": [
+        {
+          "token": "%1$s",
+          "type": "number",
+          "example": "4",
+          "desc": "挖掘时运数值"
+        }
+      ],
+      "translate": true,
+      "zh": "获得 +%1$s ☘ 挖掘时运，提高矿石多倍掉落几率。",
+      "segments": [
+        {
+          "color": "§f",
+          "text": "Grants ",
+          "zh": "获得 "
+        },
+        {
+          "color": "§a",
+          "text": "+%1$s",
+          "zh": "+%1$s"
+        },
+        {
+          "color": "§f",
+          "text": " ",
+          "zh": " "
+        },
+        {
+          "color": "§6",
+          "text": "☘ Mining Fortune",
+          "zh": "☘ 挖掘时运"
+        },
+        {
+          "color": "§f",
+          "text": ", which increases your chance for multiple ore drops.",
+          "zh": "，提高矿石多倍掉落几率。"
+        }
+      ],
+      "samples": [
+        [
+          "    §fGrants §a+4§f §6 Mining Fortune§f, which",
+          "    §fincreases your chance for multiple",
+          "    §fore drops."
+        ]
+      ]
+    },
+    {
+      "id": "dec_lore_collect_pelts_upgrade",
+      "context": "饰品升级说明：收集毛皮升级稀有度",
+      "raw": "§7Collect §5%1$s Pelts §7to upgrade this accessory to §9§l%2$s§7.",
+      "text": "Collect %1$s Pelts to upgrade this accessory to %2$s.",
+      "placeholders": [
+        {
+          "token": "%1$s",
+          "type": "number",
+          "example": "100",
+          "desc": "毛皮数量"
+        },
+        {
+          "token": "%2$s",
+          "type": "rarity",
+          "example": "RARE",
+          "desc": "目标稀有度"
+        }
+      ],
+      "translate": true,
+      "zh": "收集 %1$s 毛皮以将此饰品升级至%2$s。",
+      "segments": [
+        {
+          "color": "§7",
+          "text": "Collect ",
+          "zh": "收集 "
+        },
+        {
+          "color": "§5",
+          "text": "%1$s Pelts ",
+          "zh": "%1$s 毛皮"
+        },
+        {
+          "color": "§7",
+          "text": "to upgrade this accessory to ",
+          "zh": "以将此饰品升级至"
+        },
+        {
+          "color": "§9§l",
+          "text": "%2$s",
+          "zh": "%2$s"
+        },
+        {
+          "color": "§7",
+          "text": ".",
+          "zh": "。"
+        }
+      ],
+      "samples": [
+        [
+          "§7Collect §5100 Pelts §7to upgrade this",
+          "§7accessory to §9§lRARE§7."
+        ]
+      ],
+      "currency_refs": [
+        {
+          "text": "Pelts",
+          "zh": "毛皮"
+        }
+      ]
+    },
+    {
+      "id": "dec_lore_incoming_damage_half_max_hp",
+      "context": "减伤技能：单次伤害至少为最大生命值一半时乘以倍率",
+      "raw": "§7If incoming §c Damage §7would hit for at least half of your §c❤ Max Health§7, multiply it by §cx%1$s§7.",
+      "text": "If incoming  Damage would hit for at least half of your ❤ Max Health, multiply it by x%1$s.",
+      "placeholders": [
+        {
+          "token": "%1$s",
+          "type": "number",
+          "example": "0.9",
+          "desc": "伤害倍率"
+        }
+      ],
+      "translate": true,
+      "zh": "若受到的  伤害达到或超过你 ❤ 最大生命值的一半，则将其乘以 x%1$s。",
+      "segments": [
+        {
+          "color": "§7",
+          "text": "If incoming ",
+          "zh": "若受到的 "
+        },
+        {
+          "color": "§c",
+          "text": " Damage ",
+          "zh": " 伤害"
+        },
+        {
+          "color": "§7",
+          "text": "would hit for at least half of your ",
+          "zh": "达到或超过你 "
+        },
+        {
+          "color": "§c",
+          "text": "❤ Max Health",
+          "zh": "❤ 最大生命值"
+        },
+        {
+          "color": "§7",
+          "text": ", multiply it by ",
+          "zh": "的一半，则将其乘以 "
+        },
+        {
+          "color": "§c",
+          "text": "x%1$s",
+          "zh": "x%1$s"
+        },
+        {
+          "color": "§7",
+          "text": ".",
+          "zh": "。"
+        }
+      ],
+      "samples": [
+        [
+          "§7If incoming §c Damage §7would hit for",
+          "§7at least half of your §c Max Health§7,",
+          "§7multiply it by §cx0.9§7."
+        ]
+      ]
+    },
+    {
+      "id": "dec_lore_critter_capturer_desc",
+      "context": "鹰宠物技能 Critter Capturer 说明：提高小动物胶囊捕捉概率",
+      "raw": "§7Your §cCritter Capsules §7are §a%1$s §7more likely to catch §a Critters§7.",
+      "text": "Your Critter Capsules are %1$s more likely to catch  Critters.",
+      "placeholders": [
+        {
+          "token": "%1$s",
+          "type": "percentage",
+          "example": "35%",
+          "desc": "捕捉几率提升"
+        }
+      ],
+      "translate": true,
+      "zh": "你的小动物胶囊捕捉  小动物的几率提高 %1$s。",
+      "segments": [
+        {
+          "color": "§7",
+          "text": "Your ",
+          "zh": "你的",
+          "order": 0
+        },
+        {
+          "color": "§c",
+          "text": "Critter Capsules ",
+          "zh": "小动物胶囊",
+          "order": 1
+        },
+        {
+          "color": "§7",
+          "text": "are ",
+          "zh": "捕捉 ",
+          "order": 2
+        },
+        {
+          "color": "§a",
+          "text": "%1$s ",
+          "zh": "%1$s",
+          "order": 5
+        },
+        {
+          "color": "§7",
+          "text": "more likely to catch ",
+          "zh": "的几率提高 ",
+          "order": 4
+        },
+        {
+          "color": "§a",
+          "text": " Critters",
+          "zh": " 小动物",
+          "order": 3
+        },
+        {
+          "color": "§7",
+          "text": ".",
+          "zh": "。",
+          "order": 6
+        }
+      ],
+      "samples": [
+        [
+          "§7Your §cCritter Capsules §7are §a35% §7more",
+          "§7likely to catch §a Critters§7."
+        ]
+      ]
+    },
+    {
+      "id": "dec_lore_smash_xp_orbs",
+      "context": "经验瓶说明：砸碎获得经验球",
+      "raw": "§7Smash it open to receive §a%1$s XP Orbs§7.",
+      "text": "Smash it open to receive %1$s XP Orbs.",
+      "placeholders": [
+        {
+          "token": "%1$s",
+          "type": "number",
+          "example": "1,500",
+          "desc": "经验球数量"
+        }
+      ],
+      "translate": true,
+      "zh": "砸开即可获得 %1$s 经验球。",
+      "segments": [
+        {
+          "color": "§7",
+          "text": "Smash it open to receive ",
+          "zh": "砸开即可获得 "
+        },
+        {
+          "color": "§a",
+          "text": "%1$s XP Orbs",
+          "zh": "%1$s 经验球"
+        },
+        {
+          "color": "§7",
+          "text": ".",
+          "zh": "。"
+        }
+      ],
+      "samples": [
+        [
+          "§7Smash it open to receive §a1,500 XP",
+          "§aOrbs§7."
+        ]
+      ]
+    },
+    {
+      "id": "dec_lore_swaps_gemstone_colors",
+      "context": "宝石 Divan 头盔皮肤说明：在多种宝石颜色间切换",
+      "raw": "§7Swaps this helmet's skin through §a%1$s §7Gemstone colors!",
+      "text": "Swaps this helmet's skin through %1$s Gemstone colors!",
+      "placeholders": [
+        {
+          "token": "%1$s",
+          "type": "number",
+          "example": "12",
+          "desc": "颜色数量"
+        }
+      ],
+      "translate": true,
+      "zh": "可在 %1$s 种宝石颜色间切换此头盔皮肤!",
+      "segments": [
+        {
+          "color": "§7",
+          "text": "Swaps this helmet's skin through ",
+          "zh": "可在 "
+        },
+        {
+          "color": "§a",
+          "text": "%1$s ",
+          "zh": "%1$s "
+        },
+        {
+          "color": "§7",
+          "text": "Gemstone colors!",
+          "zh": "种宝石颜色间切换此头盔皮肤!"
+        }
+      ],
+      "samples": [
+        [
+          "§7Swaps this helmet's skin through §a12",
+          "§7Gemstone colors!"
+        ]
+      ]
+    },
+    {
+      "id": "dec_lore_mobs_not_inflict_cold",
+      "context": "极冰抗寒效果：怪物攻击时有几率不施加寒冷",
+      "raw": "§7Gain a §a%1$s §7chance for mobs to not inflict §b❄ Cold §7when damaging you.",
+      "text": "Gain a %1$s chance for mobs to not inflict ❄ Cold when damaging you.",
+      "placeholders": [
+        {
+          "token": "%1$s",
+          "type": "percentage",
+          "example": "1%",
+          "desc": "免疫几率"
+        }
+      ],
+      "translate": true,
+      "zh": "受到怪物伤害时，有 %1$s 几率免疫 ❄ 寒冷。",
+      "segments": [
+        {
+          "color": "§7",
+          "text": "Gain a ",
+          "zh": "受到怪物伤害时，有 "
+        },
+        {
+          "color": "§a",
+          "text": "%1$s ",
+          "zh": "%1$s "
+        },
+        {
+          "color": "§7",
+          "text": "chance for mobs to not inflict ",
+          "zh": "几率免疫 "
+        },
+        {
+          "color": "§b",
+          "text": "❄ Cold ",
+          "zh": "❄ 寒冷"
+        },
+        {
+          "color": "§7",
+          "text": "when damaging you.",
+          "zh": "。"
+        }
+      ],
+      "samples": [
+        [
+          "§7Gain a §a1% §7chance for mobs to not",
+          "§7inflict §b❄ Cold §7when damaging you."
+        ]
+      ]
+    },
+    {
+      "id": "dec_lore_combat_stats_glacite_mineshafts",
+      "map_refs": [
+        {
+          "text": "Glacite Mineshafts",
+          "zh": "极冰矿井"
+        }
+      ],
+      "context": "极冰矿井战斗属性加成",
+      "raw": "§7Increases §cCombat Stats §7by §a%1$s §7while in the §bGlacite Mineshafts§7.",
+      "text": "Increases Combat Stats by %1$s while in the Glacite Mineshafts.",
+      "placeholders": [
+        {
+          "token": "%1$s",
+          "type": "percentage",
+          "example": "0.2%",
+          "desc": "加成百分比"
+        }
+      ],
+      "translate": true,
+      "zh": "身处极冰矿井时，战斗属性提高 %1$s。",
+      "segments": [
+        {
+          "color": "§7",
+          "text": "Increases ",
+          "zh": "身处",
+          "order": 0
+        },
+        {
+          "color": "§c",
+          "text": "Combat Stats ",
+          "zh": "战斗属性",
+          "order": 3
+        },
+        {
+          "color": "§7",
+          "text": "by ",
+          "zh": "提高 ",
+          "order": 4
+        },
+        {
+          "color": "§a",
+          "text": "%1$s ",
+          "zh": "%1$s",
+          "order": 5
+        },
+        {
+          "color": "§7",
+          "text": "while in the ",
+          "zh": "时，",
+          "order": 2
+        },
+        {
+          "color": "§b",
+          "text": "Glacite Mineshafts",
+          "zh": "极冰矿井",
+          "order": 1
+        },
+        {
+          "color": "§7",
+          "text": ".",
+          "zh": "。",
+          "order": 6
+        }
+      ],
+      "samples": [
+        [
+          "§7Increases §cCombat Stats §7by §a0.2% §7while",
+          "§7in the §bGlacite Mineshafts§7."
+        ]
+      ]
+    },
+    {
+      "id": "dec_lore_bonus_glacite_powder_corpse",
+      "currency_refs": [
+        {
+          "text": "Glacite Powder",
+          "zh": "极冰粉末"
+        }
+      ],
+      "context": "搜刮冰封尸体额外极冰粉末",
+      "raw": "§7Grants §a+%1$s §7bonus §bGlacite Powder §7when looting a §bFrozen Corpse§7.",
+      "text": "Grants +%1$s bonus Glacite Powder when looting a Frozen Corpse.",
+      "placeholders": [
+        {
+          "token": "%1$s",
+          "type": "number",
+          "example": "10",
+          "desc": "额外粉末数量"
+        }
+      ],
+      "translate": true,
+      "zh": "搜刮冰封尸体时，额外获得 +%1$s 极冰粉末。",
+      "segments": [
+        {
+          "color": "§7",
+          "text": "Grants ",
+          "zh": "搜刮",
+          "order": 0
+        },
+        {
+          "color": "§a",
+          "text": "+%1$s ",
+          "zh": "+%1$s ",
+          "order": 3
+        },
+        {
+          "color": "§7",
+          "text": "bonus ",
+          "zh": "",
+          "omit": true,
+          "order": 4
+        },
+        {
+          "color": "§b",
+          "text": "Glacite Powder ",
+          "zh": "极冰粉末",
+          "order": 5
+        },
+        {
+          "color": "§7",
+          "text": "when looting a ",
+          "zh": "时，额外获得 ",
+          "order": 2
+        },
+        {
+          "color": "§b",
+          "text": "Frozen Corpse",
+          "zh": "冰封尸体",
+          "order": 1
+        },
+        {
+          "color": "§7",
+          "text": ".",
+          "zh": "。",
+          "order": 6
+        }
+      ],
+      "samples": [
+        [
+          "§7Grants §a+10 §7bonus §bGlacite Powder",
+          "§7when looting a §bFrozen Corpse§7."
+        ]
+      ]
+    },
+    {
+      "id": "dec_lore_scavenger_upgrade_item",
+      "context": "黄金赏金等附魔升级物品：武器 Scavenger 等级 +1",
+      "raw": "§7When applied to a weapon, increases its §9Scavenger §7level by §a%1$s§7!",
+      "text": "When applied to a weapon, increases its Scavenger level by %1$s!",
+      "placeholders": [
+        {
+          "token": "%1$s",
+          "type": "number",
+          "example": "1",
+          "desc": "提升等级数"
+        }
+      ],
+      "translate": true,
+      "zh": "应用于武器时，使其 Scavenger 附魔等级 +%1$s!",
+      "segments": [
+        {
+          "color": "§7",
+          "text": "When applied to a weapon, increases its ",
+          "zh": "应用于武器时，使其 "
+        },
+        {
+          "color": "§9",
+          "text": "Scavenger ",
+          "zh": "Scavenger "
+        },
+        {
+          "color": "§7",
+          "text": "level by ",
+          "zh": "附魔等级 +"
+        },
+        {
+          "color": "§a",
+          "text": "%1$s",
+          "zh": "%1$s"
+        },
+        {
+          "color": "§7",
+          "text": "!",
+          "zh": "!"
+        }
+      ],
+      "samples": [
+        [
+          "§7When applied to a weapon, increases",
+          "§7its §9Scavenger §7level by §a1§7!"
+        ]
+      ]
+    },
+    {
+      "id": "dec_lore_sack_leave_uncompacted",
+      "context": "个人压缩器设置：保留收纳袋一定比例容量不压缩",
+      "raw": "§7When enabled, will leave §a%1$s §7of your Sack's capacity uncompacted.",
+      "text": "When enabled, will leave %1$s of your Sack's capacity uncompacted.",
+      "placeholders": [
+        {
+          "token": "%1$s",
+          "type": "percentage",
+          "example": "25%",
+          "desc": "保留比例"
+        }
+      ],
+      "translate": true,
+      "zh": "启用后，将保留收纳袋 %1$s 的容量不进行压缩。",
+      "segments": [
+        {
+          "color": "§7",
+          "text": "When enabled, will leave ",
+          "zh": "启用后，将保留收纳袋 "
+        },
+        {
+          "color": "§a",
+          "text": "%1$s ",
+          "zh": "%1$s "
+        },
+        {
+          "color": "§7",
+          "text": "of your Sack's capacity uncompacted.",
+          "zh": "的容量不进行压缩。"
+        }
+      ],
+      "samples": [
+        [
+          "§7When enabled, will leave §a25% §7of your",
+          "§7Sack's capacity uncompacted."
+        ]
+      ]
+    },
+    {
+      "id": "dec_lore_stonks_bid_intro",
+      "item_refs": [
+        {
+          "text": "Stock of Stonks",
+          "zh": "Stock of Stonks"
+        }
+      ],
+      "currency_refs": [
+        {
+          "text": "Coins",
+          "zh": "硬币"
+        }
+      ],
+      "context": "Stonks 拍卖行说明段落",
+      "raw": "§7Bid against others for §5Stock of Stonks§7! The amount you'll receive depends on your §cplacement§7. The more §6Coins §7you bid, the higher you'll place!",
+      "text": "Bid against others for Stock of Stonks! The amount you'll receive depends on your placement. The more Coins you bid, the higher you'll place!",
+      "placeholders": [],
+      "translate": true,
+      "zh": "与其他玩家竞拍 Stock of Stonks! 你能获得的数量取决于最终排名。出价的硬币越多，排名就越靠前!",
+      "segments": [
+        {
+          "color": "§7",
+          "text": "Bid against others for ",
+          "zh": "与其他玩家竞拍 "
+        },
+        {
+          "color": "§5",
+          "text": "Stock of Stonks",
+          "zh": "Stock of Stonks"
+        },
+        {
+          "color": "§7",
+          "text": "! The amount you'll receive depends on your ",
+          "zh": "! 你能获得的数量取决于最终"
+        },
+        {
+          "color": "§c",
+          "text": "placement",
+          "zh": "排名"
+        },
+        {
+          "color": "§7",
+          "text": ". The more ",
+          "zh": "。出价的"
+        },
+        {
+          "color": "§6",
+          "text": "Coins ",
+          "zh": "硬币"
+        },
+        {
+          "color": "§7",
+          "text": "you bid, the higher you'll place!",
+          "zh": "越多，排名就越靠前!"
+        }
+      ],
+      "samples": [
+        [
+          "§7Bid against others for §5Stock of Stonks§7! The amount",
+          "§7you'll receive depends on your §cplacement§7. The more",
+          "§6Coins §7you bid, the higher you'll place!"
+        ]
+      ]
+    },
+    {
+      "id": "dec_lore_stonks_claim_desc",
+      "context": "Stonks 拍卖行领取界面按钮说明",
+      "raw": "§7Once you have participated in a §dStonks Auction§7, you can claim your items here.",
+      "text": "Once you have participated in a Stonks Auction, you can claim your items here.",
+      "placeholders": [],
+      "translate": true,
+      "zh": "参与 Stonks 拍卖后，可在此处领取你的物品。",
+      "segments": [
+        {
+          "color": "§7",
+          "text": "Once you have participated in a ",
+          "zh": "参与 "
+        },
+        {
+          "color": "§d",
+          "text": "Stonks Auction",
+          "zh": "Stonks 拍卖"
+        },
+        {
+          "color": "§7",
+          "text": ", you can claim your items here.",
+          "zh": "后，可在此处领取你的物品。"
+        }
+      ],
+      "samples": [
+        [
+          "§7Once you have participated in a",
+          "§dStonks Auction§7, you can claim your",
+          "§7items here."
+        ]
+      ]
+    },
+    {
+      "id": "dec_lore_stonks_bid_minimum_explain",
+      "context": "Stonks 出价界面最低出价说明",
+      "raw": "§7You must bid at least this amount to be in the top bidders list! The top bidders list will each win this item once the auction has ended.",
+      "text": "You must bid at least this amount to be in the top bidders list! The top bidders list will each win this item once the auction has ended.",
+      "placeholders": [],
+      "translate": true,
+      "zh": "你至少需要出价此金额才能进入前排竞拍榜! 拍卖结束后，前排竞拍榜中的玩家都将赢得此物品。",
+      "samples": [
+        [
+          "§7You must bid at least this amount to",
+          "§7be in the top bidders list!",
+          "§7The top bidders list will each win this",
+          "§7item once the auction has ended."
+        ]
+      ]
+    },
+    {
+      "id": "dec_lore_skyblock_wide_limit",
+      "context": "全服限购商品的限量说明",
+      "raw": "§cThis item has a SkyBlock-wide limit of %1$s units every %2$s.",
+      "text": "This item has a SkyBlock-wide limit of %1$s units every %2$s.",
+      "placeholders": [
+        {
+          "token": "%1$s",
+          "type": "number",
+          "example": "5,000",
+          "desc": "全服限量"
+        },
+        {
+          "token": "%2$s",
+          "type": "duration",
+          "example": "4h",
+          "desc": "刷新周期"
+        }
+      ],
+      "translate": true,
+      "zh": "此物品在 SkyBlock 全服每 %2$s 限量供应 %1$s 份。",
+      "samples": [
+        [
+          "§cThis item has a SkyBlock-wide limit of",
+          "§c5,000 units every 4h."
+        ]
+      ]
+    },
+    {
+      "id": "dec_lore_gemstone_slot_locked_apply",
+      "context": "宝石打磨机未解锁槽位说明",
+      "raw": "§7This slot is locked! Purchasing this slot allows you to apply a §a%1$s %2$s Gemstone §7to it!",
+      "text": "This slot is locked! Purchasing this slot allows you to apply a %1$s %2$s Gemstone to it!",
+      "placeholders": [
+        {
+          "token": "%1$s",
+          "type": "icon",
+          "example": "☘",
+          "desc": "宝石图标"
+        },
+        {
+          "token": "%2$s",
+          "type": "gemstone_kind",
+          "example": "Jade",
+          "desc": "宝石种类"
+        }
+      ],
+      "translate": true,
+      "zh": "此槽位尚未解锁! 购买此槽位后即可为其镶嵌一颗 %1$s %2$s 宝石!",
+      "segments": [
+        {
+          "color": "§7",
+          "text": "This slot is locked! Purchasing this slot allows you to apply a ",
+          "zh": "此槽位尚未解锁! 购买此槽位后即可为其镶嵌一颗 "
+        },
+        {
+          "color": "§a",
+          "text": "%1$s %2$s Gemstone ",
+          "zh": "%1$s %2$s 宝石"
+        },
+        {
+          "color": "§7",
+          "text": "to it!",
+          "zh": "!"
+        }
+      ],
+      "samples": [
+        [
+          "§7This slot is locked! Purchasing this",
+          "§7slot allows you to apply a §a Jade",
+          "§aGemstone §7to it!"
+        ]
+      ]
+    },
+    {
+      "id": "dec_lore_ironman_no_bazaar",
+      "item_refs": [
+        {
+          "text": "Booster Cookies",
+          "zh": "增益曲奇"
+        }
+      ],
+      "context": "铁人档案说明：除增益曲奇外不能使用集市",
+      "raw": "§7While on an §f♲ Ironman §7profile, you cannot use the §6Bazaar §7other than for buying §6Booster Cookies§7!",
+      "text": "While on an ♲ Ironman profile, you cannot use the Bazaar other than for buying Booster Cookies!",
+      "placeholders": [],
+      "translate": true,
+      "zh": "处于 ♲ 铁人档案时，除购买增益曲奇外，你无法使用集市!",
+      "segments": [
+        {
+          "color": "§7",
+          "text": "While on an ",
+          "zh": "处于 ",
+          "order": 0
+        },
+        {
+          "color": "§f",
+          "text": "♲ Ironman ",
+          "zh": "♲ 铁人",
+          "order": 1
+        },
+        {
+          "color": "§7",
+          "text": "profile, you cannot use the ",
+          "zh": "档案时，除购买",
+          "order": 2
+        },
+        {
+          "color": "§6",
+          "text": "Bazaar ",
+          "zh": "集市",
+          "order": 5
+        },
+        {
+          "color": "§7",
+          "text": "other than for buying ",
+          "zh": "外，你无法使用",
+          "order": 4
+        },
+        {
+          "color": "§6",
+          "text": "Booster Cookies",
+          "zh": "增益曲奇",
+          "order": 3
+        },
+        {
+          "color": "§7",
+          "text": "!",
+          "zh": "!",
+          "order": 6
+        }
+      ],
+      "samples": [
+        [
+          "§7While on an §f♲ Ironman §7profile, you",
+          "§7cannot use the §6Bazaar §7other than",
+          "§7for buying §6Booster Cookies§7!"
+        ]
+      ]
+    },
+    {
+      "id": "dec_lore_ironman_no_ah",
+      "context": "铁人档案说明：除外观外不能使用拍卖行",
+      "raw": "§7While on an §f♲ Ironman §7profile, you cannot use the §6Auction House §7other than buying §dcosmetics§7!",
+      "text": "While on an ♲ Ironman profile, you cannot use the Auction House other than buying cosmetics!",
+      "placeholders": [],
+      "translate": true,
+      "zh": "处于 ♲ 铁人档案时，除购买外观外，你无法使用拍卖行!",
+      "segments": [
+        {
+          "color": "§7",
+          "text": "While on an ",
+          "zh": "处于 ",
+          "order": 0
+        },
+        {
+          "color": "§f",
+          "text": "♲ Ironman ",
+          "zh": "♲ 铁人",
+          "order": 1
+        },
+        {
+          "color": "§7",
+          "text": "profile, you cannot use the ",
+          "zh": "档案时，除购买",
+          "order": 2
+        },
+        {
+          "color": "§6",
+          "text": "Auction House ",
+          "zh": "拍卖行",
+          "order": 5
+        },
+        {
+          "color": "§7",
+          "text": "other than buying ",
+          "zh": "外，你无法使用",
+          "order": 4
+        },
+        {
+          "color": "§d",
+          "text": "cosmetics",
+          "zh": "外观",
+          "order": 3
+        },
+        {
+          "color": "§7",
+          "text": "!",
+          "zh": "!",
+          "order": 6
+        }
+      ],
+      "samples": [
+        [
+          "§7While on an §f♲ Ironman §7profile, you",
+          "§7cannot use the §6Auction House §7other",
+          "§7than buying §dcosmetics§7!"
+        ]
+      ]
+    },
+    {
+      "id": "dec_lore_island_npc_spooky",
+      "context": "岛屿 NPC 菜单 Fear Mongerer 说明",
+      "raw": "§7Purchase §6spooky items §7with §5Candy§7!",
+      "text": "Purchase spooky items with Candy!",
+      "placeholders": [],
+      "translate": true,
+      "zh": "使用糖果购买惊魂物品!",
+      "segments": [
+        {
+          "color": "§7",
+          "text": "Purchase ",
+          "zh": "使用",
+          "order": 0
+        },
+        {
+          "color": "§6",
+          "text": "spooky items ",
+          "zh": "惊魂物品",
+          "order": 3
+        },
+        {
+          "color": "§7",
+          "text": "with ",
+          "zh": "购买",
+          "order": 2
+        },
+        {
+          "color": "§5",
+          "text": "Candy",
+          "zh": "糖果",
+          "order": 1
+        },
+        {
+          "color": "§7",
+          "text": "!",
+          "zh": "!",
+          "order": 4
+        }
+      ],
+      "samples": [
+        [
+          "§7Purchase §6spooky items §7with §5Candy§7!"
+        ]
+      ]
+    },
+    {
+      "id": "dec_lore_island_npc_event_active_colored",
+      "context": "岛屿 NPC 菜单活动期间刷新提示（带活动名高亮）",
+      "raw": "§cSpawns when the §6%1$s §cevent is active!",
+      "text": "Spawns when the %1$s event is active!",
+      "placeholders": [
+        {
+          "token": "%1$s",
+          "type": "category_name",
+          "example": "Spooky Festival",
+          "desc": "限时活动名"
+        }
+      ],
+      "translate": true,
+      "zh": "在%1$s活动期间出现!",
+      "segments": [
+        {
+          "color": "§c",
+          "text": "Spawns when the ",
+          "zh": "在"
+        },
+        {
+          "color": "§6",
+          "text": "%1$s ",
+          "zh": "%1$s"
+        },
+        {
+          "color": "§c",
+          "text": "event is active!",
+          "zh": "活动期间出现!"
+        }
+      ],
+      "samples": [
+        [
+          "§cSpawns when the §6Spooky Festival",
+          "§cevent is active!"
+        ],
+        [
+          "§cSpawns when the §dNew Year",
+          "§dCelebration §cevent is active!"
+        ],
+        [
+          "§cSpawns when the §dHoppity's Hunt",
+          "§cevent is active!"
+        ],
+        [
+          "§cSpawns when the §aTraveling Zoo",
+          "§cevent is active!"
+        ]
+      ]
+    },
+    {
+      "id": "dec_lore_island_npc_season_of_jerry",
+      "context": "岛屿 NPC 菜单 Einary 活动提示（单色）",
+      "raw": "§cSpawns when the Season of Jerry event is active!",
+      "text": "Spawns when the Season of Jerry event is active!",
+      "placeholders": [],
+      "translate": true,
+      "zh": "在 Jerry 的季节活动期间出现!",
+      "samples": [
+        [
+          "§cSpawns when the Season of Jerry",
+          "§cevent is active!"
+        ]
+      ]
+    },
+    {
+      "id": "dec_lore_island_npc_hoppity",
+      "context": "岛屿 NPC 菜单 Hoppity 说明",
+      "raw": "§7Purchase §aChocolate Rabbits §7for your §6Chocolate Factory§7!",
+      "text": "Purchase Chocolate Rabbits for your Chocolate Factory!",
+      "placeholders": [],
+      "translate": true,
+      "zh": "为你的巧克力工厂购买巧克力兔!",
+      "segments": [
+        {
+          "color": "§7",
+          "text": "Purchase ",
+          "zh": "为你的",
+          "order": 0
+        },
+        {
+          "color": "§a",
+          "text": "Chocolate Rabbits ",
+          "zh": "巧克力兔",
+          "order": 3
+        },
+        {
+          "color": "§7",
+          "text": "for your ",
+          "zh": "购买",
+          "order": 2
+        },
+        {
+          "color": "§6",
+          "text": "Chocolate Factory",
+          "zh": "巧克力工厂",
+          "order": 1
+        },
+        {
+          "color": "§7",
+          "text": "!",
+          "zh": "!",
+          "order": 4
+        }
+      ],
+      "samples": [
+        [
+          "§7Purchase §aChocolate Rabbits §7for",
+          "§7your §6Chocolate Factory§7!"
+        ]
+      ]
+    },
+    {
+      "id": "dec_lore_island_npc_jacob",
+      "item_refs": [
+        {
+          "text": "Jacob's Tickets",
+          "zh": "Jacob 的票券"
+        }
+      ],
+      "context": "岛屿 NPC 菜单 Jacob 说明",
+      "raw": "§7Organizes §aFarming Contests§7, which reward §aJacob's Tickets§7.",
+      "text": "Organizes Farming Contests, which reward Jacob's Tickets.",
+      "placeholders": [],
+      "translate": true,
+      "zh": "举办农业竞赛，奖励 Jacob 的票券。",
+      "segments": [
+        {
+          "color": "§7",
+          "text": "Organizes ",
+          "zh": "举办"
+        },
+        {
+          "color": "§a",
+          "text": "Farming Contests",
+          "zh": "农业竞赛"
+        },
+        {
+          "color": "§7",
+          "text": ", which reward ",
+          "zh": "，奖励 "
+        },
+        {
+          "color": "§a",
+          "text": "Jacob's Tickets",
+          "zh": "Jacob 的票券"
+        },
+        {
+          "color": "§7",
+          "text": ".",
+          "zh": "。"
+        }
+      ],
+      "samples": [
+        [
+          "§7Organizes §aFarming Contests§7, which",
+          "§7reward §aJacob's Tickets§7."
+        ]
+      ]
+    },
+    {
+      "id": "dec_lore_island_npc_anita",
+      "item_refs": [
+        {
+          "text": "Jacob's Tickets",
+          "zh": "Jacob 的票券"
+        }
+      ],
+      "context": "岛屿 NPC 菜单 Anita 说明",
+      "raw": "§7Sells several unique items in exchange for §aJacob's Tickets§7.",
+      "text": "Sells several unique items in exchange for Jacob's Tickets.",
+      "placeholders": [],
+      "translate": true,
+      "zh": "出售多种独特物品，可使用 Jacob 的票券兑换。",
+      "segments": [
+        {
+          "color": "§7",
+          "text": "Sells several unique items in exchange for ",
+          "zh": "出售多种独特物品，可使用 "
+        },
+        {
+          "color": "§a",
+          "text": "Jacob's Tickets",
+          "zh": "Jacob 的票券"
+        },
+        {
+          "color": "§7",
+          "text": ".",
+          "zh": "兑换。"
+        }
+      ],
+      "samples": [
+        [
+          "§7Sells several unique items in",
+          "§7exchange for §aJacob's Tickets§7."
+        ]
+      ]
+    },
+    {
+      "id": "dec_lore_island_npc_jacobus",
+      "context": "岛屿 NPC 菜单 Jacobus 说明",
+      "raw": "§7Upgrades your §aAccessory Bag§7.",
+      "text": "Upgrades your Accessory Bag.",
+      "placeholders": [],
+      "translate": true,
+      "zh": "升级你的饰品袋。",
+      "segments": [
+        {
+          "color": "§7",
+          "text": "Upgrades your ",
+          "zh": "升级你的"
+        },
+        {
+          "color": "§a",
+          "text": "Accessory Bag",
+          "zh": "饰品袋"
+        },
+        {
+          "color": "§7",
+          "text": ".",
+          "zh": "。"
+        }
+      ],
+      "samples": [
+        [
+          "§7Upgrades your §aAccessory Bag§7."
+        ]
+      ]
+    },
+    {
+      "id": "dec_lore_island_npc_bea",
+      "context": "岛屿 NPC 菜单 Bea 说明",
+      "raw": "§7Seller of various types of §aBees§7.",
+      "text": "Seller of various types of Bees.",
+      "placeholders": [],
+      "translate": true,
+      "zh": "出售各种类型的蜜蜂。",
+      "segments": [
+        {
+          "color": "§7",
+          "text": "Seller of various types of ",
+          "zh": "出售各种类型的"
+        },
+        {
+          "color": "§a",
+          "text": "Bees",
+          "zh": "蜜蜂"
+        },
+        {
+          "color": "§7",
+          "text": ".",
+          "zh": "。"
+        }
+      ],
+      "samples": [
+        [
+          "§7Seller of various types of §aBees§7."
+        ]
+      ]
+    },
+    {
+      "id": "dec_lore_island_npc_kat",
+      "context": "岛屿 NPC 菜单 Kat 说明",
+      "raw": "§bKat §7is a pet sitter. For a price, she will keep your pets and increase their rarity.",
+      "text": "Kat is a pet sitter. For a price, she will keep your pets and increase their rarity.",
+      "placeholders": [],
+      "translate": true,
+      "zh": "Kat 是一名宠物保姆。支付一定费用后，她可以照看你的宠物并提升其稀有度。",
+      "segments": [
+        {
+          "color": "§b",
+          "text": "Kat ",
+          "zh": "Kat "
+        },
+        {
+          "color": "§7",
+          "text": "is a pet sitter. For a price, she will keep your pets and increase their rarity.",
+          "zh": "是一名宠物保姆。支付一定费用后，她可以照看你的宠物并提升其稀有度。"
+        }
+      ],
+      "samples": [
+        [
+          "§bKat §7is a pet sitter. For a price, she",
+          "§7will keep your pets and increase",
+          "§7their rarity."
+        ]
+      ]
+    },
+    {
+      "id": "dec_lore_island_npc_maxwell",
+      "context": "岛屿 NPC 菜单 Maxwell 说明",
+      "raw": "§7Apply §aPowers §7to your Accessories through the Accessory Power of §6Thaumaturgy§7.",
+      "text": "Apply Powers to your Accessories through the Accessory Power of Thaumaturgy.",
+      "placeholders": [],
+      "translate": true,
+      "zh": "借助神秘学的饰品之力，为你的饰品赋予能力。",
+      "segments": [
+        {
+          "color": "§7",
+          "text": "Apply ",
+          "zh": "借助",
+          "order": 0
+        },
+        {
+          "color": "§a",
+          "text": "Powers ",
+          "zh": "能力",
+          "order": 3
+        },
+        {
+          "color": "§7",
+          "text": "to your Accessories through the Accessory Power of ",
+          "zh": "的饰品之力，为你的饰品赋予",
+          "order": 2
+        },
+        {
+          "color": "§6",
+          "text": "Thaumaturgy",
+          "zh": "神秘学",
+          "order": 1
+        },
+        {
+          "color": "§7",
+          "text": ".",
+          "zh": "。",
+          "order": 4
+        }
+      ],
+      "samples": [
+        [
+          "§7Apply §aPowers §7to your Accessories",
+          "§7through the Accessory Power of",
+          "§6Thaumaturgy§7."
+        ]
+      ]
+    },
+    {
+      "id": "dec_lore_island_npc_banker",
+      "currency_refs": [
+        {
+          "text": "coins",
+          "zh": "硬币"
+        }
+      ],
+      "context": "岛屿 NPC 菜单 Banker 说明",
+      "raw": "§7The Banker safely stores your §6coins §7and even will grant you interest!",
+      "text": "The Banker safely stores your coins and even will grant you interest!",
+      "placeholders": [],
+      "translate": true,
+      "zh": "银行家会安全保管你的硬币，还会发放利息!",
+      "segments": [
+        {
+          "color": "§7",
+          "text": "The Banker safely stores your ",
+          "zh": "银行家会安全保管你的"
+        },
+        {
+          "color": "§6",
+          "text": "coins ",
+          "zh": "硬币"
+        },
+        {
+          "color": "§7",
+          "text": "and even will grant you interest!",
+          "zh": "，还会发放利息!"
+        }
+      ],
+      "samples": [
+        [
+          "§7The Banker safely stores your",
+          "§6coins §7and even will grant you",
+          "§7interest!"
+        ]
+      ]
+    },
+    {
+      "id": "dec_lore_island_npc_zog",
+      "context": "岛屿 NPC 菜单 Zog 说明",
+      "raw": "§7He may not have a great name, but he sells good §aPet Items§7!",
+      "text": "He may not have a great name, but he sells good Pet Items!",
+      "placeholders": [],
+      "translate": true,
+      "zh": "虽然他的名字不太好听，但他卖的宠物道具确实不错!",
+      "segments": [
+        {
+          "color": "§7",
+          "text": "He may not have a great name, but he sells good ",
+          "zh": "虽然他的名字不太好听，但他卖的"
+        },
+        {
+          "color": "§a",
+          "text": "Pet Items",
+          "zh": "宠物道具"
+        },
+        {
+          "color": "§7",
+          "text": "!",
+          "zh": "确实不错!"
+        }
+      ],
+      "samples": [
+        [
+          "§7He may not have a great name, but",
+          "§7he sells good §aPet Items§7!"
+        ]
+      ]
+    },
+    {
+      "id": "dec_lore_island_npc_george",
+      "context": "岛屿 NPC 菜单 George 说明",
+      "raw": "§7George loves pets so much he will buy them from you!",
+      "text": "George loves pets so much he will buy them from you!",
+      "placeholders": [],
+      "translate": true,
+      "zh": "George 非常喜欢宠物，甚至愿意花钱从你这里收购!",
+      "samples": [
+        [
+          "§7George loves pets so much he will",
+          "§7buy them from you!"
+        ]
+      ]
+    },
+    {
+      "id": "dec_lore_island_npc_oringo",
+      "context": "岛屿 NPC 菜单 Oringo 说明",
+      "raw": "§7Rarely visits your island to sell exotic pets!",
+      "text": "Rarely visits your island to sell exotic pets!",
+      "placeholders": [],
+      "translate": true,
+      "zh": "偶尔会造访你的岛屿，出售珍奇宠物!",
+      "samples": [
+        [
+          "§7Rarely visits your island to sell",
+          "§7exotic pets!"
+        ]
+      ]
+    },
+    {
+      "id": "dec_lore_island_npc_melody",
+      "context": "岛屿 NPC 菜单 Melody 说明",
+      "raw": "§7Add some culture to your island with some classic melodies.",
+      "text": "Add some culture to your island with some classic melodies.",
+      "placeholders": [],
+      "translate": true,
+      "zh": "用经典旋律为你的岛屿增添几分艺术气息。",
+      "samples": [
+        [
+          "§7Add some culture to your island with",
+          "§7some classic melodies."
+        ]
+      ]
+    },
+    {
+      "id": "dec_lore_island_npc_baker",
+      "context": "岛屿 NPC 菜单 Baker 说明",
+      "raw": "§7Celebrate the SkyBlock New Year with a cake!",
+      "text": "Celebrate the SkyBlock New Year with a cake!",
+      "placeholders": [],
+      "translate": true,
+      "zh": "用一块蛋糕庆祝 SkyBlock 新年!",
+      "samples": [
+        [
+          "§7Celebrate the SkyBlock New Year with",
+          "§7a cake!"
+        ]
+      ]
+    },
+    {
+      "id": "dec_lore_island_npc_bazaar_cookies",
+      "item_refs": [
+        {
+          "text": "Booster Cookies",
+          "zh": "增益曲奇"
+        }
+      ],
+      "context": "岛屿 NPC 菜单 Bazaar 说明",
+      "raw": "§7Purchase Booster Cookies from the Bazaar!",
+      "text": "Purchase Booster Cookies from the Bazaar!",
+      "placeholders": [],
+      "translate": true,
+      "zh": "在集市购买增益曲奇!",
+      "samples": [
+        [
+          "§7Purchase Booster Cookies from the",
+          "§7Bazaar!"
+        ]
+      ]
+    },
+    {
+      "id": "dec_lore_island_npc_einary",
+      "context": "岛屿 NPC 菜单 Einary 说明",
+      "raw": "§7East, West, North(stars) best!",
+      "text": "East, West, North(stars) best!",
+      "placeholders": [],
+      "translate": true,
+      "zh": "金窝银窝，不如北极星最棒!",
+      "samples": [
+        [
+          "§7East, West, North(stars) best!"
+        ]
+      ]
+    },
+    {
+      "id": "dec_lore_island_npc_plumber_joe",
+      "context": "岛屿 NPC 菜单 Plumber Joe 说明",
+      "raw": "§7Plumber Joe can fix all of the water issues on your island!",
+      "text": "Plumber Joe can fix all of the water issues on your island!",
+      "placeholders": [],
+      "translate": true,
+      "zh": "水管工 Joe 能帮你解决岛上所有的积水难题!",
+      "samples": [
+        [
+          "§7Plumber Joe can fix all of the water",
+          "§7issues on your island!"
+        ]
+      ]
+    },
+    {
+      "id": "dec_lore_island_npc_malik",
+      "context": "岛屿 NPC 菜单 Malik 说明",
+      "raw": "§7The essence is lost.",
+      "text": "The essence is lost.",
+      "placeholders": [],
+      "translate": true,
+      "zh": "精华已失落。",
+      "samples": [
+        [
+          "§7The essence is lost."
+        ]
+      ]
+    },
+    {
+      "id": "dec_lore_safari_eagle_pet_start",
+      "map_refs": [
+        {
+          "text": "Critter Safari",
+          "zh": "小动物游猎"
+        }
+      ],
+      "context": "游猎精华商店：开局携带鹰宠物升级",
+      "raw": "§7Start the §2Critter Safari§7 with a §8%1$s➜§a§l%2$s§7 §eEagle Pet§7, which has perks to help you out while on the hunt!",
+      "text": "Start the Critter Safari with a %1$s➜%2$s Eagle Pet, which has perks to help you out while on the hunt!",
+      "placeholders": [
+        {
+          "token": "%1$s",
+          "type": "rarity",
+          "example": "COMMON",
+          "desc": "升级前稀有度"
+        },
+        {
+          "token": "%2$s",
+          "type": "rarity",
+          "example": "UNCOMMON",
+          "desc": "升级后稀有度"
+        }
+      ],
+      "translate": true,
+      "zh": "进入小动物游猎时初始携带一只%1$s➜%2$s鹰宠物，它的技能会在狩猎途中助你一臂之力!",
+      "segments": [
+        {
+          "color": "§7",
+          "text": "Start the ",
+          "zh": "进入"
+        },
+        {
+          "color": "§2",
+          "text": "Critter Safari",
+          "zh": "小动物游猎"
+        },
+        {
+          "color": "§7",
+          "text": " with a ",
+          "zh": "时初始携带一只"
+        },
+        {
+          "color": "§8",
+          "text": "%1$s➜",
+          "zh": "%1$s➜"
+        },
+        {
+          "color": "§a§l",
+          "text": "%2$s",
+          "zh": "%2$s"
+        },
+        {
+          "color": "§7",
+          "text": " ",
+          "zh": ""
+        },
+        {
+          "color": "§e",
+          "text": "Eagle Pet",
+          "zh": "鹰宠物"
+        },
+        {
+          "color": "§7",
+          "text": ", which has perks to help you out while on the hunt!",
+          "zh": "，它的技能会在狩猎途中助你一臂之力!"
+        }
+      ],
+      "samples": [
+        [
+          "§7Start the §2Critter Safari§7 with a",
+          "§8COMMON➜§a§lUNCOMMON§7 §eEagle Pet§7, which",
+          "§7has perks to help you out while on",
+          "§7the hunt!"
+        ]
+      ]
+    },
+    {
+      "id": "dec_lore_safari_menu_disabled",
+      "map_refs": [
+        {
+          "text": "Critter Safari",
+          "zh": "小动物游猎"
+        }
+      ],
+      "context": "游猎模式中禁用菜单提示",
+      "raw": "§cThis menu is disabled in the §2Critter Safari§c!",
+      "text": "This menu is disabled in the Critter Safari!",
+      "placeholders": [],
+      "translate": true,
+      "zh": "此菜单在小动物游猎中已禁用!",
+      "segments": [
+        {
+          "color": "§c",
+          "text": "This menu is disabled in the ",
+          "zh": "此菜单在"
+        },
+        {
+          "color": "§2",
+          "text": "Critter Safari",
+          "zh": "小动物游猎"
+        },
+        {
+          "color": "§c",
+          "text": "!",
+          "zh": "中已禁用!"
+        }
+      ],
+      "samples": [
+        [
+          "§cThis menu is disabled in the §2Critter",
+          "§2Safari§c!"
+        ]
+      ]
+    },
+    {
+      "id": "dec_lore_safari_capsules_faster",
+      "context": "游猎精华商店：小动物胶囊捕捉速度提升",
+      "raw": "§7Your §cCritter Capsules§7 catch §a Critters§7 §8%1$s➜§a%2$s§7 faster.",
+      "text": "Your Critter Capsules catch  Critters %1$s➜%2$s faster.",
+      "placeholders": [
+        {
+          "token": "%1$s",
+          "type": "percentage",
+          "example": "5%",
+          "desc": "升级前加速"
+        },
+        {
+          "token": "%2$s",
+          "type": "percentage",
+          "example": "10%",
+          "desc": "升级后加速"
+        }
+      ],
+      "translate": true,
+      "zh": "小动物胶囊捕捉  小动物的速度提高 %1$s➜%2$s。",
+      "segments": [
+        {
+          "color": "§7",
+          "text": "Your ",
+          "zh": "的速度提高 ",
+          "order": 3
+        },
+        {
+          "color": "§c",
+          "text": "Critter Capsules",
+          "zh": "小动物胶囊",
+          "order": 0
+        },
+        {
+          "color": "§7",
+          "text": " catch ",
+          "zh": "捕捉 ",
+          "order": 1
+        },
+        {
+          "color": "§a",
+          "text": " Critters",
+          "zh": " 小动物",
+          "order": 2
+        },
+        {
+          "color": "§7",
+          "text": " ",
+          "zh": "",
+          "omit": true,
+          "order": 7
+        },
+        {
+          "color": "§8",
+          "text": "%1$s➜",
+          "zh": "%1$s➜",
+          "order": 4
+        },
+        {
+          "color": "§a",
+          "text": "%2$s",
+          "zh": "%2$s",
+          "order": 5
+        },
+        {
+          "color": "§7",
+          "text": " faster.",
+          "zh": "。",
+          "order": 6
+        }
+      ],
+      "samples": [
+        [
+          "§7Your §cCritter Capsules§7 catch §a",
+          "§aCritters§7 §85%➜§a10%§7 faster."
+        ]
+      ]
+    },
+    {
+      "id": "dec_lore_safari_respiration_upgrade",
+      "map_refs": [
+        {
+          "text": "Critter Safari",
+          "zh": "小动物游猎"
+        }
+      ],
+      "context": "游猎精华商店：小动物游猎内水下呼吸加成",
+      "raw": "§7Grants §a+§8%1$s➜§a%2$s§7 §3 Respiration§7 while in the §2Critter Safari§7.",
+      "text": "Grants +%1$s➜%2$s  Respiration while in the Critter Safari.",
+      "placeholders": [
+        {
+          "token": "%1$s",
+          "type": "number",
+          "example": "2",
+          "desc": "升级前水下呼吸"
+        },
+        {
+          "token": "%2$s",
+          "type": "number",
+          "example": "4",
+          "desc": "升级后水下呼吸"
+        }
+      ],
+      "translate": true,
+      "zh": "身处小动物游猎时， 水下呼吸 +%1$s➜%2$s。",
+      "segments": [
+        {
+          "color": "§7",
+          "text": "Grants ",
+          "zh": "身处",
+          "order": 0
+        },
+        {
+          "color": "§a",
+          "text": "+",
+          "zh": " +",
+          "order": 4
+        },
+        {
+          "color": "§8",
+          "text": "%1$s➜",
+          "zh": "%1$s➜",
+          "order": 5
+        },
+        {
+          "color": "§a",
+          "text": "%2$s",
+          "zh": "%2$s",
+          "order": 6
+        },
+        {
+          "color": "§7",
+          "text": " ",
+          "zh": "",
+          "omit": true,
+          "order": 7
+        },
+        {
+          "color": "§3",
+          "text": " Respiration",
+          "zh": " 水下呼吸",
+          "order": 3
+        },
+        {
+          "color": "§7",
+          "text": " while in the ",
+          "zh": "时，",
+          "order": 2
+        },
+        {
+          "color": "§2",
+          "text": "Critter Safari",
+          "zh": "小动物游猎",
+          "order": 1
+        },
+        {
+          "color": "§7",
+          "text": ".",
+          "zh": "。",
+          "order": 8
+        }
+      ],
+      "samples": [
+        [
+          "§7Grants §a+§82➜§a4§7 §3 Respiration§7 while in",
+          "§7the §2Critter Safari§7."
+        ]
+      ]
+    },
+    {
+      "id": "dec_lore_safari_cold_res_upgrade",
+      "map_refs": [
+        {
+          "text": "Critter Safari",
+          "zh": "小动物游猎"
+        }
+      ],
+      "context": "游猎精华商店：小动物游猎内抗寒加成",
+      "raw": "§7Grants §a+§8%1$s➜§a%2$s§7 §b❄ Cold Resistance §7while in the §2Critter Safari§7.",
+      "text": "Grants +%1$s➜%2$s ❄ Cold Resistance while in the Critter Safari.",
+      "placeholders": [
+        {
+          "token": "%1$s",
+          "type": "number",
+          "example": "2.5",
+          "desc": "升级前抗寒"
+        },
+        {
+          "token": "%2$s",
+          "type": "number",
+          "example": "5",
+          "desc": "升级后抗寒"
+        }
+      ],
+      "translate": true,
+      "zh": "身处小动物游猎时，❄ 抗寒 +%1$s➜%2$s。",
+      "segments": [
+        {
+          "color": "§7",
+          "text": "Grants ",
+          "zh": "身处",
+          "order": 0
+        },
+        {
+          "color": "§a",
+          "text": "+",
+          "zh": " +",
+          "order": 4
+        },
+        {
+          "color": "§8",
+          "text": "%1$s➜",
+          "zh": "%1$s➜",
+          "order": 5
+        },
+        {
+          "color": "§a",
+          "text": "%2$s",
+          "zh": "%2$s",
+          "order": 6
+        },
+        {
+          "color": "§7",
+          "text": " ",
+          "zh": "",
+          "omit": true,
+          "order": 7
+        },
+        {
+          "color": "§b",
+          "text": "❄ Cold Resistance ",
+          "zh": "❄ 抗寒",
+          "order": 3
+        },
+        {
+          "color": "§7",
+          "text": "while in the ",
+          "zh": "时，",
+          "order": 2
+        },
+        {
+          "color": "§2",
+          "text": "Critter Safari",
+          "zh": "小动物游猎",
+          "order": 1
+        },
+        {
+          "color": "§7",
+          "text": ".",
+          "zh": "。",
+          "order": 8
+        }
+      ],
+      "samples": [
+        [
+          "§7Grants §a+§82.5➜§a5§7 §b Cold Resistance",
+          "§7while in the §2Critter Safari§7."
+        ]
+      ]
+    },
+    {
+      "id": "dec_lore_safari_floor_drops_upgrade",
+      "map_refs": [
+        {
+          "text": "Critter Safari",
+          "zh": "小动物游猎"
+        }
+      ],
+      "context": "游猎精华商店：小动物游猎额外地面掉落物",
+      "raw": "§7An additional §a+§8%1$s➜§a%2$s§7 §6Floor Drops§7 will spawn in the §2Critter Safari§7.",
+      "text": "An additional +%1$s➜%2$s Floor Drops will spawn in the Critter Safari.",
+      "placeholders": [
+        {
+          "token": "%1$s",
+          "type": "number",
+          "example": "1",
+          "desc": "升级前数量"
+        },
+        {
+          "token": "%2$s",
+          "type": "number",
+          "example": "2",
+          "desc": "升级后数量"
+        }
+      ],
+      "translate": true,
+      "zh": "小动物游猎中将额外生成 +%1$s➜%2$s 个地面掉落物。",
+      "segments": [
+        {
+          "color": "§7",
+          "text": "An additional ",
+          "zh": "中将额外生成 ",
+          "order": 1
+        },
+        {
+          "color": "§a",
+          "text": "+",
+          "zh": "+",
+          "order": 2
+        },
+        {
+          "color": "§8",
+          "text": "%1$s➜",
+          "zh": "%1$s➜",
+          "order": 3
+        },
+        {
+          "color": "§a",
+          "text": "%2$s",
+          "zh": "%2$s",
+          "order": 4
+        },
+        {
+          "color": "§7",
+          "text": " ",
+          "zh": "",
+          "omit": true,
+          "order": 7
+        },
+        {
+          "color": "§6",
+          "text": "Floor Drops",
+          "zh": "地面掉落物",
+          "order": 6
+        },
+        {
+          "color": "§7",
+          "text": " will spawn in the ",
+          "zh": " 个",
+          "order": 5
+        },
+        {
+          "color": "§2",
+          "text": "Critter Safari",
+          "zh": "小动物游猎",
+          "order": 0
+        },
+        {
+          "color": "§7",
+          "text": ".",
+          "zh": "。",
+          "order": 8
+        }
+      ],
+      "samples": [
+        [
+          "§7An additional §a+§81➜§a2§7 §6Floor Drops§7 will",
+          "§7spawn in the §2Critter Safari§7."
+        ]
+      ]
+    },
+    {
+      "id": "dec_lore_safari_belt_foraging_fortune",
+      "item_refs": [
+        {
+          "text": "Safari Belt",
+          "zh": "游猎腰带"
+        }
+      ],
+      "context": "游猎里程碑奖励：游猎腰带获得伐木时运",
+      "raw": "§7Your §fSafari Belt§7 gains §6+%1$s☘ Foraging Fortune§7.",
+      "text": "Your Safari Belt gains +%1$s☘ Foraging Fortune.",
+      "placeholders": [
+        {
+          "token": "%1$s",
+          "type": "number",
+          "example": "7",
+          "desc": "伐木时运加成"
+        }
+      ],
+      "translate": true,
+      "zh": "你的游猎腰带获得 +%1$s☘ 伐木时运。",
+      "segments": [
+        {
+          "color": "§7",
+          "text": "Your ",
+          "zh": "你的"
+        },
+        {
+          "color": "§f",
+          "text": "Safari Belt",
+          "zh": "游猎腰带"
+        },
+        {
+          "color": "§7",
+          "text": " gains ",
+          "zh": "获得 "
+        },
+        {
+          "color": "§6",
+          "text": "+%1$s☘ Foraging Fortune",
+          "zh": "+%1$s☘ 伐木时运"
+        },
+        {
+          "color": "§7",
+          "text": ".",
+          "zh": "。"
+        }
+      ],
+      "samples": [
+        [
+          "  §7Your §fSafari Belt§7 gains §6+7 Foraging Fortune§7."
+        ]
+      ]
+    },
+    {
+      "id": "dec_lore_safari_sparkling_chance",
+      "context": "游猎强化：闪耀小动物出现倍率",
+      "raw": "§7Increases your chance of finding §6§lSPARKLING §a Critters§7 by §a%1$sx§7.",
+      "text": "Increases your chance of finding SPARKLING  Critters by %1$sx.",
+      "placeholders": [
+        {
+          "token": "%1$s",
+          "type": "multiplier_increase",
+          "example": "2",
+          "desc": "出现倍率（N 倍渲染为提升 N-1 倍）"
+        }
+      ],
+      "translate": true,
+      "zh": "发现闪耀  小动物的几率提升 %1$s 倍。",
+      "segments": [
+        {
+          "color": "§7",
+          "text": "Increases your chance of finding ",
+          "zh": "发现"
+        },
+        {
+          "color": "§6§l",
+          "text": "SPARKLING ",
+          "zh": "闪耀 "
+        },
+        {
+          "color": "§a",
+          "text": " Critters",
+          "zh": " 小动物"
+        },
+        {
+          "color": "§7",
+          "text": " by ",
+          "zh": "的几率提升 "
+        },
+        {
+          "color": "§a",
+          "text": "%1$sx",
+          "zh": "%1$s 倍"
+        },
+        {
+          "color": "§7",
+          "text": ".",
+          "zh": "。"
+        }
+      ],
+      "samples": [
+        [
+          "§7Increases your chance of finding",
+          "§6§lSPARKLING §a Critters§7 by §a2x§7."
+        ]
+      ]
+    },
+    {
+      "id": "dec_lore_safari_bored_leave",
+      "context": "离开小动物游猎按钮说明",
+      "raw": "§7I'm bored of catching §a Critters §7already, get me out!",
+      "text": "I'm bored of catching  Critters already, get me out!",
+      "placeholders": [],
+      "translate": true,
+      "zh": "抓  小动物抓腻了，放我出去!",
+      "segments": [
+        {
+          "color": "§7",
+          "text": "I'm bored of catching ",
+          "zh": "抓 "
+        },
+        {
+          "color": "§a",
+          "text": " Critters ",
+          "zh": " 小动物"
+        },
+        {
+          "color": "§7",
+          "text": "already, get me out!",
+          "zh": "抓腻了，放我出去!"
+        }
+      ],
+      "samples": [
+        [
+          "§7I'm bored of catching §a Critters",
+          "§7already, get me out!"
+        ]
+      ]
+    },
+    {
+      "id": "dec_lore_safari_salvage_insert_all",
+      "map_refs": [
+        {
+          "text": "Critter Safari",
+          "zh": "小动物游猎"
+        }
+      ],
+      "context": "分解游猎碎片界面一键放入说明",
+      "raw": "§7Insert every §2Critter Safari §7Attribute Shard in your inventory, ready to be salvaged for §2Safari Essence§7.",
+      "text": "Insert every Critter Safari Attribute Shard in your inventory, ready to be salvaged for Safari Essence.",
+      "placeholders": [],
+      "translate": true,
+      "zh": "放入背包中所有小动物游猎属性碎片，准备分解为游猎精华。",
+      "segments": [
+        {
+          "color": "§7",
+          "text": "Insert every ",
+          "zh": "放入背包中所有"
+        },
+        {
+          "color": "§2",
+          "text": "Critter Safari ",
+          "zh": "小动物游猎"
+        },
+        {
+          "color": "§7",
+          "text": "Attribute Shard in your inventory, ready to be salvaged for ",
+          "zh": "属性碎片，准备分解为"
+        },
+        {
+          "color": "§2",
+          "text": "Safari Essence",
+          "zh": "游猎精华"
+        },
+        {
+          "color": "§7",
+          "text": ".",
+          "zh": "。"
+        }
+      ],
+      "samples": [
+        [
+          "§7Insert every §2Critter Safari §7Attribute",
+          "§7Shard in your inventory, ready to be",
+          "§7salvaged for §2Safari Essence§7."
+        ]
+      ],
+      "currency_refs": [
+        {
+          "text": "Safari Essence",
+          "zh": "游猎精华"
+        }
+      ]
+    },
+    {
+      "id": "dec_lore_safari_salvage_select",
+      "map_refs": [
+        {
+          "text": "Critter Safari",
+          "zh": "小动物游猎"
+        }
+      ],
+      "context": "分解游猎碎片界面顶部说明",
+      "raw": "§7Select §2Critter Safari §7Attribute Shards to salvage for §2Safari Essence§7!",
+      "text": "Select Critter Safari Attribute Shards to salvage for Safari Essence!",
+      "placeholders": [],
+      "translate": true,
+      "zh": "选择小动物游猎属性碎片以分解为游猎精华!",
+      "segments": [
+        {
+          "color": "§7",
+          "text": "Select ",
+          "zh": "选择"
+        },
+        {
+          "color": "§2",
+          "text": "Critter Safari ",
+          "zh": "小动物游猎"
+        },
+        {
+          "color": "§7",
+          "text": "Attribute Shards to salvage for ",
+          "zh": "属性碎片以分解为"
+        },
+        {
+          "color": "§2",
+          "text": "Safari Essence",
+          "zh": "游猎精华"
+        },
+        {
+          "color": "§7",
+          "text": "!",
+          "zh": "!"
+        }
+      ],
+      "samples": [
+        [
+          "§7Select §2Critter Safari §7Attribute",
+          "§7Shards to salvage for §2Safari",
+          "§2Essence§7!"
+        ]
+      ],
+      "currency_refs": [
+        {
+          "text": "Safari Essence",
+          "zh": "游猎精华"
+        }
+      ]
+    },
+    {
+      "id": "dec_lore_safari_salvage_careful",
+      "context": "分解游猎碎片警告提示",
+      "raw": "§cCAREFUL: Salvaging a shard will delete it forever!",
+      "text": "CAREFUL: Salvaging a shard will delete it forever!",
+      "placeholders": [],
+      "translate": true,
+      "zh": "注意: 分解碎片会将其永久删除!",
+      "samples": [
+        [
+          "§cCAREFUL: Salvaging a shard will",
+          "§cdelete it forever!"
+        ]
+      ]
+    },
+    {
+      "id": "dec_lore_safari_stats_desc",
+      "map_refs": [
+        {
+          "text": "Critter Safari",
+          "zh": "小动物游猎"
+        }
+      ],
+      "context": "游猎属性分类说明",
+      "raw": "§7Stats that influence your §2Critter Safari§7 experience, commonly gained from the §2Safari Essence Shop§7 and §2Critter Safari Milestones§7.",
+      "text": "Stats that influence your Critter Safari experience, commonly gained from the Safari Essence Shop and Critter Safari Milestones.",
+      "placeholders": [],
+      "translate": true,
+      "zh": "影响小动物游猎体验的属性，通常可从游猎精华商店和小动物游猎里程碑获取。",
+      "segments": [
+        {
+          "color": "§7",
+          "text": "Stats that influence your ",
+          "zh": "影响"
+        },
+        {
+          "color": "§2",
+          "text": "Critter Safari",
+          "zh": "小动物游猎"
+        },
+        {
+          "color": "§7",
+          "text": " experience, commonly gained from the ",
+          "zh": "体验的属性，通常可从"
+        },
+        {
+          "color": "§2",
+          "text": "Safari Essence Shop",
+          "zh": "游猎精华商店"
+        },
+        {
+          "color": "§7",
+          "text": " and ",
+          "zh": "和"
+        },
+        {
+          "color": "§2",
+          "text": "Critter Safari Milestones",
+          "zh": "小动物游猎里程碑"
+        },
+        {
+          "color": "§7",
+          "text": ".",
+          "zh": "获取。"
+        }
+      ],
+      "samples": [
+        [
+          "§7Stats that influence your §2Critter",
+          "§2Safari§7 experience, commonly gained",
+          "§7from the §2Safari Essence Shop§7 and",
+          "§2Critter Safari Milestones§7."
+        ]
+      ]
+    },
+    {
+      "id": "dec_lore_attr_drop_soul",
+      "context": "狩猎属性效果：怪物被击杀时更易掉落灵魂",
+      "raw": "§7Mobs are §a%1$s§7 more likely to drop their soul when killed.",
+      "text": "Mobs are %1$s more likely to drop their soul when killed.",
+      "placeholders": [
+        {
+          "token": "%1$s",
+          "type": "attribute_value",
+          "example": "0→+1%",
+          "desc": "概率提升"
+        }
+      ],
+      "translate": true,
+      "zh": "怪物被击杀时掉落灵魂的概率提高 %1$s。",
+      "segments": [
+        {
+          "color": "§7",
+          "text": "Mobs are ",
+          "zh": "怪物被击杀时掉落灵魂的概率提高 "
+        },
+        {
+          "color": "§a",
+          "text": "%1$s",
+          "zh": "%1$s"
+        },
+        {
+          "color": "§7",
+          "text": " more likely to drop their soul when killed.",
+          "zh": "。"
+        }
+      ],
+      "samples": [
+        [
+          "§7Mobs are §80§8§l→§a+1%§7 more likely to drop",
+          "§7their soul when killed."
+        ]
+      ]
+    },
+    {
+      "id": "dec_lore_attr_builder_shop_discount",
+      "context": "狩猎属性 Builder Discount 效果：降低建筑师商店价格",
+      "raw": "§7Reduces the cost of items in the §6Builder's Shop§7 by §a%1$s§7.",
+      "text": "Reduces the cost of items in the Builder's Shop by %1$s.",
+      "placeholders": [
+        {
+          "token": "%1$s",
+          "type": "attribute_value",
+          "example": "0%→+1%",
+          "desc": "折扣比例"
+        }
+      ],
+      "translate": true,
+      "zh": "建筑师商店的物品价格降低 %1$s。",
+      "segments": [
+        {
+          "color": "§7",
+          "text": "Reduces the cost of items in the ",
+          "zh": "",
+          "omit": true
+        },
+        {
+          "color": "§6",
+          "text": "Builder's Shop",
+          "zh": "建筑师商店"
+        },
+        {
+          "color": "§7",
+          "text": " by ",
+          "zh": "的物品价格降低 "
+        },
+        {
+          "color": "§a",
+          "text": "%1$s",
+          "zh": "%1$s"
+        },
+        {
+          "color": "§7",
+          "text": ".",
+          "zh": "。"
+        }
+      ],
+      "samples": [
+        [
+          "§7Reduces the cost of items in the",
+          "§6Builder's Shop§7 by §80%§8§l→§a+1%§7."
+        ]
+      ]
+    },
+    {
+      "id": "dec_lore_attr_visitor_honey_jar",
+      "item_refs": [
+        {
+          "text": "Honey Jar",
+          "zh": "蜂蜜罐"
+        }
+      ],
+      "context": "狩猎属性 Visitor Honey 效果：花园访客有几率携带蜂蜜罐",
+      "raw": "§aGarden Visitors§7 have a §a%1$s §7chance to bring §aHoney Jar§7.",
+      "text": "Garden Visitors have a %1$s chance to bring Honey Jar.",
+      "placeholders": [
+        {
+          "token": "%1$s",
+          "type": "attribute_value",
+          "example": "0%→+0.25%",
+          "desc": "携带几率"
+        }
+      ],
+      "translate": true,
+      "zh": "花园访客有 %1$s 几率携带蜂蜜罐。",
+      "segments": [
+        {
+          "color": "§a",
+          "text": "Garden Visitors",
+          "zh": "花园访客"
+        },
+        {
+          "color": "§7",
+          "text": " have a ",
+          "zh": "有 "
+        },
+        {
+          "color": "§a",
+          "text": "%1$s ",
+          "zh": "%1$s "
+        },
+        {
+          "color": "§7",
+          "text": "chance to bring ",
+          "zh": "几率携带"
+        },
+        {
+          "color": "§a",
+          "text": "Honey Jar",
+          "zh": "蜂蜜罐"
+        },
+        {
+          "color": "§7",
+          "text": ".",
+          "zh": "。"
+        }
+      ],
+      "samples": [
+        [
+          "§aGarden Visitors§7 have a §80%§8§l→§a+0.25%",
+          "§7chance to bring §aHoney Jar§7."
+        ]
+      ]
+    },
+    {
+      "id": "dec_lore_attr_reptile_fusion_double",
+      "context": "狩猎属性效果：爬行类融合有几率双倍碎片",
+      "raw": "§7Grants a §a%1$s §7chance to double shards from a Reptile Fusion.",
+      "text": "Grants a %1$s chance to double shards from a Reptile Fusion.",
+      "placeholders": [
+        {
+          "token": "%1$s",
+          "type": "attribute_value",
+          "example": "0%→+2%",
+          "desc": "双倍几率"
+        }
+      ],
+      "translate": true,
+      "zh": "进行爬行类融合时，有 %1$s 几率使产出碎片翻倍。",
+      "segments": [
+        {
+          "color": "§7",
+          "text": "Grants a ",
+          "zh": "进行爬行类融合时，有 "
+        },
+        {
+          "color": "§a",
+          "text": "%1$s ",
+          "zh": "%1$s "
+        },
+        {
+          "color": "§7",
+          "text": "chance to double shards from a Reptile Fusion.",
+          "zh": "几率使产出碎片翻倍。"
+        }
+      ],
+      "samples": [
+        [
+          "§7Grants a §80%§8§l→§a+2% §7chance to double",
+          "§7shards from a Reptile Fusion."
+        ]
+      ]
+    },
+    {
+      "id": "dec_lore_attr_tree_gifts_moonglade",
+      "map_refs": [
+        {
+          "text": "Moonglade Marsh",
+          "zh": "月光沼泽"
+        }
+      ],
+      "context": "狩猎属性 Moonglade Serendipity 效果：提高树礼稀有物品掉落率",
+      "raw": "§7Increases the odds of finding rare items in §2Tree Gifts §7at §2Moonglade Marsh §7by §a%1$s§7.",
+      "text": "Increases the odds of finding rare items in Tree Gifts at Moonglade Marsh by %1$s.",
+      "placeholders": [
+        {
+          "token": "%1$s",
+          "type": "attribute_value",
+          "example": "0%→+2%",
+          "desc": "稀有掉落增幅"
+        }
+      ],
+      "translate": true,
+      "zh": "在月光沼泽的树礼中发现稀有物品的概率提高 %1$s。",
+      "segments": [
+        {
+          "color": "§7",
+          "text": "Increases the odds of finding rare items in ",
+          "zh": "在",
+          "order": 0
+        },
+        {
+          "color": "§2",
+          "text": "Tree Gifts ",
+          "zh": "树礼",
+          "order": 3
+        },
+        {
+          "color": "§7",
+          "text": "at ",
+          "zh": "的",
+          "order": 2
+        },
+        {
+          "color": "§2",
+          "text": "Moonglade Marsh ",
+          "zh": "月光沼泽",
+          "order": 1
+        },
+        {
+          "color": "§7",
+          "text": "by ",
+          "zh": "中发现稀有物品的概率提高 ",
+          "order": 4
+        },
+        {
+          "color": "§a",
+          "text": "%1$s",
+          "zh": "%1$s",
+          "order": 5
+        },
+        {
+          "color": "§7",
+          "text": ".",
+          "zh": "。",
+          "order": 6
+        }
+      ],
+      "samples": [
+        [
+          "§7Increases the odds of finding rare",
+          "§7items in §2Tree Gifts §7at §2Moonglade",
+          "§2Marsh §7by §80%§8§l→§a+2%§7."
+        ]
+      ]
+    },
+    {
+      "id": "dec_lore_attr_earn_xp_orbs",
+      "context": "狩猎属性效果：击杀怪物获得额外经验球",
+      "raw": "§7Earn §a%1$s XP Orbs §7from killing mobs.",
+      "text": "Earn %1$s XP Orbs from killing mobs.",
+      "placeholders": [
+        {
+          "token": "%1$s",
+          "type": "attribute_value",
+          "example": "10%→+20%",
+          "desc": "经验球增幅"
+        }
+      ],
+      "translate": true,
+      "zh": "击杀怪物时额外获得 %1$s 经验球。",
+      "segments": [
+        {
+          "color": "§7",
+          "text": "Earn ",
+          "zh": "击杀怪物时额外获得 "
+        },
+        {
+          "color": "§a",
+          "text": "%1$s XP Orbs ",
+          "zh": "%1$s 经验球"
+        },
+        {
+          "color": "§7",
+          "text": "from killing mobs.",
+          "zh": "。"
+        }
+      ],
+      "samples": [
+        [
+          "§7Earn §810%§8§l→§a+20% XP Orbs §7from killing",
+          "§7mobs."
+        ]
+      ]
+    },
+    {
+      "id": "dec_lore_attr_slayer_start_complete",
+      "context": "狩猎属性效果：猎魔任务初始进度",
+      "raw": "§7Slayer Quests start §a%1$s §7complete.",
+      "text": "Slayer Quests start %1$s complete.",
+      "placeholders": [
+        {
+          "token": "%1$s",
+          "type": "attribute_value",
+          "example": "0%→+1%",
+          "desc": "初始完成度"
+        }
+      ],
+      "translate": true,
+      "zh": "猎魔任务开始时自带 %1$s 进度。",
+      "segments": [
+        {
+          "color": "§7",
+          "text": "Slayer Quests start ",
+          "zh": "猎魔任务开始时自带 "
+        },
+        {
+          "color": "§a",
+          "text": "%1$s ",
+          "zh": "%1$s "
+        },
+        {
+          "color": "§7",
+          "text": "complete.",
+          "zh": "进度。"
+        }
+      ],
+      "samples": [
+        [
+          "§7Slayer Quests start §80%§8§l→§a+1% §7complete."
+        ]
+      ]
+    },
+    {
+      "id": "dec_lore_attr_speed_foraging_islands",
+      "context": "狩猎属性效果：伐木岛屿移动速度加成",
+      "raw": "§7Grants §f%1$s ✦ Speed§7 while on §2Foraging Islands§7.",
+      "text": "Grants %1$s ✦ Speed while on Foraging Islands.",
+      "placeholders": [
+        {
+          "token": "%1$s",
+          "type": "attribute_value",
+          "example": "0→+3",
+          "desc": "速度加成"
+        }
+      ],
+      "translate": true,
+      "zh": "身处伐木岛屿时，✦ 速度 %1$s。",
+      "segments": [
+        {
+          "color": "§7",
+          "text": "Grants ",
+          "zh": "身处",
+          "order": 0
+        },
+        {
+          "color": "§f",
+          "text": "%1$s ✦ Speed",
+          "zh": "✦ 速度 %1$s",
+          "order": 3
+        },
+        {
+          "color": "§7",
+          "text": " while on ",
+          "zh": "时，",
+          "order": 2
+        },
+        {
+          "color": "§2",
+          "text": "Foraging Islands",
+          "zh": "伐木岛屿",
+          "order": 1
+        },
+        {
+          "color": "§7",
+          "text": ".",
+          "zh": "。",
+          "order": 4
+        }
+      ],
+      "samples": [
+        [
+          "§7Grants §80§8§l→§f+3  Speed§7 while on",
+          "§2Foraging Islands§7."
+        ]
+      ]
+    },
+    {
+      "id": "dec_lore_attr_overbloom_pests",
+      "context": "狩猎属性 Pest Luck 效果：对害虫提供过度绽放",
+      "raw": "§7Grants §e%1$s  Overbloom §7on §2 Pests§7.",
+      "text": "Grants %1$s  Overbloom on  Pests.",
+      "placeholders": [
+        {
+          "token": "%1$s",
+          "type": "attribute_value",
+          "example": "0→+0.5",
+          "desc": "过度绽放数值"
+        }
+      ],
+      "translate": true,
+      "zh": "对抗  害虫时， 过度绽放 %1$s。",
+      "segments": [
+        {
+          "color": "§7",
+          "text": "Grants ",
+          "zh": "对抗 ",
+          "order": 0
+        },
+        {
+          "color": "§e",
+          "text": "%1$s  Overbloom ",
+          "zh": " 过度绽放 %1$s",
+          "order": 3
+        },
+        {
+          "color": "§7",
+          "text": "on ",
+          "zh": "时，",
+          "order": 2
+        },
+        {
+          "color": "§2",
+          "text": " Pests",
+          "zh": " 害虫",
+          "order": 1
+        },
+        {
+          "color": "§7",
+          "text": ".",
+          "zh": "。",
+          "order": 4
+        }
+      ],
+      "samples": [
+        [
+          "§7Grants §80§8§l→§e+0.5  Overbloom §7on §2",
+          "§2Pests§7."
+        ]
+      ]
+    },
+    {
+      "id": "dec_lore_attr_fragment_extract_1",
+      "context": "狩猎属性 Fragment Extract 第一句：猎魔小首领掉落碎片概率",
+      "raw": "§7Grants a §a%1$s §7chance for §4Slayer Minibosses §7to drop their respective §dFragment§7.",
+      "text": "Grants a %1$s chance for Slayer Minibosses to drop their respective Fragment.",
+      "placeholders": [
+        {
+          "token": "%1$s",
+          "type": "attribute_value",
+          "example": "0%→+0.25%",
+          "desc": "碎片掉落概率"
+        }
+      ],
+      "translate": true,
+      "zh": "猎魔小首领有 %1$s 几率掉落对应的碎片。",
+      "segments": [
+        {
+          "color": "§7",
+          "text": "Grants a ",
+          "zh": "有 ",
+          "order": 1
+        },
+        {
+          "color": "§a",
+          "text": "%1$s ",
+          "zh": "%1$s ",
+          "order": 2
+        },
+        {
+          "color": "§7",
+          "text": "chance for ",
+          "zh": "几率",
+          "order": 3
+        },
+        {
+          "color": "§4",
+          "text": "Slayer Minibosses ",
+          "zh": "猎魔小首领",
+          "order": 0
+        },
+        {
+          "color": "§7",
+          "text": "to drop their respective ",
+          "zh": "掉落对应的",
+          "order": 4
+        },
+        {
+          "color": "§d",
+          "text": "Fragment",
+          "zh": "碎片",
+          "order": 5
+        },
+        {
+          "color": "§7",
+          "text": ".",
+          "zh": "。",
+          "order": 6
+        }
+      ],
+      "samples": [
+        [
+          "§7Grants a §80%§8§l→§a+0.25% §7chance for",
+          "§4Slayer Minibosses §7to drop their",
+          "§7respective §dFragment§7."
+        ]
+      ]
+    },
+    {
+      "id": "dec_lore_attr_fragment_extract_2",
+      "context": "狩猎属性 Fragment Extract 第二句：碎片用途说明",
+      "raw": "§7Each §4Slayer Miniboss §7drops a §dFragment §7unique to its slayer, which can be used to upgrade the stats of its strongest items.",
+      "text": "Each Slayer Miniboss drops a Fragment unique to its slayer, which can be used to upgrade the stats of its strongest items.",
+      "placeholders": [],
+      "translate": true,
+      "zh": "每种猎魔小首领都会掉落对应的专属碎片，可用于升级该猎魔最强物品的属性。",
+      "segments": [
+        {
+          "color": "§7",
+          "text": "Each ",
+          "zh": "每种"
+        },
+        {
+          "color": "§4",
+          "text": "Slayer Miniboss ",
+          "zh": "猎魔小首领"
+        },
+        {
+          "color": "§7",
+          "text": "drops a ",
+          "zh": "都会掉落对应的专属"
+        },
+        {
+          "color": "§d",
+          "text": "Fragment ",
+          "zh": "碎片"
+        },
+        {
+          "color": "§7",
+          "text": "unique to its slayer, which can be used to upgrade the stats of its strongest items.",
+          "zh": "，可用于升级该猎魔最强物品的属性。"
+        }
+      ],
+      "samples": [
+        [
+          "§7Each §4Slayer Miniboss §7drops a",
+          "§dFragment §7unique to its slayer, which",
+          "§7can be used to upgrade the stats of",
+          "§7its strongest items."
+        ]
+      ]
+    },
+    {
+      "id": "dec_lore_fishing_bait_no_consume_10",
+      "context": "饰品效果：不消耗钓鱼鱼饵概率",
+      "raw": "§7Grants a §a%1$s§7 chance to not consume §6Fishing Bait§7.",
+      "text": "Grants a %1$s chance to not consume Fishing Bait.",
+      "placeholders": [
+        {
+          "token": "%1$s",
+          "type": "percentage",
+          "example": "+10%",
+          "desc": "不消耗鱼饵概率"
+        }
+      ],
+      "translate": true,
+      "zh": "有 %1$s 几率不消耗钓鱼鱼饵。",
+      "segments": [
+        {
+          "color": "§7",
+          "text": "Grants a ",
+          "zh": "有 "
+        },
+        {
+          "color": "§a",
+          "text": "%1$s",
+          "zh": "%1$s"
+        },
+        {
+          "color": "§7",
+          "text": " chance to not consume ",
+          "zh": " 几率不消耗"
+        },
+        {
+          "color": "§6",
+          "text": "Fishing Bait",
+          "zh": "钓鱼鱼饵"
+        },
+        {
+          "color": "§7",
+          "text": ".",
+          "zh": "。"
+        }
+      ],
+      "samples": [
+        [
+          "§7Grants a §a+10%§7 chance to not",
+          "§7consume §6Fishing Bait§7."
+        ]
+      ]
+    },
+    {
+      "id": "dec_lore_magic_find_doubled_slayer",
+      "context": "装备效果：获得魔法寻宝，对猎魔首领翻倍",
+      "raw": "§7Gain §b+%1$s✯ Magic Find§7, doubled on §4Slayer Bosses§7.",
+      "text": "Gain +%1$s✯ Magic Find, doubled on Slayer Bosses.",
+      "placeholders": [
+        {
+          "token": "%1$s",
+          "type": "number",
+          "example": "20",
+          "desc": "魔法寻宝数值"
+        }
+      ],
+      "translate": true,
+      "zh": "获得 +%1$s✯ 魔法寻宝，对猎魔首领效果翻倍。",
+      "segments": [
+        {
+          "color": "§7",
+          "text": "Gain ",
+          "zh": "获得 "
+        },
+        {
+          "color": "§b",
+          "text": "+%1$s✯ Magic Find",
+          "zh": "+%1$s✯ 魔法寻宝"
+        },
+        {
+          "color": "§7",
+          "text": ", doubled on ",
+          "zh": "，对"
+        },
+        {
+          "color": "§4",
+          "text": "Slayer Bosses",
+          "zh": "猎魔首领"
+        },
+        {
+          "color": "§7",
+          "text": ".",
+          "zh": "效果翻倍。"
+        }
+      ],
+      "samples": [
+        [
+          "§7Gain §b+20 Magic Find§7, doubled on",
+          "§4Slayer Bosses§7."
+        ]
+      ]
+    },
+    {
+      "id": "dec_lore_find_shards_fishing_often",
+      "context": "钓鱼碎片掉落率加成",
+      "raw": "§7Find Shards from fishing §a%1$s §7more often.",
+      "text": "Find Shards from fishing %1$s more often.",
+      "placeholders": [
+        {
+          "token": "%1$s",
+          "type": "percentage",
+          "example": "60%",
+          "desc": "概率提升"
+        }
+      ],
+      "translate": true,
+      "zh": "钓鱼时获得碎片的概率提高 %1$s。",
+      "segments": [
+        {
+          "color": "§7",
+          "text": "Find Shards from fishing ",
+          "zh": "钓鱼时获得碎片的概率提高 "
+        },
+        {
+          "color": "§a",
+          "text": "%1$s ",
+          "zh": "%1$s"
+        },
+        {
+          "color": "§7",
+          "text": "more often.",
+          "zh": "。"
+        }
+      ],
+      "samples": [
+        [
+          "§7Find Shards from fishing §a60% §7more",
+          "§7often."
+        ]
+      ]
+    },
+    {
+      "id": "dec_lore_fishing_rods_aquatic_damage",
+      "context": "鱼竿对水生怪物增伤",
+      "raw": "§7Your §aFishing Rods §7deal §c+%1$s  Damage §7to §9 Aquatic §7mobs.",
+      "text": "Your Fishing Rods deal +%1$s  Damage to  Aquatic mobs.",
+      "placeholders": [
+        {
+          "token": "%1$s",
+          "type": "percentage",
+          "example": "15%",
+          "desc": "增伤百分比"
+        }
+      ],
+      "translate": true,
+      "zh": "你的鱼竿对  水生怪物造成的  伤害 +%1$s。",
+      "segments": [
+        {
+          "color": "§7",
+          "text": "Your ",
+          "zh": "你的",
+          "order": 0
+        },
+        {
+          "color": "§a",
+          "text": "Fishing Rods ",
+          "zh": "鱼竿",
+          "order": 1
+        },
+        {
+          "color": "§7",
+          "text": "deal ",
+          "zh": "对 ",
+          "order": 2
+        },
+        {
+          "color": "§c",
+          "text": "+%1$s  Damage ",
+          "zh": " 伤害 +%1$s",
+          "order": 5
+        },
+        {
+          "color": "§7",
+          "text": "to ",
+          "zh": "怪物造成的 ",
+          "order": 4
+        },
+        {
+          "color": "§9",
+          "text": " Aquatic ",
+          "zh": " 水生",
+          "order": 3
+        },
+        {
+          "color": "§7",
+          "text": "mobs.",
+          "zh": "。",
+          "order": 6
+        }
+      ],
+      "samples": [
+        [
+          "§7Your §aFishing Rods §7deal §c+15% ",
+          "§cDamage §7to §9 Aquatic §7mobs."
+        ]
+      ]
+    },
+    {
+      "id": "dec_lore_wolf_armor_full_set_bonus",
+      "item_refs": [
+        {
+          "text": "Armor of the Pack",
+          "zh": "狼群护甲"
+        },
+        {
+          "text": "Mastiff Armor",
+          "zh": "獒犬护甲"
+        },
+        {
+          "text": "Wolfhound Armor",
+          "zh": "猎狼犬护甲"
+        }
+      ],
+      "context": "武器对狼类增伤条件说明",
+      "raw": "§7Deal §c+%1$s  Damage §7against wolves when wearing a full set of §9Armor of the Pack§7, §5Mastiff Armor §7or §6Wolfhound Armor§7.",
+      "text": "Deal +%1$s  Damage against wolves when wearing a full set of Armor of the Pack, Mastiff Armor or Wolfhound Armor.",
+      "placeholders": [
+        {
+          "token": "%1$s",
+          "type": "percentage",
+          "example": "100%",
+          "desc": "增伤百分比"
+        }
+      ],
+      "translate": true,
+      "zh": "穿戴全套狼群护甲、獒犬护甲或猎狼犬护甲时，对狼类造成的  伤害 +%1$s。",
+      "segments": [
+        {
+          "color": "§7",
+          "text": "Deal ",
+          "zh": "穿戴全套",
+          "order": 0
+        },
+        {
+          "color": "§c",
+          "text": "+%1$s  Damage ",
+          "zh": " 伤害 +%1$s",
+          "order": 7
+        },
+        {
+          "color": "§7",
+          "text": "against wolves when wearing a full set of ",
+          "zh": "时，对狼类造成的 ",
+          "order": 6
+        },
+        {
+          "color": "§9",
+          "text": "Armor of the Pack",
+          "zh": "狼群护甲",
+          "order": 1
+        },
+        {
+          "color": "§7",
+          "text": ", ",
+          "zh": "、",
+          "order": 2
+        },
+        {
+          "color": "§5",
+          "text": "Mastiff Armor ",
+          "zh": "獒犬护甲",
+          "order": 3
+        },
+        {
+          "color": "§7",
+          "text": "or ",
+          "zh": "或",
+          "order": 4
+        },
+        {
+          "color": "§6",
+          "text": "Wolfhound Armor",
+          "zh": "猎狼犬护甲",
+          "order": 5
+        },
+        {
+          "color": "§7",
+          "text": ".",
+          "zh": "。",
+          "order": 8
+        }
+      ],
+      "samples": [
+        [
+          "§7Deal §c+100%  Damage §7against wolves",
+          "§7when wearing a full set of §9Armor of",
+          "§9the Pack§7, §5Mastiff Armor §7or §6Wolfhound",
+          "§6Armor§7."
+        ]
+      ]
+    },
+    {
+      "id": "dec_lore_aotd_combat_stats_bonus",
+      "item_refs": [
+        {
+          "text": "Aspect of the Dragons",
+          "zh": "Aspect of the Dragons"
+        }
+      ],
+      "context": "装备效果：提高全部战斗属性并强化 Aspect of the Dragons 技能",
+      "raw": "§7Increases all §cCombat §7Stats by §a%1$s §7and §6Aspect of the Dragons§7 ability deals §a+%2$s§7 damage.",
+      "text": "Increases all Combat Stats by %1$s and Aspect of the Dragons ability deals +%2$s damage.",
+      "placeholders": [
+        {
+          "token": "%1$s",
+          "type": "percentage",
+          "example": "5%",
+          "desc": "战斗属性增幅"
+        },
+        {
+          "token": "%2$s",
+          "type": "percentage",
+          "example": "50%",
+          "desc": "技能伤害增幅"
+        }
+      ],
+      "translate": true,
+      "zh": "全部战斗属性提高 %1$s，且 Aspect of the Dragons 的技能伤害 +%2$s。",
+      "segments": [
+        {
+          "color": "§7",
+          "text": "Increases all ",
+          "zh": "全部"
+        },
+        {
+          "color": "§c",
+          "text": "Combat ",
+          "zh": "战斗"
+        },
+        {
+          "color": "§7",
+          "text": "Stats by ",
+          "zh": "属性提高 "
+        },
+        {
+          "color": "§a",
+          "text": "%1$s ",
+          "zh": "%1$s"
+        },
+        {
+          "color": "§7",
+          "text": "and ",
+          "zh": "，且 "
+        },
+        {
+          "color": "§6",
+          "text": "Aspect of the Dragons",
+          "zh": "Aspect of the Dragons"
+        },
+        {
+          "color": "§7",
+          "text": " ability deals ",
+          "zh": " 的技能伤害 "
+        },
+        {
+          "color": "§a",
+          "text": "+%2$s",
+          "zh": "+%2$s"
+        },
+        {
+          "color": "§7",
+          "text": " damage.",
+          "zh": "。"
+        }
+      ],
+      "samples": [
+        [
+          "§7Increases all §cCombat §7Stats by §a5%",
+          "§7and §6Aspect of the Dragons§7 ability",
+          "§7deals §a+50%§7 damage."
+        ]
+      ]
+    },
+    {
+      "id": "dec_lore_implosion_scroll_apply",
+      "item_refs": [
+        {
+          "text": "Necron's Blade",
+          "zh": "Necron 之刃"
+        }
+      ],
+      "context": "内爆卷轴应用说明",
+      "raw": "§7Applies the §6Implosion Ability §7when combined with a §6Necron's Blade §7variant.",
+      "text": "Applies the Implosion Ability when combined with a Necron's Blade variant.",
+      "placeholders": [],
+      "translate": true,
+      "zh": "与任意 Necron 之刃变体合成时，为其赋予内爆技能。",
+      "segments": [
+        {
+          "color": "§7",
+          "text": "Applies the ",
+          "zh": "与任意 ",
+          "order": 0
+        },
+        {
+          "color": "§6",
+          "text": "Implosion Ability ",
+          "zh": "内爆技能",
+          "order": 3
+        },
+        {
+          "color": "§7",
+          "text": "when combined with a ",
+          "zh": "变体合成时，为其赋予",
+          "order": 2
+        },
+        {
+          "color": "§6",
+          "text": "Necron's Blade ",
+          "zh": "Necron 之刃",
+          "order": 1
+        },
+        {
+          "color": "§7",
+          "text": "variant.",
+          "zh": "。",
+          "order": 4
+        }
+      ],
+      "samples": [
+        [
+          "§7Applies the §6Implosion Ability §7when",
+          "§7combined with a §6Necron's Blade",
+          "§7variant."
+        ]
+      ]
+    },
+    {
+      "id": "dec_lore_upgrade_forge_hotm",
+      "map_refs": [
+        {
+          "text": "The Forge",
+          "zh": "熔炉"
+        }
+      ],
+      "context": "物品升级来源说明：在熔炉及指定山心等级获取",
+      "raw": "§7Upgrade found in ⏣ §bThe Forge§7 at §5Heart of the Mountain Tier %1$s§7.",
+      "text": "Upgrade found in ⏣ The Forge at Heart of the Mountain Tier %1$s.",
+      "placeholders": [
+        {
+          "token": "%1$s",
+          "type": "tier",
+          "example": "V",
+          "desc": "山心等级"
+        }
+      ],
+      "translate": true,
+      "zh": "升级配方可在 ⏣ 熔炉于山心 %1$s 级解锁。",
+      "segments": [
+        {
+          "color": "§7",
+          "text": "Upgrade found in ⏣ ",
+          "zh": "升级配方可在 ⏣ "
+        },
+        {
+          "color": "§b",
+          "text": "The Forge",
+          "zh": "熔炉"
+        },
+        {
+          "color": "§7",
+          "text": " at ",
+          "zh": "于"
+        },
+        {
+          "color": "§5",
+          "text": "Heart of the Mountain Tier %1$s",
+          "zh": "山心 %1$s 级"
+        },
+        {
+          "color": "§7",
+          "text": ".",
+          "zh": "解锁。"
+        }
+      ],
+      "samples": [
+        [
+          "§7Upgrade found in  §bThe Forge§7 at",
+          "§5Heart of the Mountain Tier V§7."
+        ]
+      ]
+    },
+    {
+      "id": "dec_lore_helix_trees_guide",
+      "map_refs": [
+        {
+          "text": "Torrhus Canyon",
+          "zh": "Torrhus 峡谷"
+        }
+      ],
+      "context": "Torrhus 峡谷螺旋树机制说明",
+      "raw": "§6Helix Trees §7are native to §6Torrhus Canyon§7. They have a higher §cToughness §7than §aFig §7and §2Mangrove Trees §7and require you to entirely cut the §6Beige §7twin helix before moving on to the §cRed §7one to avoid a §cSweep Penalty§7!",
+      "text": "Helix Trees are native to Torrhus Canyon. They have a higher Toughness than Fig and Mangrove Trees and require you to entirely cut the Beige twin helix before moving on to the Red one to avoid a Sweep Penalty!",
+      "placeholders": [],
+      "translate": true,
+      "zh": "螺旋树原产于 Torrhus 峡谷。它们的韧性高于无花果树和红树，必须先完整砍完米色双螺旋，再去砍红色螺旋，否则会触发横扫惩罚!",
+      "segments": [
+        {
+          "color": "§6",
+          "text": "Helix Trees ",
+          "zh": "螺旋树"
+        },
+        {
+          "color": "§7",
+          "text": "are native to ",
+          "zh": "原产于 "
+        },
+        {
+          "color": "§6",
+          "text": "Torrhus Canyon",
+          "zh": "Torrhus 峡谷"
+        },
+        {
+          "color": "§7",
+          "text": ". They have a higher ",
+          "zh": "。它们的"
+        },
+        {
+          "color": "§c",
+          "text": "Toughness ",
+          "zh": "韧性"
+        },
+        {
+          "color": "§7",
+          "text": "than ",
+          "zh": "高于"
+        },
+        {
+          "color": "§a",
+          "text": "Fig ",
+          "zh": "无花果树"
+        },
+        {
+          "color": "§7",
+          "text": "and ",
+          "zh": "和"
+        },
+        {
+          "color": "§2",
+          "text": "Mangrove Trees ",
+          "zh": "红树"
+        },
+        {
+          "color": "§7",
+          "text": "and require you to entirely cut the ",
+          "zh": "，必须先完整砍完"
+        },
+        {
+          "color": "§6",
+          "text": "Beige ",
+          "zh": "米色"
+        },
+        {
+          "color": "§7",
+          "text": "twin helix before moving on to the ",
+          "zh": "双螺旋，再去砍"
+        },
+        {
+          "color": "§c",
+          "text": "Red ",
+          "zh": "红色"
+        },
+        {
+          "color": "§7",
+          "text": "one to avoid a ",
+          "zh": "螺旋，否则会触发"
+        },
+        {
+          "color": "§c",
+          "text": "Sweep Penalty",
+          "zh": "横扫惩罚"
+        },
+        {
+          "color": "§7",
+          "text": "!",
+          "zh": "!"
+        }
+      ],
+      "samples": [
+        [
+          "§6Helix Trees §7are native to §6Torrhus",
+          "§6Canyon§7. They have a higher",
+          "§cToughness §7than §aFig §7and §2Mangrove",
+          "§2Trees §7and require you to entirely",
+          "§7cut the §6Beige §7twin helix before",
+          "§7moving on to the §cRed §7one to avoid a",
+          "§cSweep Penalty§7!"
+        ]
+      ]
+    },
+    {
+      "id": "dec_lore_honeyhives_guide_1",
+      "map_refs": [
+        {
+          "text": "Torrhus Canyon",
+          "zh": "Torrhus 峡谷"
+        }
+      ],
+      "context": "Torrhus 峡谷蜂巢机制说明第一句",
+      "raw": "§6Honeyhives §7can be found around §6Torrhus Canyon §7- there's even one right by the entrance of the island!",
+      "text": "Honeyhives can be found around Torrhus Canyon - there's even one right by the entrance of the island!",
+      "placeholders": [],
+      "translate": true,
+      "zh": "蜂巢遍布 Torrhus 峡谷各处——甚至岛屿入口旁就有一个!",
+      "segments": [
+        {
+          "color": "§6",
+          "text": "Honeyhives ",
+          "zh": "蜂巢"
+        },
+        {
+          "color": "§7",
+          "text": "can be found around ",
+          "zh": "遍布 "
+        },
+        {
+          "color": "§6",
+          "text": "Torrhus Canyon ",
+          "zh": "Torrhus 峡谷"
+        },
+        {
+          "color": "§7",
+          "text": "- there's even one right by the entrance of the island!",
+          "zh": "各处——甚至岛屿入口旁就有一个!"
+        }
+      ],
+      "samples": [
+        [
+          "§6Honeyhives §7can be found around",
+          "§6Torrhus Canyon §7- there's even one",
+          "§7right by the entrance of the island!"
+        ]
+      ]
+    },
+    {
+      "id": "dec_lore_honeyhives_guide_2",
+      "context": "Torrhus 峡谷蜂巢机制说明第二句",
+      "raw": "§7You can reach into them in search of §eLoot§7, such as §9Shards §7and §6Honeycomb§7. They refill after a while and are the main source of the §aHoneycomb Collection§7.",
+      "text": "You can reach into them in search of Loot, such as Shards and Honeycomb. They refill after a while and are the main source of the Honeycomb Collection.",
+      "placeholders": [],
+      "translate": true,
+      "zh": "你可以伸手探入其中搜寻战利品，例如碎片和蜜脾。它们过一段时间会重新填满，也是蜜脾收藏品的主要来源。",
+      "segments": [
+        {
+          "color": "§7",
+          "text": "You can reach into them in search of ",
+          "zh": "你可以伸手探入其中搜寻"
+        },
+        {
+          "color": "§e",
+          "text": "Loot",
+          "zh": "战利品"
+        },
+        {
+          "color": "§7",
+          "text": ", such as ",
+          "zh": "，例如"
+        },
+        {
+          "color": "§9",
+          "text": "Shards ",
+          "zh": "碎片"
+        },
+        {
+          "color": "§7",
+          "text": "and ",
+          "zh": "和"
+        },
+        {
+          "color": "§6",
+          "text": "Honeycomb",
+          "zh": "蜜脾"
+        },
+        {
+          "color": "§7",
+          "text": ". They refill after a while and are the main source of the ",
+          "zh": "。它们过一段时间会重新填满，也是"
+        },
+        {
+          "color": "§a",
+          "text": "Honeycomb Collection",
+          "zh": "蜜脾收藏品"
+        },
+        {
+          "color": "§7",
+          "text": ".",
+          "zh": "的主要来源。"
+        }
+      ],
+      "samples": [
+        [
+          "§7You can reach into them in search",
+          "§7of §eLoot§7, such as §9Shards §7and",
+          "§6Honeycomb§7. They refill after a while",
+          "§7and are the main source of the",
+          "§aHoneycomb Collection§7."
+        ]
+      ],
+      "item_refs": [
+        {
+          "text": "Honeycomb",
+          "zh": "蜜脾"
+        }
+      ]
+    },
+    {
+      "id": "dec_lore_election_finnegan_goated",
+      "context": "市长 Finnegan 特权 GOATed 说明",
+      "raw": "§eJacob's Farming Contest §7brackets include up to §a%1$s §7more players each.",
+      "text": "Jacob's Farming Contest brackets include up to %1$s more players each.",
+      "placeholders": [
+        {
+          "token": "%1$s",
+          "type": "percentage",
+          "example": "10%",
+          "desc": "名额增幅"
+        }
+      ],
+      "translate": true,
+      "zh": "Jacob 农业竞赛各奖牌档位容纳的玩家上限提高 %1$s。",
+      "segments": [
+        {
+          "color": "§e",
+          "text": "Jacob's Farming Contest ",
+          "zh": "Jacob 农业竞赛"
+        },
+        {
+          "color": "§7",
+          "text": "brackets include up to ",
+          "zh": "各奖牌档位容纳的玩家上限提高 "
+        },
+        {
+          "color": "§a",
+          "text": "%1$s ",
+          "zh": "%1$s"
+        },
+        {
+          "color": "§7",
+          "text": "more players each.",
+          "zh": "。"
+        }
+      ],
+      "samples": [
+        [
+          "§eJacob's Farming Contest §7brackets",
+          "§7include up to §a10% §7more players",
+          "§7each."
+        ]
+      ]
+    },
+    {
+      "id": "dec_lore_election_finnegan_grand_feast",
+      "context": "市长 Finnegan 盛大宴会特权说明",
+      "raw": "§7Finnegan upgrades the §6Harvest Feast §7into the §dGrand Feast§7, making it last a full SkyBlock year. Also opens the §cGrand Bakery§7, where §6Kernels §7can be spent on more exclusive items.",
+      "text": "Finnegan upgrades the Harvest Feast into the Grand Feast, making it last a full SkyBlock year. Also opens the Grand Bakery, where Kernels can be spent on more exclusive items.",
+      "placeholders": [],
+      "translate": true,
+      "zh": "Finnegan 会将丰收宴会升级为盛大宴会，持续整整一个 SkyBlock 年；同时开放盛大烘焙坊，可用谷粒兑换更多限定物品。",
+      "segments": [
+        {
+          "color": "§7",
+          "text": "Finnegan upgrades the ",
+          "zh": "Finnegan 会将"
+        },
+        {
+          "color": "§6",
+          "text": "Harvest Feast ",
+          "zh": "丰收宴会"
+        },
+        {
+          "color": "§7",
+          "text": "into the ",
+          "zh": "升级为"
+        },
+        {
+          "color": "§d",
+          "text": "Grand Feast",
+          "zh": "盛大宴会"
+        },
+        {
+          "color": "§7",
+          "text": ", making it last a full SkyBlock year. Also opens the ",
+          "zh": "，持续整整一个 SkyBlock 年；同时开放"
+        },
+        {
+          "color": "§c",
+          "text": "Grand Bakery",
+          "zh": "盛大烘焙坊"
+        },
+        {
+          "color": "§7",
+          "text": ", where ",
+          "zh": "，可用"
+        },
+        {
+          "color": "§6",
+          "text": "Kernels ",
+          "zh": "谷粒"
+        },
+        {
+          "color": "§7",
+          "text": "can be spent on more exclusive items.",
+          "zh": "兑换更多限定物品。"
+        }
+      ],
+      "samples": [
+        [
+          "§7Finnegan upgrades the §6Harvest",
+          "§6Feast §7into the §dGrand Feast§7, making",
+          "§7it last a full SkyBlock year. Also",
+          "§7opens the §cGrand Bakery§7, where",
+          "§6Kernels §7can be spent on more",
+          "§7exclusive items."
+        ]
+      ]
+    },
+    {
+      "id": "dec_lore_bribe_jerry_hint",
+      "context": "贿赂 Jerry 获取线索说明",
+      "raw": "§7Bribe Jerry to give you a hint! It will help you progress, but it'll make you look §csmall-brained§7!",
+      "text": "Bribe Jerry to give you a hint! It will help you progress, but it'll make you look small-brained!",
+      "placeholders": [],
+      "translate": true,
+      "zh": "贿赂 Jerry 给你一条提示! 这能帮你推进进度，但会让你看起来有点不太聪明!",
+      "segments": [
+        {
+          "color": "§7",
+          "text": "Bribe Jerry to give you a hint! It will help you progress, but it'll make you look ",
+          "zh": "贿赂 Jerry 给你一条提示! 这能帮你推进进度，但会让你看起来"
+        },
+        {
+          "color": "§c",
+          "text": "small-brained",
+          "zh": "有点不太聪明"
+        },
+        {
+          "color": "§7",
+          "text": "!",
+          "zh": "!"
+        }
+      ],
+      "samples": [
+        [
+          "§7Bribe Jerry to give you a hint! It will",
+          "§7help you progress, but it'll make you",
+          "§7look §csmall-brained§7!"
+        ]
+      ]
+    },
+    {
+      "id": "dec_lore_galaxy_brained",
+      "context": "未使用 Jerry 提示时的状态说明",
+      "raw": "§7You are §5galaxy brained§7.",
+      "text": "You are galaxy brained.",
+      "placeholders": [],
+      "translate": true,
+      "zh": "你简直是宇宙级大脑。",
+      "segments": [
+        {
+          "color": "§7",
+          "text": "You are ",
+          "zh": "你简直是"
+        },
+        {
+          "color": "§5",
+          "text": "galaxy brained",
+          "zh": "宇宙级大脑"
+        },
+        {
+          "color": "§7",
+          "text": ".",
+          "zh": "。"
+        }
+      ],
+      "samples": [
+        [
+          "  §7You are §5galaxy brained§7."
+        ]
+      ]
+    },
+    {
+      "id": "dec_lore_hunting_fortune_explain",
+      "context": "狩猎时运属性说明",
+      "raw": "§7Hunting Fortune is the chance to get multiple shards from a Hunt, such as charming a monster, and using Hunting Tools.",
+      "text": "Hunting Fortune is the chance to get multiple shards from a Hunt, such as charming a monster, and using Hunting Tools.",
+      "placeholders": [],
+      "translate": true,
+      "zh": "狩猎时运决定了狩猎时获得多枚碎片的几率，例如魅惑怪物及使用狩猎工具时。",
+      "samples": [
+        [
+          "§7Hunting Fortune is the chance to get",
+          "§7multiple shards from a Hunt, such as",
+          "§7charming a monster, and using",
+          "§7Hunting Tools."
+        ]
+      ]
+    },
+    {
+      "id": "dec_lore_foraging_fortune_explain",
+      "context": "伐木时运属性说明",
+      "raw": "§7Foraging Fortune is the chance to gain multiple drops from logs",
+      "text": "Foraging Fortune is the chance to gain multiple drops from logs",
+      "placeholders": [],
+      "translate": true,
+      "zh": "伐木时运决定了砍伐原木时获得多倍掉落的几率",
+      "samples": [
+        [
+          "§7Foraging Fortune is the chance to",
+          "§7gain multiple drops from logs"
+        ]
+      ]
+    },
+    {
+      "id": "dec_lore_chocolate_ranking_req",
+      "context": "巧克力工厂排行榜门槛提示",
+      "raw": "§7Ranking information requires §6%1$s Chocolate §7or more.",
+      "text": "Ranking information requires %1$s Chocolate or more.",
+      "placeholders": [
+        {
+          "token": "%1$s",
+          "type": "number",
+          "example": "1,000",
+          "desc": "所需巧克力数量"
+        }
+      ],
+      "translate": true,
+      "zh": "需要 %1$s 巧克力及以上才能查看排名信息。",
+      "segments": [
+        {
+          "color": "§7",
+          "text": "Ranking information requires ",
+          "zh": "需要 "
+        },
+        {
+          "color": "§6",
+          "text": "%1$s Chocolate ",
+          "zh": "%1$s 巧克力"
+        },
+        {
+          "color": "§7",
+          "text": "or more.",
+          "zh": "及以上才能查看排名信息。"
+        }
+      ],
+      "samples": [
+        [
+          "§7Ranking information requires §61,000",
+          "§6Chocolate §7or more."
+        ]
+      ],
+      "currency_refs": [
+        {
+          "text": "Chocolate",
+          "zh": "巧克力"
+        }
+      ]
+    },
+    {
+      "id": "dec_lore_midas_set_price",
+      "context": "Midas 武器设置支付价格说明",
+      "raw": "§7Set the price paid for your §6Midas §7weapon.",
+      "text": "Set the price paid for your Midas weapon.",
+      "placeholders": [],
+      "translate": true,
+      "zh": "设置你的 Midas 武器支付价格。",
+      "segments": [
+        {
+          "color": "§7",
+          "text": "Set the price paid for your ",
+          "zh": "设置你的 "
+        },
+        {
+          "color": "§6",
+          "text": "Midas ",
+          "zh": "Midas "
+        },
+        {
+          "color": "§7",
+          "text": "weapon.",
+          "zh": "武器支付价格。"
+        }
+      ],
+      "samples": [
+        [
+          "§7Set the price paid for your §6Midas",
+          "§7weapon."
+        ]
+      ]
+    },
+    {
+      "id": "dec_lore_gemstone_grinder_apply",
+      "context": "宝石打磨机界面操作说明",
+      "raw": "§7Click §aany Gemstone §7of any quality in your inventory to apply it to this item!",
+      "text": "Click any Gemstone of any quality in your inventory to apply it to this item!",
+      "placeholders": [],
+      "translate": true,
+      "zh": "点击背包中任意宝石（不限品质）即可将其镶嵌到此物品上!",
+      "segments": [
+        {
+          "color": "§7",
+          "text": "Click ",
+          "zh": "点击背包中"
+        },
+        {
+          "color": "§a",
+          "text": "any Gemstone ",
+          "zh": "任意宝石"
+        },
+        {
+          "color": "§7",
+          "text": "of any quality in your inventory to apply it to this item!",
+          "zh": "（不限品质）即可将其镶嵌到此物品上!"
+        }
+      ],
+      "samples": [
+        [
+          "§7Click §aany Gemstone §7of any quality in",
+          "§7your inventory to apply it to this item!"
+        ]
+      ]
+    },
+    {
+      "id": "dec_lore_professor_wynd_weather_notify",
+      "context": "Professor Wynd 天气通知设置说明",
+      "raw": "§7Configure which §bweather §7you want §6Professor Wynd §7to notify you about.",
+      "text": "Configure which weather you want Professor Wynd to notify you about.",
+      "placeholders": [],
+      "translate": true,
+      "zh": "设置你希望 Professor Wynd 通知你的天气类型。",
+      "segments": [
+        {
+          "color": "§7",
+          "text": "Configure which ",
+          "zh": "设置你希望 ",
+          "order": 0
+        },
+        {
+          "color": "§b",
+          "text": "weather ",
+          "zh": "天气",
+          "order": 3
+        },
+        {
+          "color": "§7",
+          "text": "you want ",
+          "zh": "通知你的",
+          "order": 2
+        },
+        {
+          "color": "§6",
+          "text": "Professor Wynd ",
+          "zh": "Professor Wynd ",
+          "order": 1
+        },
+        {
+          "color": "§7",
+          "text": "to notify you about.",
+          "zh": "类型。",
+          "order": 4
+        }
+      ],
+      "samples": [
+        [
+          "§7Configure which §bweather §7you want",
+          "§6Professor Wynd §7to notify you about."
+        ]
+      ]
+    },
+    {
+      "id": "dec_lore_coopadd_extra_members",
+      "context": "社区商店合作成员槽位升级说明",
+      "raw": "§7Allows you to /coopadd extra members on this profile.",
+      "text": "Allows you to /coopadd extra members on this profile.",
+      "placeholders": [],
+      "translate": true,
+      "zh": "允许你使用 /coopadd 为此档案添加更多合作成员。",
+      "samples": [
+        [
+          "§7Allows you to /coopadd extra",
+          "§7members on this profile."
+        ]
+      ]
+    },
+    {
+      "id": "dec_lore_backwater_junk_joel",
+      "map_refs": [
+        {
+          "text": "Backwater Bayou",
+          "zh": "死水沼泽"
+        }
+      ],
+      "context": "死水沼泽废品通用风味说明",
+      "raw": "§7A piece of §2Junk§7 fished up from the §2Backwater Bayou§7. Bring it to §2Junker Joel§7!",
+      "text": "A piece of Junk fished up from the Backwater Bayou. Bring it to Junker Joel!",
+      "placeholders": [],
+      "translate": true,
+      "zh": "从死水沼泽钓上来的废品。拿去交给收废品的 Joel 吧!",
+      "segments": [
+        {
+          "color": "§7",
+          "text": "A piece of ",
+          "zh": "从",
+          "order": 0
+        },
+        {
+          "color": "§2",
+          "text": "Junk",
+          "zh": "废品",
+          "order": 3
+        },
+        {
+          "color": "§7",
+          "text": " fished up from the ",
+          "zh": "钓上来的",
+          "order": 2
+        },
+        {
+          "color": "§2",
+          "text": "Backwater Bayou",
+          "zh": "死水沼泽",
+          "order": 1
+        },
+        {
+          "color": "§7",
+          "text": ". Bring it to ",
+          "zh": "。拿去交给",
+          "order": 4
+        },
+        {
+          "color": "§2",
+          "text": "Junker Joel",
+          "zh": "收废品的 Joel",
+          "order": 5
+        },
+        {
+          "color": "§7",
+          "text": "!",
+          "zh": " 吧!",
+          "order": 6
+        }
+      ],
+      "samples": [
+        [
+          "§7A piece of §2Junk§7 fished up from the",
+          "§2Backwater Bayou§7. Bring it to §2Junker",
+          "§2Joel§7!"
+        ]
+      ]
+    },
+    {
+      "id": "dec_lore_rune_apply_part",
+      "context": "符文应用部位提示",
+      "raw": "§7Apply this rune to %1$s at the Runic Pedestal!",
+      "text": "Apply this rune to %1$s at the Runic Pedestal!",
+      "placeholders": [
+        {
+          "token": "%1$s",
+          "type": "raw",
+          "example": "boots",
+          "desc": "装备部位"
+        }
+      ],
+      "translate": true,
+      "zh": "在符文基座将此符文应用至%1$s!",
+      "samples": [
+        [
+          "§7Apply this rune to boots at the Runic",
+          "§7Pedestal!"
+        ],
+        [
+          "§7Apply this rune to helmet at the",
+          "§7Runic Pedestal!"
+        ]
+      ]
+    },
+    {
+      "id": "dec_lore_rune_meow_music",
+      "context": "喵喵乐章符文说明",
+      "raw": "§7Plays captivating meows when slaying an enemy. Obtained from Fire Sales.",
+      "text": "Plays captivating meows when slaying an enemy. Obtained from Fire Sales.",
+      "placeholders": [],
+      "translate": true,
+      "zh": "击杀敌人时播放动听的喵喵声。获取自限时特卖。",
+      "samples": [
+        [
+          "§7Plays captivating meows when slaying",
+          "§7an enemy. Obtained from Fire Sales."
+        ]
+      ]
+    },
+    {
+      "id": "dec_lore_rune_bark_tunes",
+      "context": "汪汪曲调符文说明",
+      "raw": "§7Plays aggresive barks when slaying an enemy. Obtained from Fire Sales.",
+      "text": "Plays aggresive barks when slaying an enemy. Obtained from Fire Sales.",
+      "placeholders": [],
+      "translate": true,
+      "zh": "击杀敌人时播放凶猛的犬吠声。获取自限时特卖。",
+      "samples": [
+        [
+          "§7Plays aggresive barks when slaying",
+          "§7an enemy. Obtained from Fire Sales."
+        ]
+      ]
+    },
+    {
+      "id": "dec_lore_rune_ice_skates",
+      "context": "冰鞋符文说明",
+      "raw": "§7Shred that ice! Obtained from the Taylor Winter %1$s Bundle.",
+      "text": "Shred that ice! Obtained from the Taylor Winter %1$s Bundle.",
+      "placeholders": [
+        {
+          "token": "%1$s",
+          "type": "year",
+          "example": "2023",
+          "desc": "年份"
+        }
+      ],
+      "translate": true,
+      "zh": "尽情驰骋冰面! 获取自 Taylor %1$s 冬季礼包。",
+      "samples": [
+        [
+          "§7Shred that ice! Obtained from the",
+          "§7Taylor Winter 2023 Bundle."
+        ]
+      ]
+    },
+    {
+      "id": "dec_lore_rune_smitten_bundle",
+      "context": "倾心符文来源说明",
+      "raw": "§7Obtained from the Taylor Valentine's %1$s Bundle.",
+      "text": "Obtained from the Taylor Valentine's %1$s Bundle.",
+      "placeholders": [
+        {
+          "token": "%1$s",
+          "type": "year",
+          "example": "2024",
+          "desc": "年份"
+        }
+      ],
+      "translate": true,
+      "zh": "获取自 Taylor %1$s 情人节礼包。",
+      "samples": [
+        [
+          "§7Obtained from the Taylor Valentine's",
+          "§72024 Bundle."
+        ]
+      ]
+    },
+    {
+      "id": "dec_lore_rune_smitten_flavor",
+      "context": "倾心符文风味句",
+      "raw": "§7Do you want to be my lover?",
+      "text": "Do you want to be my lover?",
+      "placeholders": [],
+      "translate": true,
+      "zh": "你愿意成为我的恋人吗?",
+      "samples": [
+        [
+          "§7Do you want to be my lover?"
+        ]
+      ]
+    },
+    {
+      "id": "dec_lore_animates_dye_162875",
+      "context": "动态神话染料色值动画说明 #162875–#162876",
+      "raw": "§7Animates the color of an armor piece between §9#162875§7 and §9#162876§7!",
+      "text": "Animates the color of an armor piece between #162875 and #162876!",
+      "placeholders": [],
+      "translate": true,
+      "zh": "使一件护甲的颜色在 #162875 与 #162876 之间动态渐变!",
+      "segments": [
+        {
+          "color": "§7",
+          "text": "Animates the color of an armor piece between ",
+          "zh": "使一件护甲的颜色在 "
+        },
+        {
+          "color": "§9",
+          "text": "#162875",
+          "zh": "#162875"
+        },
+        {
+          "color": "§7",
+          "text": " and ",
+          "zh": " 与 "
+        },
+        {
+          "color": "§9",
+          "text": "#162876",
+          "zh": "#162876"
+        },
+        {
+          "color": "§7",
+          "text": "!",
+          "zh": " 之间动态渐变!"
+        }
+      ],
+      "samples": [
+        [
+          "§7Animates the color of an armor piece",
+          "§7between §9#162875§7 and §9#162876§7!"
+        ]
+      ]
+    },
+    {
+      "id": "dec_lore_animates_dye_6f5753",
+      "context": "动态神话染料色值动画说明 #6F5753–#715854",
+      "raw": "§7Animates the color of an armor piece between §a#6F5753§7 and §a#715854§7!",
+      "text": "Animates the color of an armor piece between #6F5753 and #715854!",
+      "placeholders": [],
+      "translate": true,
+      "zh": "使一件护甲的颜色在 #6F5753 与 #715854 之间动态渐变!",
+      "segments": [
+        {
+          "color": "§7",
+          "text": "Animates the color of an armor piece between ",
+          "zh": "使一件护甲的颜色在 "
+        },
+        {
+          "color": "§a",
+          "text": "#6F5753",
+          "zh": "#6F5753"
+        },
+        {
+          "color": "§7",
+          "text": " and ",
+          "zh": " 与 "
+        },
+        {
+          "color": "§a",
+          "text": "#715854",
+          "zh": "#715854"
+        },
+        {
+          "color": "§7",
+          "text": "!",
+          "zh": " 之间动态渐变!"
+        }
+      ],
+      "samples": [
+        [
+          "§7Animates the color of an armor piece",
+          "§7between §a#6F5753§7 and §a#715854§7!"
+        ]
+      ]
+    },
+    {
+      "id": "dec_lore_animates_dye_f06766",
+      "context": "动态神话染料色值动画说明 #F06766–#310417",
+      "raw": "§7Animates the color of an armor piece between §c#F06766§7 and §c#310417§7!",
+      "text": "Animates the color of an armor piece between #F06766 and #310417!",
+      "placeholders": [],
+      "translate": true,
+      "zh": "使一件护甲的颜色在 #F06766 与 #310417 之间动态渐变!",
+      "segments": [
+        {
+          "color": "§7",
+          "text": "Animates the color of an armor piece between ",
+          "zh": "使一件护甲的颜色在 "
+        },
+        {
+          "color": "§c",
+          "text": "#F06766",
+          "zh": "#F06766"
+        },
+        {
+          "color": "§7",
+          "text": " and ",
+          "zh": " 与 "
+        },
+        {
+          "color": "§c",
+          "text": "#310417",
+          "zh": "#310417"
+        },
+        {
+          "color": "§7",
+          "text": "!",
+          "zh": " 之间动态渐变!"
+        }
+      ],
+      "samples": [
+        [
+          "§7Animates the color of an armor piece",
+          "§7between §c#F06766§7 and §c#310417§7!"
+        ]
+      ]
+    },
+    {
+      "id": "dec_lore_flavor_cinderbat",
+      "context": "物品风味说明：Cinderbat 相关材料",
+      "raw": "§7Some say that the same substance can be found in the abdomen of Dragons, allowing them to breathe fire. Cinderbats are much cuter though.",
+      "text": "Some say that the same substance can be found in the abdomen of Dragons, allowing them to breathe fire. Cinderbats are much cuter though.",
+      "placeholders": [],
+      "translate": true,
+      "zh": "有人说巨龙腹中也有相同的物质，才让它们得以喷火。不过灰烬蝠可比巨龙可爱多了。",
+      "samples": [
+        [
+          "§7Some say that the same substance",
+          "§7can be found in the abdomen of",
+          "§7Dragons, allowing them to breathe",
+          "§7fire. Cinderbats are much cuter",
+          "§7though."
+        ]
+      ]
+    },
+    {
+      "id": "dec_lore_flavor_gold_fragments",
+      "context": "物品风味说明：黄金碎片",
+      "raw": "§6Gold§7, but broken into fragments. This makes it important somehow.",
+      "text": "Gold, but broken into fragments. This makes it important somehow.",
+      "placeholders": [],
+      "translate": true,
+      "zh": "黄金，不过碎成了几片。不知为何，这反而显得它更珍贵了。",
+      "segments": [
+        {
+          "color": "§6",
+          "text": "Gold",
+          "zh": "黄金"
+        },
+        {
+          "color": "§7",
+          "text": ", but broken into fragments. This makes it important somehow.",
+          "zh": "，不过碎成了几片。不知为何，这反而显得它更珍贵了。"
+        }
+      ],
+      "samples": [
+        [
+          "§6Gold§7, but broken into fragments. This",
+          "§7makes it important somehow."
+        ]
+      ]
+    },
+    {
+      "id": "dec_lore_flavor_gold_drink",
+      "context": "物品风味说明：金色酒杯",
+      "raw": "§7Said to make any drink inside it taste like §6gold§7.",
+      "text": "Said to make any drink inside it taste like gold.",
+      "placeholders": [],
+      "translate": true,
+      "zh": "据说倒进里面的任何饮品都会尝起来像黄金一样。",
+      "segments": [
+        {
+          "color": "§7",
+          "text": "Said to make any drink inside it taste like ",
+          "zh": "据说倒进里面的任何饮品都会尝起来像"
+        },
+        {
+          "color": "§6",
+          "text": "gold",
+          "zh": "黄金"
+        },
+        {
+          "color": "§7",
+          "text": ".",
+          "zh": "一样。"
+        }
+      ],
+      "samples": [
+        [
+          "§7Said to make any drink inside it taste",
+          "§7like §6gold§7."
+        ]
+      ]
+    },
+    {
+      "id": "dec_lore_flavor_agarimoo_tongue",
+      "context": "物品风味说明：Agarimoo 舌头",
+      "raw": "§7Agarimoos have five stomachs and 3 tongues. For this specific Agarimoo, past tense is more accurate.",
+      "text": "Agarimoos have five stomachs and 3 tongues. For this specific Agarimoo, past tense is more accurate.",
+      "placeholders": [],
+      "translate": true,
+      "zh": "Agarimoo 长着五个胃和 3 条舌头。不过对眼前这只来说，用过去时态更准确。",
+      "samples": [
+        [
+          "§7Agarimoos have five stomachs and 3",
+          "§7tongues. For this specific Agarimoo,",
+          "§7past tense is more accurate."
+        ]
+      ]
+    },
+    {
+      "id": "dec_lore_flavor_frog_prince_jewel",
+      "context": "物品风味说明：青蛙王子冠冕宝石",
+      "raw": "§7A splendid jewel, once thrown into the Lotus Eater's pond as tribute. It now serves as the centerpiece of the Frog Prince's makeshift crown.",
+      "text": "A splendid jewel, once thrown into the Lotus Eater's pond as tribute. It now serves as the centerpiece of the Frog Prince's makeshift crown.",
+      "placeholders": [],
+      "translate": true,
+      "zh": "一颗璀璨的宝石，曾作为贡品投入食莲者的池塘。如今它镶嵌在青蛙王子那顶简陋王冠的正中央。",
+      "samples": [
+        [
+          "§7A splendid jewel, once thrown into",
+          "§7the Lotus Eater's pond as tribute. It",
+          "§7now serves as the centerpiece of",
+          "§7the Frog Prince's makeshift crown."
+        ]
+      ]
+    },
+    {
+      "id": "dec_lore_flavor_refined_heavy_rock",
+      "context": "物品风味说明：精炼重岩",
+      "raw": "§7A refined form of heavy rock from the darkest depths.",
+      "text": "A refined form of heavy rock from the darkest depths.",
+      "placeholders": [],
+      "translate": true,
+      "zh": "源自幽暗深渊的精炼重岩。",
+      "samples": [
+        [
+          "§7A refined form of heavy rock from",
+          "§7the darkest depths."
+        ]
+      ]
+    },
+    {
+      "id": "dec_lore_widget_shows_accessory_bag",
+      "context": "小部件说明：在指定区域显示饰品袋信息",
+      "raw": "§7Shows your Accessory Bag when in the %1$s.",
+      "text": "Shows your Accessory Bag when in the %1$s.",
+      "placeholders": [
+        {
+          "token": "%1$s",
+          "type": "location_name",
+          "example": "Dwarven Mines",
+          "desc": "区域名"
+        }
+      ],
+      "translate": true,
+      "zh": "在%1$s中显示你的饰品袋信息。",
+      "samples": [
+        [
+          "§7Shows your Accessory Bag when in",
+          "§7the Dwarven Mines."
+        ]
+      ]
+    },
+    {
+      "id": "dec_lore_widget_shows_event_timers",
+      "context": "小部件说明：在指定区域显示各类活动倒计时",
+      "raw": "§7Shows timers from various events when in the %1$s.",
+      "text": "Shows timers from various events when in the %1$s.",
+      "placeholders": [
+        {
+          "token": "%1$s",
+          "type": "location_name",
+          "example": "Dwarven Mines",
+          "desc": "区域名"
+        }
+      ],
+      "translate": true,
+      "zh": "在%1$s中显示各类活动的倒计时。",
+      "samples": [
+        [
+          "§7Shows timers from various events",
+          "§7when in the Dwarven Mines."
+        ]
+      ]
+    },
+    {
+      "id": "dec_lore_taming_extra_pet_exp",
+      "context": "驯养技能升级奖励：额外宠物经验",
+      "raw": "§fGain §a%1$s§f extra pet exp.",
+      "text": "Gain %1$s extra pet exp.",
+      "placeholders": [
+        {
+          "token": "%1$s",
+          "type": "percentage",
+          "example": "1%",
+          "desc": "宠物经验增幅"
+        }
+      ],
+      "translate": true,
+      "zh": "额外获得 %1$s 宠物经验。",
+      "segments": [
+        {
+          "color": "§f",
+          "text": "Gain ",
+          "zh": "额外获得 "
+        },
+        {
+          "color": "§a",
+          "text": "%1$s",
+          "zh": "%1$s"
+        },
+        {
+          "color": "§f",
+          "text": " extra pet exp.",
+          "zh": " 宠物经验。"
+        }
+      ],
+      "samples": [
+        [
+          "    §fGain §a1%§f extra pet exp."
+        ]
+      ]
+    },
+    {
+      "id": "dec_lore_taming_exp_share_rate",
+      "context": "驯养技能升级奖励：经验共享比例",
+      "raw": "§8+§fGain §a%1$s §fExp Share rate.",
+      "text": "+Gain %1$s Exp Share rate.",
+      "placeholders": [
+        {
+          "token": "%1$s",
+          "type": "percentage",
+          "example": "0.2%",
+          "desc": "经验共享比例"
+        }
+      ],
+      "translate": true,
+      "zh": "+经验共享比例提高 %1$s。",
+      "segments": [
+        {
+          "color": "§8",
+          "text": "+",
+          "zh": "+"
+        },
+        {
+          "color": "§f",
+          "text": "Gain ",
+          "zh": "经验共享比例提高 "
+        },
+        {
+          "color": "§a",
+          "text": "%1$s ",
+          "zh": "%1$s"
+        },
+        {
+          "color": "§f",
+          "text": "Exp Share rate.",
+          "zh": "。"
+        }
+      ],
+      "samples": [
+        [
+          "  §8+§fGain §a0.2% §fExp Share rate."
+        ]
+      ]
+    }
+  ]
+}

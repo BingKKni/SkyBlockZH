@@ -1,0 +1,2894 @@
+{
+  "source": "SkyZH_Logs 双机运行时采集",
+  "fetched_at": "2026-12-01",
+  "verified_ingame": true,
+  "lines": [
+    {
+      "id": "dec_item_attr_skill_mining",
+      "context": "狩猎箱属性分类标题：挖矿",
+      "raw": "§6%1$s §8(Mining)",
+      "text": "%1$s (Mining)",
+      "placeholders": [
+        {
+          "token": "%1$s",
+          "type": "category_name",
+          "example": "Fungy Luck",
+          "desc": "属性名"
+        }
+      ],
+      "translate": true,
+      "zh": "%1$s (挖矿)",
+      "segments": [
+        {
+          "color": "§6",
+          "text": "%1$s ",
+          "zh": "%1$s "
+        },
+        {
+          "color": "§8",
+          "text": "(Mining)",
+          "zh": "(挖矿)"
+        }
+      ]
+    },
+    {
+      "id": "dec_item_attr_skill_farming",
+      "context": "狩猎箱属性分类标题：农业",
+      "raw": "§6%1$s §8(Farming)",
+      "text": "%1$s (Farming)",
+      "placeholders": [
+        {
+          "token": "%1$s",
+          "type": "category_name",
+          "example": "Visitor Copper",
+          "desc": "属性名"
+        }
+      ],
+      "translate": true,
+      "zh": "%1$s (农业)",
+      "segments": [
+        {
+          "color": "§6",
+          "text": "%1$s ",
+          "zh": "%1$s "
+        },
+        {
+          "color": "§8",
+          "text": "(Farming)",
+          "zh": "(农业)"
+        }
+      ]
+    },
+    {
+      "id": "dec_item_attr_skill_fishing",
+      "context": "狩猎箱属性分类标题：钓鱼",
+      "raw": "§6%1$s §8(Fishing)",
+      "text": "%1$s (Fishing)",
+      "placeholders": [
+        {
+          "token": "%1$s",
+          "type": "category_name",
+          "example": "Loch Hook",
+          "desc": "属性名"
+        }
+      ],
+      "translate": true,
+      "zh": "%1$s (钓鱼)",
+      "segments": [
+        {
+          "color": "§6",
+          "text": "%1$s ",
+          "zh": "%1$s "
+        },
+        {
+          "color": "§8",
+          "text": "(Fishing)",
+          "zh": "(钓鱼)"
+        }
+      ]
+    },
+    {
+      "id": "dec_item_attr_skill_foraging",
+      "context": "狩猎箱属性分类标题：伐木",
+      "raw": "§6%1$s §8(Foraging)",
+      "text": "%1$s (Foraging)",
+      "placeholders": [
+        {
+          "token": "%1$s",
+          "type": "category_name",
+          "example": "Chop",
+          "desc": "属性名"
+        }
+      ],
+      "translate": true,
+      "zh": "%1$s (伐木)",
+      "segments": [
+        {
+          "color": "§6",
+          "text": "%1$s ",
+          "zh": "%1$s "
+        },
+        {
+          "color": "§8",
+          "text": "(Foraging)",
+          "zh": "(伐木)"
+        }
+      ]
+    },
+    {
+      "id": "dec_item_attr_skill_taming",
+      "context": "狩猎箱属性分类标题：驯养",
+      "raw": "§6%1$s §8(Taming)",
+      "text": "%1$s (Taming)",
+      "placeholders": [
+        {
+          "token": "%1$s",
+          "type": "category_name",
+          "example": "Battle Frog",
+          "desc": "属性名"
+        }
+      ],
+      "translate": true,
+      "zh": "%1$s (驯养)",
+      "segments": [
+        {
+          "color": "§6",
+          "text": "%1$s ",
+          "zh": "%1$s "
+        },
+        {
+          "color": "§8",
+          "text": "(Taming)",
+          "zh": "(驯养)"
+        }
+      ]
+    },
+    {
+      "id": "dec_item_attr_skill_enchanting",
+      "context": "狩猎箱属性分类标题：附魔",
+      "raw": "§6%1$s §8(Enchanting)",
+      "text": "%1$s (Enchanting)",
+      "placeholders": [
+        {
+          "token": "%1$s",
+          "type": "category_name",
+          "example": "Bone Font",
+          "desc": "属性名"
+        }
+      ],
+      "translate": true,
+      "zh": "%1$s (附魔)",
+      "segments": [
+        {
+          "color": "§6",
+          "text": "%1$s ",
+          "zh": "%1$s "
+        },
+        {
+          "color": "§8",
+          "text": "(Enchanting)",
+          "zh": "(附魔)"
+        }
+      ]
+    },
+    {
+      "id": "dec_item_attr_skill_alchemy",
+      "context": "狩猎箱属性分类标题：炼药",
+      "raw": "§6%1$s §8(Alchemy)",
+      "text": "%1$s (Alchemy)",
+      "placeholders": [
+        {
+          "token": "%1$s",
+          "type": "category_name",
+          "example": "Witch's Fortune",
+          "desc": "属性名"
+        }
+      ],
+      "translate": true,
+      "zh": "%1$s (炼药)",
+      "segments": [
+        {
+          "color": "§6",
+          "text": "%1$s ",
+          "zh": "%1$s "
+        },
+        {
+          "color": "§8",
+          "text": "(Alchemy)",
+          "zh": "(炼药)"
+        }
+      ]
+    },
+    {
+      "id": "dec_item_fast_fisher",
+      "context": "钓鱼技能特权标题：疾速钓手",
+      "raw": "§eFast Fisher %s",
+      "text": "Fast Fisher %s",
+      "placeholders": [
+        {
+          "token": "%s",
+          "type": "tier",
+          "example": "XXVII",
+          "desc": "特权等级"
+        }
+      ],
+      "translate": true,
+      "zh": "疾速钓手 %s"
+    },
+    {
+      "id": "dec_item_trawler",
+      "context": "钓鱼技能特权标题：拖网渔夫",
+      "raw": "§eTrawler %s",
+      "text": "Trawler %s",
+      "placeholders": [
+        {
+          "token": "%s",
+          "type": "tier",
+          "example": "XXVII",
+          "desc": "特权等级"
+        }
+      ],
+      "translate": true,
+      "zh": "拖网渔夫 %s"
+    },
+    {
+      "id": "dec_item_widget_accessory_bag_hdr",
+      "context": "Tab 小部件预览标题：饰品袋",
+      "raw": "§8⬛§e§lAccessory Bag:",
+      "text": "⬛Accessory Bag:",
+      "placeholders": [],
+      "translate": true,
+      "zh": "⬛饰品袋:",
+      "segments": [
+        {
+          "color": "§8",
+          "text": "⬛",
+          "zh": "⬛"
+        },
+        {
+          "color": "§e§l",
+          "text": "Accessory Bag:",
+          "zh": "饰品袋:"
+        }
+      ]
+    },
+    {
+      "id": "dec_item_widget_selected_power",
+      "context": "Tab 小部件预览行：当前饰品能力",
+      "raw": "§8⬛§f Selected Power: §a%s",
+      "text": "⬛ Selected Power: %s",
+      "placeholders": [
+        {
+          "token": "%s",
+          "type": "accessory_power",
+          "example": "Forceful",
+          "desc": "饰品能力"
+        }
+      ],
+      "translate": true,
+      "zh": "⬛ 当前能力: %s",
+      "segments": [
+        {
+          "color": "§8",
+          "text": "⬛",
+          "zh": "⬛"
+        },
+        {
+          "color": "§f",
+          "text": " Selected Power: ",
+          "zh": " 当前能力: "
+        },
+        {
+          "color": "§a",
+          "text": "%s",
+          "zh": "%s"
+        }
+      ]
+    },
+    {
+      "id": "dec_item_widget_tuning",
+      "context": "Tab 小部件预览行：调优属性",
+      "raw": "§8⬛§f Tuning: §c%s",
+      "text": "⬛ Tuning: %s",
+      "placeholders": [
+        {
+          "token": "%s",
+          "type": "raw",
+          "example": "+83❁",
+          "desc": "调优数值与图标"
+        }
+      ],
+      "translate": true,
+      "zh": "⬛ 调优: %s",
+      "segments": [
+        {
+          "color": "§8",
+          "text": "⬛",
+          "zh": "⬛"
+        },
+        {
+          "color": "§f",
+          "text": " Tuning: ",
+          "zh": " 调优: "
+        },
+        {
+          "color": "§c",
+          "text": "%s",
+          "zh": "%s"
+        }
+      ]
+    },
+    {
+      "id": "dec_item_widget_slots",
+      "context": "Tab 小部件预览行：饰品槽位",
+      "raw": "§8⬛§f Slots: §e%1$s §7/ §e%2$s",
+      "text": "⬛ Slots: %1$s / %2$s",
+      "placeholders": [
+        {
+          "token": "%1$s",
+          "type": "number",
+          "example": "91",
+          "desc": "已用槽位"
+        },
+        {
+          "token": "%2$s",
+          "type": "number",
+          "example": "96",
+          "desc": "总槽位"
+        }
+      ],
+      "translate": true,
+      "zh": "⬛ 槽位: %1$s / %2$s",
+      "segments": [
+        {
+          "color": "§8",
+          "text": "⬛",
+          "zh": "⬛"
+        },
+        {
+          "color": "§f",
+          "text": " Slots: ",
+          "zh": " 槽位: "
+        },
+        {
+          "color": "§e",
+          "text": "%1$s ",
+          "zh": "%1$s "
+        },
+        {
+          "color": "§7",
+          "text": "/ ",
+          "zh": "/ "
+        },
+        {
+          "color": "§e",
+          "text": "%2$s",
+          "zh": "%2$s"
+        }
+      ]
+    },
+    {
+      "id": "dec_item_widget_profile",
+      "context": "Tab 小部件预览行：当前档案",
+      "raw": "§8⬛§e§lProfile: §a%s",
+      "text": "⬛Profile: %s",
+      "placeholders": [
+        {
+          "token": "%s",
+          "type": "profile_name",
+          "example": "Papaya",
+          "desc": "档案名"
+        }
+      ],
+      "translate": true,
+      "zh": "⬛档案: %s",
+      "segments": [
+        {
+          "color": "§8",
+          "text": "⬛",
+          "zh": "⬛"
+        },
+        {
+          "color": "§e§l",
+          "text": "Profile: ",
+          "zh": "档案: "
+        },
+        {
+          "color": "§a",
+          "text": "%s",
+          "zh": "%s"
+        }
+      ]
+    },
+    {
+      "id": "dec_item_widget_bank_dual",
+      "context": "Tab 小部件预览行：银行双账户余额",
+      "raw": "§8⬛§f Bank: §6%1$s§7 / §6%2$s",
+      "text": "⬛ Bank: %1$s / %2$s",
+      "placeholders": [
+        {
+          "token": "%1$s",
+          "type": "number",
+          "example": "50.7M",
+          "desc": "合作账户余额"
+        },
+        {
+          "token": "%2$s",
+          "type": "number",
+          "example": "49.5M",
+          "desc": "个人账户余额"
+        }
+      ],
+      "translate": true,
+      "zh": "⬛ 银行: %1$s / %2$s",
+      "segments": [
+        {
+          "color": "§8",
+          "text": "⬛",
+          "zh": "⬛"
+        },
+        {
+          "color": "§f",
+          "text": " Bank: ",
+          "zh": " 银行: "
+        },
+        {
+          "color": "§6",
+          "text": "%1$s",
+          "zh": "%1$s"
+        },
+        {
+          "color": "§7",
+          "text": " / ",
+          "zh": " / "
+        },
+        {
+          "color": "§6",
+          "text": "%2$s",
+          "zh": "%2$s"
+        }
+      ]
+    },
+    {
+      "id": "dec_item_widget_frozen_corpses_hdr",
+      "context": "Tab 小部件预览标题：冰封尸体",
+      "raw": "§8⬛§b§lFrozen Corpses:",
+      "text": "⬛Frozen Corpses:",
+      "placeholders": [],
+      "translate": true,
+      "zh": "⬛冰封尸体:",
+      "segments": [
+        {
+          "color": "§8",
+          "text": "⬛",
+          "zh": "⬛"
+        },
+        {
+          "color": "§b§l",
+          "text": "Frozen Corpses:",
+          "zh": "冰封尸体:"
+        }
+      ]
+    },
+    {
+      "id": "dec_item_widget_corpse_looted",
+      "context": "Tab 小部件预览行：冰封尸体已搜刮",
+      "raw": "§8⬛§f §9%1$s§f: §a§lLOOTED",
+      "text": "⬛ %1$s: LOOTED",
+      "placeholders": [
+        {
+          "token": "%1$s",
+          "type": "category_name",
+          "example": "Lapis",
+          "desc": "尸体类型"
+        }
+      ],
+      "translate": true,
+      "zh": "⬛ %1$s: 已搜刮",
+      "segments": [
+        {
+          "color": "§8",
+          "text": "⬛",
+          "zh": "⬛"
+        },
+        {
+          "color": "§f",
+          "text": " ",
+          "zh": " "
+        },
+        {
+          "color": "§9",
+          "text": "%1$s",
+          "zh": "%1$s"
+        },
+        {
+          "color": "§f",
+          "text": ": ",
+          "zh": ": "
+        },
+        {
+          "color": "§a§l",
+          "text": "LOOTED",
+          "zh": "已搜刮"
+        }
+      ]
+    },
+    {
+      "id": "dec_item_widget_corpse_not_looted",
+      "context": "Tab 小部件预览行：冰封尸体未搜刮",
+      "raw": "§8⬛§f §7%1$s§f: §c§lNOT LOOTED",
+      "text": "⬛ %1$s: NOT LOOTED",
+      "placeholders": [
+        {
+          "token": "%1$s",
+          "type": "category_name",
+          "example": "Tungsten",
+          "desc": "尸体类型"
+        }
+      ],
+      "translate": true,
+      "zh": "⬛ %1$s: 未搜刮",
+      "segments": [
+        {
+          "color": "§8",
+          "text": "⬛",
+          "zh": "⬛"
+        },
+        {
+          "color": "§f",
+          "text": " ",
+          "zh": " "
+        },
+        {
+          "color": "§7",
+          "text": "%1$s",
+          "zh": "%1$s"
+        },
+        {
+          "color": "§f",
+          "text": ": ",
+          "zh": ": "
+        },
+        {
+          "color": "§c§l",
+          "text": "NOT LOOTED",
+          "zh": "未搜刮"
+        }
+      ]
+    },
+    {
+      "id": "dec_item_widget_crystals_hdr",
+      "context": "Tab 小部件预览标题：水晶",
+      "raw": "§8⬛§b§lCrystals:",
+      "text": "⬛Crystals:",
+      "placeholders": [],
+      "translate": true,
+      "zh": "⬛水晶:",
+      "segments": [
+        {
+          "color": "§8",
+          "text": "⬛",
+          "zh": "⬛"
+        },
+        {
+          "color": "§b§l",
+          "text": "Crystals:",
+          "zh": "水晶:"
+        }
+      ]
+    },
+    {
+      "id": "dec_item_widget_crystal_not_found",
+      "context": "Tab 小部件预览行：水晶未找到",
+      "raw": "§8⬛§f §9%1$s§f: §c✖ Not Found",
+      "text": "⬛ %1$s: ✖ Not Found",
+      "placeholders": [
+        {
+          "token": "%1$s",
+          "type": "gemstone_kind",
+          "example": "Aquamarine",
+          "desc": "宝石种类"
+        }
+      ],
+      "translate": true,
+      "zh": "⬛ %1$s: ✖ 未找到",
+      "segments": [
+        {
+          "color": "§8",
+          "text": "⬛",
+          "zh": "⬛"
+        },
+        {
+          "color": "§f",
+          "text": " ",
+          "zh": " "
+        },
+        {
+          "color": "§9",
+          "text": "%1$s",
+          "zh": "%1$s"
+        },
+        {
+          "color": "§f",
+          "text": ": ",
+          "zh": ": "
+        },
+        {
+          "color": "§c",
+          "text": "✖ Not Found",
+          "zh": "✖ 未找到"
+        }
+      ]
+    },
+    {
+      "id": "dec_item_widget_crystal_found",
+      "context": "Tab 小部件预览行：水晶已找到",
+      "raw": "§8⬛§f §2%1$s§f: §a✔ Found",
+      "text": "⬛ %1$s: ✔ Found",
+      "placeholders": [
+        {
+          "token": "%1$s",
+          "type": "gemstone_kind",
+          "example": "Peridot",
+          "desc": "宝石种类"
+        }
+      ],
+      "translate": true,
+      "zh": "⬛ %1$s: ✔ 已找到",
+      "segments": [
+        {
+          "color": "§8",
+          "text": "⬛",
+          "zh": "⬛"
+        },
+        {
+          "color": "§f",
+          "text": " ",
+          "zh": " "
+        },
+        {
+          "color": "§2",
+          "text": "%1$s",
+          "zh": "%1$s"
+        },
+        {
+          "color": "§f",
+          "text": ": ",
+          "zh": ": "
+        },
+        {
+          "color": "§a",
+          "text": "✔ Found",
+          "zh": "✔ 已找到"
+        }
+      ]
+    },
+    {
+      "id": "dec_item_widget_bestiary_hdr",
+      "context": "Tab 小部件预览标题：生物图鉴",
+      "raw": "§8⬛§6§lBestiary:",
+      "text": "⬛Bestiary:",
+      "placeholders": [],
+      "translate": true,
+      "zh": "⬛生物图鉴:",
+      "segments": [
+        {
+          "color": "§8",
+          "text": "⬛",
+          "zh": "⬛"
+        },
+        {
+          "color": "§6§l",
+          "text": "Bestiary:",
+          "zh": "生物图鉴:"
+        }
+      ]
+    },
+    {
+      "id": "dec_item_widget_bestiary_max",
+      "context": "Tab 小部件预览行：生物图鉴满级",
+      "raw": "§8⬛§f %1$s %2$s: §b§lMAX",
+      "text": "⬛ %1$s %2$s: MAX",
+      "placeholders": [
+        {
+          "token": "%1$s",
+          "type": "mob_name",
+          "example": "Glacite Bowman",
+          "desc": "怪物名"
+        },
+        {
+          "token": "%2$s",
+          "type": "number",
+          "example": "15",
+          "desc": "图鉴等级"
+        }
+      ],
+      "translate": true,
+      "zh": "⬛ %1$s %2$s: 已满级",
+      "segments": [
+        {
+          "color": "§8",
+          "text": "⬛",
+          "zh": "⬛"
+        },
+        {
+          "color": "§f",
+          "text": " %1$s %2$s: ",
+          "zh": " %1$s %2$s: "
+        },
+        {
+          "color": "§b§l",
+          "text": "MAX",
+          "zh": "已满级"
+        }
+      ]
+    },
+    {
+      "id": "dec_item_widget_pity_hdr",
+      "context": "Tab 小部件预览标题：保底计数",
+      "raw": "§8⬛§d§lPity:",
+      "text": "⬛Pity:",
+      "placeholders": [],
+      "translate": true,
+      "zh": "⬛保底:",
+      "segments": [
+        {
+          "color": "§8",
+          "text": "⬛",
+          "zh": "⬛"
+        },
+        {
+          "color": "§d§l",
+          "text": "Pity:",
+          "zh": "保底:"
+        }
+      ]
+    },
+    {
+      "id": "dec_item_widget_pity_mineshafts",
+      "map_refs": [
+        {
+          "text": "Glacite Mineshafts",
+          "zh": "极冰矿井"
+        }
+      ],
+      "context": "Tab 小部件预览行：极冰矿井保底进度",
+      "raw": "§8⬛§f Glacite Mineshafts: §a%1$s/%2$s",
+      "text": "⬛ Glacite Mineshafts: %1$s/%2$s",
+      "placeholders": [
+        {
+          "token": "%1$s",
+          "type": "number",
+          "example": "448",
+          "desc": "当前计数"
+        },
+        {
+          "token": "%2$s",
+          "type": "number",
+          "example": "2,000",
+          "desc": "上限"
+        }
+      ],
+      "translate": true,
+      "zh": "⬛ 极冰矿井: %1$s/%2$s",
+      "segments": [
+        {
+          "color": "§8",
+          "text": "⬛",
+          "zh": "⬛"
+        },
+        {
+          "color": "§f",
+          "text": " Glacite Mineshafts: ",
+          "zh": " 极冰矿井: "
+        },
+        {
+          "color": "§a",
+          "text": "%1$s/%2$s",
+          "zh": "%1$s/%2$s"
+        }
+      ]
+    },
+    {
+      "id": "dec_item_widget_max_level",
+      "context": "Tab 小部件预览行：宠物满级",
+      "raw": "§8⬛§f §b§lMAX LEVEL",
+      "text": "⬛ MAX LEVEL",
+      "placeholders": [],
+      "translate": true,
+      "zh": "⬛ 已满级",
+      "segments": [
+        {
+          "color": "§8",
+          "text": "⬛",
+          "zh": "⬛"
+        },
+        {
+          "color": "§f",
+          "text": " ",
+          "zh": " "
+        },
+        {
+          "color": "§b§l",
+          "text": "MAX LEVEL",
+          "zh": "已满级"
+        }
+      ]
+    },
+    {
+      "id": "dec_item_widget_maniac_slayer_done",
+      "context": "Tab 小部件预览行：极冰狂人委托完成",
+      "raw": "§8⬛§f Maniac Slayer: §aDONE",
+      "text": "⬛ Maniac Slayer: DONE",
+      "placeholders": [],
+      "translate": true,
+      "zh": "⬛ 狂人猎手: 已完成",
+      "segments": [
+        {
+          "color": "§8",
+          "text": "⬛",
+          "zh": "⬛"
+        },
+        {
+          "color": "§f",
+          "text": " Maniac Slayer: ",
+          "zh": " 狂人猎手: "
+        },
+        {
+          "color": "§a",
+          "text": "DONE",
+          "zh": "已完成"
+        }
+      ]
+    },
+    {
+      "id": "dec_item_widget_fetchur_avail",
+      "context": "Tab 小部件预览行：Fetchur 可用",
+      "raw": "§8⬛§f Fetchur: §aAvailable",
+      "text": "⬛ Fetchur: Available",
+      "placeholders": [],
+      "translate": true,
+      "zh": "⬛ Fetchur: 可完成",
+      "segments": [
+        {
+          "color": "§8",
+          "text": "⬛",
+          "zh": "⬛"
+        },
+        {
+          "color": "§f",
+          "text": " Fetchur: ",
+          "zh": " Fetchur: "
+        },
+        {
+          "color": "§a",
+          "text": "Available",
+          "zh": "可完成"
+        }
+      ]
+    },
+    {
+      "id": "dec_item_widget_puzzler_avail",
+      "context": "Tab 小部件预览行：Puzzler 可用",
+      "raw": "§8⬛§f Puzzler: §aAvailable",
+      "text": "⬛ Puzzler: Available",
+      "placeholders": [],
+      "translate": true,
+      "zh": "⬛ Puzzler: 可完成",
+      "segments": [
+        {
+          "color": "§8",
+          "text": "⬛",
+          "zh": "⬛"
+        },
+        {
+          "color": "§f",
+          "text": " Puzzler: ",
+          "zh": " Puzzler: "
+        },
+        {
+          "color": "§a",
+          "text": "Available",
+          "zh": "可完成"
+        }
+      ]
+    },
+    {
+      "id": "dec_item_widget_msb_cd",
+      "context": "Tab 小部件预览行：挖掘速度爆发冷却",
+      "raw": "§8⬛§f Mining Speed Boost: §c%s",
+      "text": "⬛ Mining Speed Boost: %s",
+      "placeholders": [
+        {
+          "token": "%s",
+          "type": "duration",
+          "example": "12s",
+          "desc": "冷却时长"
+        }
+      ],
+      "translate": true,
+      "zh": "⬛ 挖掘速度爆发: %s",
+      "segments": [
+        {
+          "color": "§8",
+          "text": "⬛",
+          "zh": "⬛"
+        },
+        {
+          "color": "§f",
+          "text": " Mining Speed Boost: ",
+          "zh": " 挖掘速度爆发: "
+        },
+        {
+          "color": "§c",
+          "text": "%s",
+          "zh": "%s"
+        }
+      ]
+    },
+    {
+      "id": "dec_item_widget_locked",
+      "context": "小部件顺序列表：已锁定",
+      "raw": "§c%s Widget (LOCKED)",
+      "text": "%s Widget (LOCKED)",
+      "placeholders": [
+        {
+          "token": "%s",
+          "type": "category_name",
+          "example": "General Info",
+          "desc": "小部件名"
+        }
+      ],
+      "translate": true,
+      "zh": "%s小部件 (已锁定)"
+    },
+    {
+      "id": "dec_item_widget_editing",
+      "context": "小部件顺序列表：正在编辑",
+      "raw": "§a%s Widget (EDITING)",
+      "text": "%s Widget (EDITING)",
+      "placeholders": [
+        {
+          "token": "%s",
+          "type": "category_name",
+          "example": "Daily Quests",
+          "desc": "小部件名"
+        }
+      ],
+      "translate": true,
+      "zh": "%s小部件 (编辑中)"
+    },
+    {
+      "id": "dec_item_cosmetic_fire_sale_dyes",
+      "context": "外观浏览器分类：限时特卖染料",
+      "raw": "§8◼ §7Fire Sale Dyes",
+      "text": "◼ Fire Sale Dyes",
+      "placeholders": [],
+      "translate": true,
+      "zh": "◼ 限时特卖染料",
+      "segments": [
+        {
+          "color": "§8",
+          "text": "◼ ",
+          "zh": "◼ "
+        },
+        {
+          "color": "§7",
+          "text": "Fire Sale Dyes",
+          "zh": "限时特卖染料"
+        }
+      ]
+    },
+    {
+      "id": "dec_item_cosmetic_taylor_dyes",
+      "context": "外观浏览器分类：Taylor 染料",
+      "raw": "§8◼ §7Taylor Dyes",
+      "text": "◼ Taylor Dyes",
+      "placeholders": [],
+      "translate": true,
+      "zh": "◼ Taylor 染料",
+      "segments": [
+        {
+          "color": "§8",
+          "text": "◼ ",
+          "zh": "◼ "
+        },
+        {
+          "color": "§7",
+          "text": "Taylor Dyes",
+          "zh": "Taylor 染料"
+        }
+      ]
+    },
+    {
+      "id": "dec_item_cosmetic_pet_skins",
+      "context": "外观浏览器分类标题：宠物皮肤",
+      "raw": "§bPet Skins",
+      "text": "Pet Skins",
+      "placeholders": [],
+      "translate": true,
+      "zh": "宠物皮肤"
+    },
+    {
+      "id": "dec_item_cosmetic_helmet_skins",
+      "context": "外观浏览器分类标题：头盔皮肤",
+      "raw": "§2Helmet Skins",
+      "text": "Helmet Skins",
+      "placeholders": [],
+      "translate": true,
+      "zh": "头盔皮肤"
+    },
+    {
+      "id": "dec_item_cosmetic_other_skins",
+      "context": "外观浏览器分类标题：其他皮肤",
+      "raw": "§eOther Skins",
+      "text": "Other Skins",
+      "placeholders": [],
+      "translate": true,
+      "zh": "其他皮肤"
+    },
+    {
+      "id": "dec_item_cosmetic_event_pet_skins",
+      "context": "外观浏览器子分类：活动宠物皮肤",
+      "raw": "§8◼ §7Event Pet Skins",
+      "text": "◼ Event Pet Skins",
+      "placeholders": [],
+      "translate": true,
+      "zh": "◼ 活动宠物皮肤",
+      "segments": [
+        {
+          "color": "§8",
+          "text": "◼ ",
+          "zh": "◼ "
+        },
+        {
+          "color": "§7",
+          "text": "Event Pet Skins",
+          "zh": "活动宠物皮肤"
+        }
+      ]
+    },
+    {
+      "id": "dec_item_cosmetic_fire_sale_pet_skins",
+      "context": "外观浏览器子分类：限时特卖宠物皮肤",
+      "raw": "§8◼ §7Fire Sale Pet Skins",
+      "text": "◼ Fire Sale Pet Skins",
+      "placeholders": [],
+      "translate": true,
+      "zh": "◼ 限时特卖宠物皮肤",
+      "segments": [
+        {
+          "color": "§8",
+          "text": "◼ ",
+          "zh": "◼ "
+        },
+        {
+          "color": "§7",
+          "text": "Fire Sale Pet Skins",
+          "zh": "限时特卖宠物皮肤"
+        }
+      ]
+    },
+    {
+      "id": "dec_item_cosmetic_taylor_pet_skins",
+      "context": "外观浏览器子分类：Taylor 宠物皮肤",
+      "raw": "§8◼ §7Taylor Pet Skins",
+      "text": "◼ Taylor Pet Skins",
+      "placeholders": [],
+      "translate": true,
+      "zh": "◼ Taylor 宠物皮肤",
+      "segments": [
+        {
+          "color": "§8",
+          "text": "◼ ",
+          "zh": "◼ "
+        },
+        {
+          "color": "§7",
+          "text": "Taylor Pet Skins",
+          "zh": "Taylor 宠物皮肤"
+        }
+      ]
+    },
+    {
+      "id": "dec_item_cosmetic_event_helmet_skins",
+      "context": "外观浏览器子分类：活动头盔皮肤",
+      "raw": "§8◼ §7Event Helmet Skins",
+      "text": "◼ Event Helmet Skins",
+      "placeholders": [],
+      "translate": true,
+      "zh": "◼ 活动头盔皮肤",
+      "segments": [
+        {
+          "color": "§8",
+          "text": "◼ ",
+          "zh": "◼ "
+        },
+        {
+          "color": "§7",
+          "text": "Event Helmet Skins",
+          "zh": "活动头盔皮肤"
+        }
+      ]
+    },
+    {
+      "id": "dec_item_cosmetic_fire_sale_helmet_skins",
+      "context": "外观浏览器子分类：限时特卖头盔皮肤",
+      "raw": "§8◼ §7Fire Sale Helmet Skins",
+      "text": "◼ Fire Sale Helmet Skins",
+      "placeholders": [],
+      "translate": true,
+      "zh": "◼ 限时特卖头盔皮肤",
+      "segments": [
+        {
+          "color": "§8",
+          "text": "◼ ",
+          "zh": "◼ "
+        },
+        {
+          "color": "§7",
+          "text": "Fire Sale Helmet Skins",
+          "zh": "限时特卖头盔皮肤"
+        }
+      ]
+    },
+    {
+      "id": "dec_item_cosmetic_taylor_helmet_skins",
+      "context": "外观浏览器子分类：Taylor 头盔皮肤",
+      "raw": "§8◼ §7Taylor Helmet Skins",
+      "text": "◼ Taylor Helmet Skins",
+      "placeholders": [],
+      "translate": true,
+      "zh": "◼ Taylor 头盔皮肤",
+      "segments": [
+        {
+          "color": "§8",
+          "text": "◼ ",
+          "zh": "◼ "
+        },
+        {
+          "color": "§7",
+          "text": "Taylor Helmet Skins",
+          "zh": "Taylor 头盔皮肤"
+        }
+      ]
+    },
+    {
+      "id": "dec_item_cosmetic_skymart_barn_skins",
+      "context": "外观浏览器子分类：SkyMart 谷仓皮肤",
+      "raw": "§8◼ §7SkyMart Barn Skins",
+      "text": "◼ SkyMart Barn Skins",
+      "placeholders": [],
+      "translate": true,
+      "zh": "◼ SkyMart 谷仓皮肤",
+      "segments": [
+        {
+          "color": "§8",
+          "text": "◼ ",
+          "zh": "◼ "
+        },
+        {
+          "color": "§7",
+          "text": "SkyMart Barn Skins",
+          "zh": "SkyMart 谷仓皮肤"
+        }
+      ]
+    },
+    {
+      "id": "dec_item_cosmetic_fire_sale_barn_skins",
+      "context": "外观浏览器子分类：限时特卖谷仓皮肤",
+      "raw": "§8◼ §7Fire Sale Barn Skins",
+      "text": "◼ Fire Sale Barn Skins",
+      "placeholders": [],
+      "translate": true,
+      "zh": "◼ 限时特卖谷仓皮肤",
+      "segments": [
+        {
+          "color": "§8",
+          "text": "◼ ",
+          "zh": "◼ "
+        },
+        {
+          "color": "§7",
+          "text": "Fire Sale Barn Skins",
+          "zh": "限时特卖谷仓皮肤"
+        }
+      ]
+    },
+    {
+      "id": "dec_item_cosmetic_taylor_barn_skins",
+      "context": "外观浏览器子分类：Taylor 谷仓皮肤",
+      "raw": "§8◼ §7Taylor Barn Skins",
+      "text": "◼ Taylor Barn Skins",
+      "placeholders": [],
+      "translate": true,
+      "zh": "◼ Taylor 谷仓皮肤",
+      "segments": [
+        {
+          "color": "§8",
+          "text": "◼ ",
+          "zh": "◼ "
+        },
+        {
+          "color": "§7",
+          "text": "Taylor Barn Skins",
+          "zh": "Taylor 谷仓皮肤"
+        }
+      ]
+    },
+    {
+      "id": "dec_item_cosmetic_power_orb_skins",
+      "context": "外观浏览器子分类：能量球皮肤",
+      "raw": "§8◼ §7Power Orb Skins",
+      "text": "◼ Power Orb Skins",
+      "placeholders": [],
+      "translate": true,
+      "zh": "◼ 能量球皮肤",
+      "segments": [
+        {
+          "color": "§8",
+          "text": "◼ ",
+          "zh": "◼ "
+        },
+        {
+          "color": "§7",
+          "text": "Power Orb Skins",
+          "zh": "能量球皮肤"
+        }
+      ]
+    },
+    {
+      "id": "dec_item_cosmetic_backpack_skins",
+      "context": "外观浏览器子分类：背包皮肤",
+      "raw": "§8◼ §7Backpack Skins",
+      "text": "◼ Backpack Skins",
+      "placeholders": [],
+      "translate": true,
+      "zh": "◼ 背包皮肤",
+      "segments": [
+        {
+          "color": "§8",
+          "text": "◼ ",
+          "zh": "◼ "
+        },
+        {
+          "color": "§7",
+          "text": "Backpack Skins",
+          "zh": "背包皮肤"
+        }
+      ]
+    },
+    {
+      "id": "dec_item_cosmetic_minion_skins",
+      "context": "外观浏览器子分类：小人皮肤",
+      "raw": "§8◼ §7Minion Skins",
+      "text": "◼ Minion Skins",
+      "placeholders": [],
+      "translate": true,
+      "zh": "◼ 小人皮肤",
+      "segments": [
+        {
+          "color": "§8",
+          "text": "◼ ",
+          "zh": "◼ "
+        },
+        {
+          "color": "§7",
+          "text": "Minion Skins",
+          "zh": "小人皮肤"
+        }
+      ]
+    },
+    {
+      "id": "dec_item_cosmetic_fire_sale_runes",
+      "context": "外观浏览器子分类：限时特卖符文",
+      "raw": "§8◼ §7Fire Sale Runes",
+      "text": "◼ Fire Sale Runes",
+      "placeholders": [],
+      "translate": true,
+      "zh": "◼ 限时特卖符文",
+      "segments": [
+        {
+          "color": "§8",
+          "text": "◼ ",
+          "zh": "◼ "
+        },
+        {
+          "color": "§7",
+          "text": "Fire Sale Runes",
+          "zh": "限时特卖符文"
+        }
+      ]
+    },
+    {
+      "id": "dec_item_cosmetic_taylor_runes",
+      "context": "外观浏览器子分类：Taylor 符文",
+      "raw": "§8◼ §7Taylor Runes",
+      "text": "◼ Taylor Runes",
+      "placeholders": [],
+      "translate": true,
+      "zh": "◼ Taylor 符文",
+      "segments": [
+        {
+          "color": "§8",
+          "text": "◼ ",
+          "zh": "◼ "
+        },
+        {
+          "color": "§7",
+          "text": "Taylor Runes",
+          "zh": "Taylor 符文"
+        }
+      ]
+    },
+    {
+      "id": "dec_item_mythic_dye",
+      "context": "神话染料稀有度标签",
+      "raw": "§d§lMYTHIC DYE",
+      "text": "MYTHIC DYE",
+      "placeholders": [],
+      "translate": true,
+      "zh": "神话染料"
+    },
+    {
+      "id": "dec_item_stonks_auction_btn",
+      "context": "Stonks 拍卖行界面物品标题",
+      "raw": "§dStonks Auction",
+      "text": "Stonks Auction",
+      "placeholders": [],
+      "translate": true,
+      "zh": "Stonks 拍卖行"
+    },
+    {
+      "id": "dec_item_stonks_claim_auctions",
+      "context": "Stonks 拍卖行领取按钮",
+      "raw": "§aClaim Auctions",
+      "text": "Claim Auctions",
+      "placeholders": [],
+      "translate": true,
+      "zh": "领取拍卖物品"
+    },
+    {
+      "id": "dec_item_stonks_no_items_claim",
+      "context": "Stonks 拍卖行无物品可领取提示",
+      "raw": "§cYou currently have no items to claim!",
+      "text": "You currently have no items to claim!",
+      "placeholders": [],
+      "translate": true,
+      "zh": "你当前没有可领取的物品!"
+    },
+    {
+      "id": "dec_item_stonks_top_rank",
+      "context": "Stonks 拍卖行排名档位奖励",
+      "raw": "§c§lTOP %1$s§7 - §5Stock of Stonks §8x%2$s",
+      "text": "TOP %1$s - Stock of Stonks x%2$s",
+      "placeholders": [
+        {
+          "token": "%1$s",
+          "type": "number",
+          "example": "100",
+          "desc": "前 N 名"
+        },
+        {
+          "token": "%2$s",
+          "type": "number",
+          "example": "25",
+          "desc": "奖励数量"
+        }
+      ],
+      "translate": true,
+      "zh": "前 %1$s 名 - Stock of Stonks x%2$s",
+      "segments": [
+        {
+          "color": "§c§l",
+          "text": "TOP %1$s",
+          "zh": "前 %1$s 名"
+        },
+        {
+          "color": "§7",
+          "text": " - ",
+          "zh": " - "
+        },
+        {
+          "color": "§5",
+          "text": "Stock of Stonks ",
+          "zh": "Stock of Stonks "
+        },
+        {
+          "color": "§8",
+          "text": "x%2$s",
+          "zh": "x%2$s"
+        }
+      ]
+    },
+    {
+      "id": "dec_item_stonks_everyone_else",
+      "context": "Stonks 拍卖行其余参与玩家奖励档位",
+      "raw": "§c§lEVERYONE ELSE§7 - §5Stock of Stonks §8x%s",
+      "text": "EVERYONE ELSE - Stock of Stonks x%s",
+      "placeholders": [
+        {
+          "token": "%s",
+          "type": "number",
+          "example": "1",
+          "desc": "奖励数量"
+        }
+      ],
+      "translate": true,
+      "zh": "其余玩家 - Stock of Stonks x%s",
+      "segments": [
+        {
+          "color": "§c§l",
+          "text": "EVERYONE ELSE",
+          "zh": "其余玩家"
+        },
+        {
+          "color": "§7",
+          "text": " - ",
+          "zh": " - "
+        },
+        {
+          "color": "§5",
+          "text": "Stock of Stonks ",
+          "zh": "Stock of Stonks "
+        },
+        {
+          "color": "§8",
+          "text": "x%s",
+          "zh": "x%s"
+        }
+      ]
+    },
+    {
+      "id": "dec_item_stonks_min_bid",
+      "currency_refs": [
+        {
+          "text": "Coins",
+          "zh": "硬币"
+        }
+      ],
+      "context": "Stonks 拍卖行各档位最低出价",
+      "raw": "§7Minimum Bid: §6%s Coins",
+      "text": "Minimum Bid: %s Coins",
+      "placeholders": [
+        {
+          "token": "%s",
+          "type": "coins",
+          "example": "42,500,000",
+          "desc": "最低出价"
+        }
+      ],
+      "translate": true,
+      "zh": "最低出价: %s 硬币",
+      "segments": [
+        {
+          "color": "§7",
+          "text": "Minimum Bid: ",
+          "zh": "最低出价: "
+        },
+        {
+          "color": "§6",
+          "text": "%s Coins",
+          "zh": "%s 硬币"
+        }
+      ]
+    },
+    {
+      "id": "dec_item_stonks_current_bid_none",
+      "context": "Stonks 拍卖行当前未出价",
+      "raw": "§7Your current bid: §8None",
+      "text": "Your current bid: None",
+      "placeholders": [],
+      "translate": true,
+      "zh": "你当前的出价: 无",
+      "segments": [
+        {
+          "color": "§7",
+          "text": "Your current bid: ",
+          "zh": "你当前的出价: "
+        },
+        {
+          "color": "§8",
+          "text": "None",
+          "zh": "无"
+        }
+      ]
+    },
+    {
+      "id": "dec_item_stonks_current_bid_coins",
+      "currency_refs": [
+        {
+          "text": "Coins",
+          "zh": "硬币"
+        }
+      ],
+      "context": "Stonks 拍卖行当前出价金额",
+      "raw": "§7Your current bid: §6%s Coins",
+      "text": "Your current bid: %s Coins",
+      "placeholders": [
+        {
+          "token": "%s",
+          "type": "coins",
+          "example": "3,000,000",
+          "desc": "当前出价"
+        }
+      ],
+      "translate": true,
+      "zh": "你当前的出价: %s 硬币",
+      "segments": [
+        {
+          "color": "§7",
+          "text": "Your current bid: ",
+          "zh": "你当前的出价: "
+        },
+        {
+          "color": "§6",
+          "text": "%s Coins",
+          "zh": "%s 硬币"
+        }
+      ]
+    },
+    {
+      "id": "dec_item_stonks_current_pos_none",
+      "context": "Stonks 拍卖行当前无排名",
+      "raw": "§7Your current position: §8None",
+      "text": "Your current position: None",
+      "placeholders": [],
+      "translate": true,
+      "zh": "你当前的排名: 无",
+      "segments": [
+        {
+          "color": "§7",
+          "text": "Your current position: ",
+          "zh": "你当前的排名: "
+        },
+        {
+          "color": "§8",
+          "text": "None",
+          "zh": "无"
+        }
+      ]
+    },
+    {
+      "id": "dec_item_stonks_current_pos_rank",
+      "context": "Stonks 拍卖行当前排名",
+      "raw": "§7Your current position: §e#%s",
+      "text": "Your current position: #%s",
+      "placeholders": [
+        {
+          "token": "%s",
+          "type": "number",
+          "example": "1,625",
+          "desc": "排名"
+        }
+      ],
+      "translate": true,
+      "zh": "你当前的排名: #%s",
+      "segments": [
+        {
+          "color": "§7",
+          "text": "Your current position: ",
+          "zh": "你当前的排名: "
+        },
+        {
+          "color": "§e",
+          "text": "#%s",
+          "zh": "#%s"
+        }
+      ]
+    },
+    {
+      "id": "dec_item_stonks_ends_in",
+      "context": "Stonks 拍卖行结束倒计时",
+      "raw": "§7Auction ends in §a%s",
+      "text": "Auction ends in %s",
+      "placeholders": [
+        {
+          "token": "%s",
+          "type": "duration",
+          "example": "5h 14m 2s",
+          "desc": "剩余时间"
+        }
+      ],
+      "translate": true,
+      "zh": "拍卖结束倒计时: %s",
+      "segments": [
+        {
+          "color": "§7",
+          "text": "Auction ends in ",
+          "zh": "拍卖结束倒计时: "
+        },
+        {
+          "color": "§a",
+          "text": "%s",
+          "zh": "%s"
+        }
+      ]
+    },
+    {
+      "id": "dec_item_click_bid_minimum",
+      "context": "Stonks 竞拍点击按最低价出价按钮",
+      "raw": "§eClick to bid minimum!",
+      "text": "Click to bid minimum!",
+      "placeholders": [],
+      "translate": true,
+      "zh": "点击按最低价出价!"
+    },
+    {
+      "id": "dec_item_requires_skill_level",
+      "context": "岛屿 NPC 等界面技能等级门槛",
+      "raw": "§cRequires %1$s Level %2$s!",
+      "text": "Requires %1$s Level %2$s!",
+      "placeholders": [
+        {
+          "token": "%1$s",
+          "type": "category_name",
+          "example": "Farming",
+          "desc": "技能名"
+        },
+        {
+          "token": "%2$s",
+          "type": "number",
+          "example": "10",
+          "desc": "等级要求"
+        }
+      ],
+      "translate": true,
+      "zh": "需要%1$s等级 %2$s!"
+    },
+    {
+      "id": "dec_item_requires_collection_level",
+      "context": "岛屿 NPC 等界面收藏品等级门槛",
+      "raw": "§cRequires %1$s %2$s Collection!",
+      "text": "Requires %1$s %2$s Collection!",
+      "placeholders": [
+        {
+          "token": "%1$s",
+          "type": "category_name",
+          "example": "Redstone Dust",
+          "desc": "收藏品名"
+        },
+        {
+          "token": "%2$s",
+          "type": "number",
+          "example": "2",
+          "desc": "等级要求"
+        }
+      ],
+      "translate": true,
+      "zh": "需要%1$s收藏品 %2$s 级!"
+    },
+    {
+      "id": "dec_item_requires_purse_coins",
+      "currency_refs": [
+        {
+          "text": "Coins",
+          "zh": "硬币"
+        }
+      ],
+      "context": "岛屿 NPC 银行家解锁条件：随身携带硬币",
+      "raw": "§cRequires %s purse Coins!",
+      "text": "Requires %s purse Coins!",
+      "placeholders": [
+        {
+          "token": "%s",
+          "type": "coins",
+          "example": "1,000",
+          "desc": "硬币数量"
+        }
+      ],
+      "translate": true,
+      "zh": "需要随身携带 %s 硬币!"
+    },
+    {
+      "id": "dec_item_requires_unique_pets",
+      "context": "岛屿 NPC Oringo 解锁条件",
+      "raw": "§cRequires %s unique pets!",
+      "text": "Requires %s unique pets!",
+      "placeholders": [
+        {
+          "token": "%s",
+          "type": "number",
+          "example": "6",
+          "desc": "不同宠物数量"
+        }
+      ],
+      "translate": true,
+      "zh": "需要拥有 %s 种不同的宠物!"
+    },
+    {
+      "id": "dec_item_requires_music_disc",
+      "context": "岛屿 NPC Melody 解锁条件",
+      "raw": "§cRequires a music disc!",
+      "text": "Requires a music disc!",
+      "placeholders": [],
+      "translate": true,
+      "zh": "需要一张音乐唱片!"
+    },
+    {
+      "id": "dec_item_requires_sponge",
+      "context": "岛屿 NPC Plumber Joe 解锁条件",
+      "raw": "§cRequires a Sponge!",
+      "text": "Requires a Sponge!",
+      "placeholders": [],
+      "translate": true,
+      "zh": "需要一块海绵!",
+      "item_refs": [
+        {
+          "text": "Sponge",
+          "zh": "海绵"
+        }
+      ]
+    },
+    {
+      "id": "dec_item_requires_cookie_buff",
+      "context": "需要曲奇增益提示",
+      "raw": "§cRequires Cookie Buff!",
+      "text": "Requires Cookie Buff!",
+      "placeholders": [],
+      "translate": true,
+      "zh": "需要曲奇增益!"
+    },
+    {
+      "id": "dec_item_requires_scavenger",
+      "context": "需要指定等级 Scavenger 附魔",
+      "raw": "§cRequires Scavenger %s!",
+      "text": "Requires Scavenger %s!",
+      "placeholders": [
+        {
+          "token": "%s",
+          "type": "tier",
+          "example": "V",
+          "desc": "附魔等级"
+        }
+      ],
+      "translate": true,
+      "zh": "需要 Scavenger %s!"
+    },
+    {
+      "id": "dec_item_requires_barbarian_rep",
+      "context": "需要蛮族阵营声望门槛",
+      "raw": "§c❣ Requires %s Barbarian Reputation",
+      "text": "❣ Requires %s Barbarian Reputation",
+      "placeholders": [
+        {
+          "token": "%s",
+          "type": "number",
+          "example": "2,000",
+          "desc": "所需声望"
+        }
+      ],
+      "translate": true,
+      "zh": "❣ 需要 %s 蛮族声望"
+    },
+    {
+      "id": "dec_item_location_xyz",
+      "context": "岛屿 NPC 当前坐标",
+      "raw": "§7Location: §f[§e%1$s§f, §e%2$s§f, §e%3$s§f]",
+      "text": "Location: [%1$s, %2$s, %3$s]",
+      "placeholders": [
+        {
+          "token": "%1$s",
+          "type": "number",
+          "example": "7",
+          "desc": "X 坐标"
+        },
+        {
+          "token": "%2$s",
+          "type": "number",
+          "example": "100",
+          "desc": "Y 坐标"
+        },
+        {
+          "token": "%3$s",
+          "type": "number",
+          "example": "44",
+          "desc": "Z 坐标"
+        }
+      ],
+      "translate": true,
+      "zh": "位置: [%1$s, %2$s, %3$s]",
+      "segments": [
+        {
+          "color": "§7",
+          "text": "Location: ",
+          "zh": "位置: "
+        },
+        {
+          "color": "§f",
+          "text": "[",
+          "zh": "["
+        },
+        {
+          "color": "§e",
+          "text": "%1$s",
+          "zh": "%1$s"
+        },
+        {
+          "color": "§f",
+          "text": ", ",
+          "zh": ", "
+        },
+        {
+          "color": "§e",
+          "text": "%2$s",
+          "zh": "%2$s"
+        },
+        {
+          "color": "§f",
+          "text": ", ",
+          "zh": ", "
+        },
+        {
+          "color": "§e",
+          "text": "%3$s",
+          "zh": "%3$s"
+        },
+        {
+          "color": "§f",
+          "text": "]",
+          "zh": "]"
+        }
+      ]
+    },
+    {
+      "id": "dec_item_gain_tuning_point_header",
+      "context": "饰品袋秘术：调优点数获取说明首行",
+      "raw": "§7Gain §e+1 Tuning Point §7for every:",
+      "text": "Gain +1 Tuning Point for every:",
+      "placeholders": [],
+      "translate": true,
+      "zh": "每满足以下条件即可获得 +1 调优点数:",
+      "segments": [
+        {
+          "color": "§7",
+          "text": "Gain ",
+          "zh": "每满足以下条件即可获得 "
+        },
+        {
+          "color": "§e",
+          "text": "+1 Tuning Point ",
+          "zh": "+1 调优点数"
+        },
+        {
+          "color": "§7",
+          "text": "for every:",
+          "zh": ":"
+        }
+      ]
+    },
+    {
+      "id": "dec_item_tuning_point_ap",
+      "context": "调优点数获取条件：饰品之力",
+      "raw": "§8• §6%s Accessory Power",
+      "text": "• %s Accessory Power",
+      "placeholders": [
+        {
+          "token": "%s",
+          "type": "number",
+          "example": "10",
+          "desc": "饰品之力数值"
+        }
+      ],
+      "translate": true,
+      "zh": "• %s 饰品之力",
+      "segments": [
+        {
+          "color": "§8",
+          "text": "• ",
+          "zh": "• "
+        },
+        {
+          "color": "§6",
+          "text": "%s Accessory Power",
+          "zh": "%s 饰品之力"
+        }
+      ]
+    },
+    {
+      "id": "dec_item_tuning_point_enrichment",
+      "context": "调优点数获取条件：饰品富集",
+      "raw": "§8• §e%s Accessory Enrichment",
+      "text": "• %s Accessory Enrichment",
+      "placeholders": [
+        {
+          "token": "%s",
+          "type": "number",
+          "example": "1",
+          "desc": "富集数量"
+        }
+      ],
+      "translate": true,
+      "zh": "• %s 饰品富集",
+      "segments": [
+        {
+          "color": "§8",
+          "text": "• ",
+          "zh": "• "
+        },
+        {
+          "color": "§e",
+          "text": "%s Accessory Enrichment",
+          "zh": "%s 饰品富集"
+        }
+      ]
+    },
+    {
+      "id": "dec_item_you_have_magical_power",
+      "context": "饰品袋当前魔力值显示",
+      "raw": "§7You have: §6%s Magical Power",
+      "text": "You have: %s Magical Power",
+      "placeholders": [
+        {
+          "token": "%s",
+          "type": "number",
+          "example": "760",
+          "desc": "魔力值"
+        }
+      ],
+      "translate": true,
+      "zh": "当前拥有: %s 魔力",
+      "segments": [
+        {
+          "color": "§7",
+          "text": "You have: ",
+          "zh": "当前拥有: "
+        },
+        {
+          "color": "§6",
+          "text": "%s Magical Power",
+          "zh": "%s 魔力"
+        }
+      ]
+    },
+    {
+      "id": "dec_item_in_sacks_count",
+      "context": "收纳袋内物品数量",
+      "raw": "§7In Sacks: §e%s",
+      "text": "In Sacks: %s",
+      "placeholders": [
+        {
+          "token": "%s",
+          "type": "number",
+          "example": "0",
+          "desc": "数量"
+        }
+      ],
+      "translate": true,
+      "zh": "收纳袋内: %s",
+      "segments": [
+        {
+          "color": "§7",
+          "text": "In Sacks: ",
+          "zh": "收纳袋内: "
+        },
+        {
+          "color": "§e",
+          "text": "%s",
+          "zh": "%s"
+        }
+      ]
+    },
+    {
+      "id": "dec_item_bonus_charges",
+      "context": "额外充能次数加成",
+      "raw": "§7Bonus Charges: §a%s",
+      "text": "Bonus Charges: %s",
+      "placeholders": [
+        {
+          "token": "%s",
+          "type": "percentage",
+          "example": "+150%",
+          "desc": "充能增幅"
+        }
+      ],
+      "translate": true,
+      "zh": "额外充能: %s",
+      "segments": [
+        {
+          "color": "§7",
+          "text": "Bonus Charges: ",
+          "zh": "额外充能: "
+        },
+        {
+          "color": "§a",
+          "text": "%s",
+          "zh": "%s"
+        }
+      ]
+    },
+    {
+      "id": "dec_item_bonus_fossil_essence",
+      "context": "额外化石精华加成",
+      "raw": "§7Bonus Fossil Essence: §a%s",
+      "text": "Bonus Fossil Essence: %s",
+      "placeholders": [
+        {
+          "token": "%s",
+          "type": "percentage",
+          "example": "+200%",
+          "desc": "精华增幅"
+        }
+      ],
+      "translate": true,
+      "zh": "额外化石精华: %s",
+      "segments": [
+        {
+          "color": "§7",
+          "text": "Bonus Fossil Essence: ",
+          "zh": "额外化石精华: "
+        },
+        {
+          "color": "§a",
+          "text": "%s",
+          "zh": "%s"
+        }
+      ],
+      "currency_refs": [
+        {
+          "text": "Fossil Essence",
+          "zh": "化石精华"
+        }
+      ]
+    },
+    {
+      "id": "dec_item_quadruple_drops_chance",
+      "context": "四倍掉落几率显示",
+      "raw": "§7Chance for quadruple drops: §a%s",
+      "text": "Chance for quadruple drops: %s",
+      "placeholders": [
+        {
+          "token": "%s",
+          "type": "percentage",
+          "example": "12%",
+          "desc": "四倍掉落几率"
+        }
+      ],
+      "translate": true,
+      "zh": "四倍掉落几率: %s",
+      "segments": [
+        {
+          "color": "§7",
+          "text": "Chance for quadruple drops: ",
+          "zh": "四倍掉落几率: "
+        },
+        {
+          "color": "§a",
+          "text": "%s",
+          "zh": "%s"
+        }
+      ]
+    },
+    {
+      "id": "dec_item_stock_remaining",
+      "context": "限购库存数量",
+      "raw": "§7Stock: §a%s",
+      "text": "Stock: %s",
+      "placeholders": [
+        {
+          "token": "%s",
+          "type": "number",
+          "example": "3,718",
+          "desc": "剩余库存"
+        }
+      ],
+      "translate": true,
+      "zh": "库存: %s",
+      "segments": [
+        {
+          "color": "§7",
+          "text": "Stock: ",
+          "zh": "库存: "
+        },
+        {
+          "color": "§a",
+          "text": "%s",
+          "zh": "%s"
+        }
+      ]
+    },
+    {
+      "id": "dec_item_fire_sale_ended_in",
+      "context": "往期限时特卖售罄耗时",
+      "raw": "§7Ended in: §e%s",
+      "text": "Ended in: %s",
+      "placeholders": [
+        {
+          "token": "%s",
+          "type": "duration",
+          "example": "120h 0m 0s",
+          "desc": "持续时长"
+        }
+      ],
+      "translate": true,
+      "zh": "售罄耗时: %s",
+      "segments": [
+        {
+          "color": "§7",
+          "text": "Ended in: ",
+          "zh": "售罄耗时: "
+        },
+        {
+          "color": "§e",
+          "text": "%s",
+          "zh": "%s"
+        }
+      ]
+    },
+    {
+      "id": "dec_item_fire_sale_in_month_year",
+      "context": "往期限时特卖举办年月",
+      "raw": "§7In: §b%1$s %2$s",
+      "text": "In: %1$s %2$s",
+      "placeholders": [
+        {
+          "token": "%1$s",
+          "type": "category_name",
+          "example": "May",
+          "desc": "公历月份"
+        },
+        {
+          "token": "%2$s",
+          "type": "year",
+          "example": "2024",
+          "desc": "公历年份"
+        }
+      ],
+      "translate": true,
+      "zh": "举办时间: %2$s 年 %1$s",
+      "segments": [
+        {
+          "color": "§7",
+          "text": "In: ",
+          "zh": "举办时间: "
+        },
+        {
+          "color": "§b",
+          "text": "%1$s %2$s",
+          "zh": "%2$s 年 %1$s"
+        }
+      ]
+    },
+    {
+      "id": "dec_item_fire_sales_before",
+      "context": "往期限时特卖历史总次数",
+      "raw": "§7There have been §e%s §7fire sales before.",
+      "text": "There have been %s fire sales before.",
+      "placeholders": [
+        {
+          "token": "%s",
+          "type": "number",
+          "example": "4",
+          "desc": "历史次数"
+        }
+      ],
+      "translate": true,
+      "zh": "此前共举办过 %s 次限时特卖。",
+      "segments": [
+        {
+          "color": "§7",
+          "text": "There have been ",
+          "zh": "此前共举办过 "
+        },
+        {
+          "color": "§e",
+          "text": "%s ",
+          "zh": "%s "
+        },
+        {
+          "color": "§7",
+          "text": "fire sales before.",
+          "zh": "次限时特卖。"
+        }
+      ]
+    },
+    {
+      "id": "dec_item_sort_latest",
+      "context": "排序选项：最新",
+      "raw": "§7Latest",
+      "text": "Latest",
+      "placeholders": [],
+      "translate": true,
+      "zh": "最新"
+    },
+    {
+      "id": "dec_item_sort_oldest",
+      "context": "排序选项：最早",
+      "raw": "§7Oldest",
+      "text": "Oldest",
+      "placeholders": [],
+      "translate": true,
+      "zh": "最早"
+    },
+    {
+      "id": "dec_item_sort_highest_amount",
+      "context": "排序选项：数量从高到低",
+      "raw": "§7Highest Amount",
+      "text": "Highest Amount",
+      "placeholders": [],
+      "translate": true,
+      "zh": "数量最高"
+    },
+    {
+      "id": "dec_item_sort_lowest_amount",
+      "context": "排序选项：数量从低到高",
+      "raw": "§7Lowest Amount",
+      "text": "Lowest Amount",
+      "placeholders": [],
+      "translate": true,
+      "zh": "数量最低"
+    },
+    {
+      "id": "dec_item_show_all_eagle_pets",
+      "context": "鹰宠物显示选项：显示所有鹰宠物",
+      "raw": "§7Show all Eagle Pets",
+      "text": "Show all Eagle Pets",
+      "placeholders": [],
+      "translate": true,
+      "zh": "显示所有鹰宠物"
+    },
+    {
+      "id": "dec_item_only_your_eagle_pet",
+      "context": "鹰宠物显示选项：仅显示你的鹰宠物",
+      "raw": "§3Only your Eagle Pet",
+      "text": "Only your Eagle Pet",
+      "placeholders": [],
+      "translate": true,
+      "zh": "仅显示你的鹰宠物"
+    },
+    {
+      "id": "dec_item_hide_all_eagle_pets",
+      "context": "鹰宠物显示选项：隐藏所有鹰宠物",
+      "raw": "§7Hide all Eagle Pets",
+      "text": "Hide all Eagle Pets",
+      "placeholders": [],
+      "translate": true,
+      "zh": "隐藏所有鹰宠物"
+    },
+    {
+      "id": "dec_item_safari_guaranteed_sparkling",
+      "context": "闪耀游猎门票说明：必定出现闪耀小动物",
+      "raw": "§dGuaranteed §6§lSPARKLING §a Critter",
+      "text": "Guaranteed SPARKLING  Critter",
+      "placeholders": [],
+      "translate": true,
+      "zh": "必定出现闪耀  小动物",
+      "segments": [
+        {
+          "color": "§d",
+          "text": "Guaranteed ",
+          "zh": "必定出现"
+        },
+        {
+          "color": "§6§l",
+          "text": "SPARKLING ",
+          "zh": "闪耀 "
+        },
+        {
+          "color": "§a",
+          "text": " Critter",
+          "zh": " 小动物"
+        }
+      ]
+    },
+    {
+      "id": "dec_item_safari_sparkling_tickets",
+      "context": "闪耀游猎门票剩余数量",
+      "raw": "§7Sparkling Safari Tickets: §a%s",
+      "text": "Sparkling Safari Tickets: %s",
+      "placeholders": [
+        {
+          "token": "%s",
+          "type": "number",
+          "example": "99",
+          "desc": "门票数量"
+        }
+      ],
+      "translate": true,
+      "zh": "闪耀游猎门票: %s",
+      "segments": [
+        {
+          "color": "§7",
+          "text": "Sparkling Safari Tickets: ",
+          "zh": "闪耀游猎门票: "
+        },
+        {
+          "color": "§a",
+          "text": "%s",
+          "zh": "%s"
+        }
+      ]
+    },
+    {
+      "id": "dec_item_safari_sparkling_count",
+      "context": "游猎门票列表：闪耀门票数量",
+      "raw": "§7Sparkling: §a%s",
+      "text": "Sparkling: %s",
+      "placeholders": [
+        {
+          "token": "%s",
+          "type": "number",
+          "example": "99",
+          "desc": "闪耀门票数量"
+        }
+      ],
+      "translate": true,
+      "zh": "闪耀: %s",
+      "segments": [
+        {
+          "color": "§7",
+          "text": "Sparkling: ",
+          "zh": "闪耀: "
+        },
+        {
+          "color": "§a",
+          "text": "%s",
+          "zh": "%s"
+        }
+      ]
+    },
+    {
+      "id": "dec_item_safari_click_move_shards",
+      "context": "分解游猎碎片按钮提示",
+      "raw": "§eClick to move shards!",
+      "text": "Click to move shards!",
+      "placeholders": [],
+      "translate": true,
+      "zh": "点击移入碎片!"
+    },
+    {
+      "id": "dec_item_critter_capturer",
+      "context": "鹰宠物技能名：小动物捕手",
+      "raw": "§6Critter Capturer",
+      "text": "Critter Capturer",
+      "placeholders": [],
+      "translate": true,
+      "zh": "小动物捕手"
+    },
+    {
+      "id": "dec_item_harp_master",
+      "context": "竖琴大师成就/徽章标题",
+      "raw": "§8Harp Master",
+      "text": "Harp Master",
+      "placeholders": [],
+      "translate": true,
+      "zh": "竖琴大师"
+    },
+    {
+      "id": "dec_item_unlocked_all_harp_songs",
+      "context": "竖琴大师解锁条件",
+      "raw": "§8Unlocked for All Harp Songs Perfected.",
+      "text": "Unlocked for All Harp Songs Perfected.",
+      "placeholders": [],
+      "translate": true,
+      "zh": "完美弹奏全部竖琴曲目后解锁。"
+    },
+    {
+      "id": "dec_item_perfect_completions",
+      "context": "完美完成曲目计数",
+      "raw": "§7Perfect Completions: §b%s",
+      "text": "Perfect Completions: %s",
+      "placeholders": [
+        {
+          "token": "%s",
+          "type": "number",
+          "example": "13",
+          "desc": "完成数"
+        }
+      ],
+      "translate": true,
+      "zh": "完美完成数: %s",
+      "segments": [
+        {
+          "color": "§7",
+          "text": "Perfect Completions: ",
+          "zh": "完美完成数: "
+        },
+        {
+          "color": "§b",
+          "text": "%s",
+          "zh": "%s"
+        }
+      ]
+    },
+    {
+      "id": "dec_item_hints_received",
+      "context": "已获取 Jerry 线索计数",
+      "raw": "§7Hints Received: §a%s",
+      "text": "Hints Received: %s",
+      "placeholders": [
+        {
+          "token": "%s",
+          "type": "number",
+          "example": "0",
+          "desc": "已获取提示数"
+        }
+      ],
+      "translate": true,
+      "zh": "已获取提示: %s",
+      "segments": [
+        {
+          "color": "§7",
+          "text": "Hints Received: ",
+          "zh": "已获取提示: "
+        },
+        {
+          "color": "§a",
+          "text": "%s",
+          "zh": "%s"
+        }
+      ]
+    },
+    {
+      "id": "dec_item_goated_perk",
+      "context": "市长 Finnegan 特权标题：出类拔萃",
+      "raw": "§aGOATed",
+      "text": "GOATed",
+      "placeholders": [],
+      "translate": true,
+      "zh": "出类拔萃"
+    },
+    {
+      "id": "dec_item_applicable_gemstones",
+      "context": "宝石打磨机可镶嵌宝石列表标题",
+      "raw": "§7Applicable Gemstones",
+      "text": "Applicable Gemstones",
+      "placeholders": [],
+      "translate": true,
+      "zh": "可镶嵌宝石"
+    },
+    {
+      "id": "dec_item_access_community_shop",
+      "context": "社区商店访问权限项",
+      "raw": "§aAccess to Community Shop",
+      "text": "Access to Community Shop",
+      "placeholders": [],
+      "translate": true,
+      "zh": "解锁社区商店访问权限"
+    },
+    {
+      "id": "dec_item_hoppity_items_desc",
+      "context": "Hoppity 的寻兔行动相关物品分类说明",
+      "raw": "§7Items related to Hoppity's Hunt.",
+      "text": "Items related to Hoppity's Hunt.",
+      "placeholders": [],
+      "translate": true,
+      "zh": "与 Hoppity 的寻兔行动相关的物品。"
+    },
+    {
+      "id": "dec_item_stranded_mode",
+      "context": "孤岛模式标题",
+      "raw": "§aStranded Mode",
+      "text": "Stranded Mode",
+      "placeholders": [],
+      "translate": true,
+      "zh": "孤岛模式"
+    },
+    {
+      "id": "dec_item_mode_ironman",
+      "context": "档案模式显示：铁人",
+      "raw": "§7Mode: §f♲ Ironman",
+      "text": "Mode: ♲ Ironman",
+      "placeholders": [],
+      "translate": true,
+      "zh": "模式: ♲ 铁人",
+      "segments": [
+        {
+          "color": "§7",
+          "text": "Mode: ",
+          "zh": "模式: "
+        },
+        {
+          "color": "§f",
+          "text": "♲ Ironman",
+          "zh": "♲ 铁人"
+        }
+      ]
+    },
+    {
+      "id": "dec_item_default_island_size",
+      "context": "默认私人岛屿尺寸",
+      "raw": "§7Default island size: §a%1$sx%2$s blocks",
+      "text": "Default island size: %1$sx%2$s blocks",
+      "placeholders": [
+        {
+          "token": "%1$s",
+          "type": "number",
+          "example": "161",
+          "desc": "长度"
+        },
+        {
+          "token": "%2$s",
+          "type": "number",
+          "example": "161",
+          "desc": "宽度"
+        }
+      ],
+      "translate": true,
+      "zh": "默认岛屿尺寸: %1$sx%2$s 格",
+      "segments": [
+        {
+          "color": "§7",
+          "text": "Default island size: ",
+          "zh": "默认岛屿尺寸: "
+        },
+        {
+          "color": "§a",
+          "text": "%1$sx%2$s blocks",
+          "zh": "%1$sx%2$s 格"
+        }
+      ]
+    },
+    {
+      "id": "dec_item_purchasing_profile_slot",
+      "context": "社区商店购买档案槽位确认",
+      "raw": "§7Purchasing: §eProfile Slot #%s",
+      "text": "Purchasing: Profile Slot #%s",
+      "placeholders": [
+        {
+          "token": "%s",
+          "type": "number",
+          "example": "5",
+          "desc": "槽位编号"
+        }
+      ],
+      "translate": true,
+      "zh": "正在购买: 档案槽位 #%s",
+      "segments": [
+        {
+          "color": "§7",
+          "text": "Purchasing: ",
+          "zh": "正在购买: "
+        },
+        {
+          "color": "§e",
+          "text": "Profile Slot #%s",
+          "zh": "档案槽位 #%s"
+        }
+      ]
+    },
+    {
+      "id": "dec_item_free_gems",
+      "context": "免费领取 SkyBlock Gems 提示",
+      "raw": "§a%s SkyBlock Gems FREE!",
+      "text": "%s SkyBlock Gems FREE!",
+      "placeholders": [
+        {
+          "token": "%s",
+          "type": "number",
+          "example": "325",
+          "desc": "Gems 数量"
+        }
+      ],
+      "translate": true,
+      "zh": "免费领取 %s SkyBlock Gems!"
+    },
+    {
+      "id": "dec_item_current_hash_rank",
+      "context": "当前槽位/排名编号",
+      "raw": "§7Current: §e#%s",
+      "text": "Current: #%s",
+      "placeholders": [
+        {
+          "token": "%s",
+          "type": "number",
+          "example": "2",
+          "desc": "编号"
+        }
+      ],
+      "translate": true,
+      "zh": "当前: #%s",
+      "segments": [
+        {
+          "color": "§7",
+          "text": "Current: ",
+          "zh": "当前: "
+        },
+        {
+          "color": "§e",
+          "text": "#%s",
+          "zh": "#%s"
+        }
+      ]
+    },
+    {
+      "id": "dec_item_and_n_more",
+      "context": "列表省略项：以及其余 N 项",
+      "raw": "§8and %s more...",
+      "text": "and %s more...",
+      "placeholders": [
+        {
+          "token": "%s",
+          "type": "number",
+          "example": "282",
+          "desc": "省略数量"
+        }
+      ],
+      "translate": true,
+      "zh": "以及其余 %s 项……"
+    },
+    {
+      "id": "dec_item_teleport_location",
+      "context": "传送卷轴目的地行",
+      "raw": "§7Teleport: §a%s",
+      "text": "Teleport: %s",
+      "placeholders": [
+        {
+          "token": "%s",
+          "type": "location_name",
+          "example": "Restless Cave",
+          "desc": "目的地"
+        }
+      ],
+      "translate": true,
+      "zh": "传送目的地: %s",
+      "segments": [
+        {
+          "color": "§7",
+          "text": "Teleport: ",
+          "zh": "传送目的地: "
+        },
+        {
+          "color": "§a",
+          "text": "%s",
+          "zh": "%s"
+        }
+      ]
+    },
+    {
+      "id": "dec_item_talk_hina_moonglade",
+      "map_refs": [
+        {
+          "text": "Moonglade Marsh",
+          "zh": "月光沼泽"
+        }
+      ],
+      "context": "引导提示：前往月光沼泽与 Hina 交谈",
+      "raw": "§cTalk to Hina on Moonglade Marsh!",
+      "text": "Talk to Hina on Moonglade Marsh!",
+      "placeholders": [],
+      "translate": true,
+      "zh": "前往月光沼泽与 Hina 交谈!"
+    },
+    {
+      "id": "dec_item_family_crustacean",
+      "context": "狩猎箱族群标签：甲壳类族群",
+      "raw": "§8Crustacean Family",
+      "text": "Crustacean Family",
+      "placeholders": [],
+      "translate": true,
+      "zh": "甲壳类族群"
+    },
+    {
+      "id": "dec_item_family_reptile_scaled_serpent",
+      "context": "狩猎箱族群标签：爬行、鳞片与蛇类族群",
+      "raw": "§8Reptile, Scaled, and Serpent Family",
+      "text": "Reptile, Scaled, and Serpent Family",
+      "placeholders": [],
+      "translate": true,
+      "zh": "爬行、鳞片与蛇类族群"
+    },
+    {
+      "id": "dec_item_family_squid",
+      "context": "狩猎箱族群标签：鱿鱼族群",
+      "raw": "§8Squid Family",
+      "text": "Squid Family",
+      "placeholders": [],
+      "translate": true,
+      "zh": "鱿鱼族群"
+    },
+    {
+      "id": "dec_item_family_treasure_fish",
+      "context": "狩猎箱族群标签：宝藏鱼族群",
+      "raw": "§8Treasure Fish Family",
+      "text": "Treasure Fish Family",
+      "placeholders": [],
+      "translate": true,
+      "zh": "宝藏鱼族群"
+    },
+    {
+      "id": "dec_item_family_lapis",
+      "context": "狩猎箱族群标签：青金石族群",
+      "raw": "§8Lapis Family",
+      "text": "Lapis Family",
+      "placeholders": [],
+      "translate": true,
+      "zh": "青金石族群"
+    },
+    {
+      "id": "dec_item_family_reptile",
+      "context": "狩猎箱族群标签：爬行类族群",
+      "raw": "§8Reptile Family",
+      "text": "Reptile Family",
+      "placeholders": [],
+      "translate": true,
+      "zh": "爬行类族群"
+    },
+    {
+      "id": "dec_item_family_amphibian_axolotl",
+      "context": "狩猎箱族群标签：两栖与美西螈族群",
+      "raw": "§8Amphibian and Axolotl Family",
+      "text": "Amphibian and Axolotl Family",
+      "placeholders": [],
+      "translate": true,
+      "zh": "两栖与美西螈族群"
+    },
+    {
+      "id": "dec_item_family_reptile_serpent",
+      "context": "狩猎箱族群标签：爬行与蛇类族群",
+      "raw": "§8Reptile and Serpent Family",
+      "text": "Reptile and Serpent Family",
+      "placeholders": [],
+      "translate": true,
+      "zh": "爬行与蛇类族群"
+    },
+    {
+      "id": "dec_item_family_bug_cave_dweller",
+      "context": "狩猎箱族群标签：虫类与洞穴栖居者族群",
+      "raw": "§8Bug and Cave Dweller Family",
+      "text": "Bug and Cave Dweller Family",
+      "placeholders": [],
+      "translate": true,
+      "zh": "虫类与洞穴栖居者族群"
+    },
+    {
+      "id": "dec_item_family_elemental",
+      "context": "狩猎箱族群标签：元素族群",
+      "raw": "§8Elemental Family",
+      "text": "Elemental Family",
+      "placeholders": [],
+      "translate": true,
+      "zh": "元素族群"
+    },
+    {
+      "id": "dec_item_family_eel_amphibian",
+      "context": "狩猎箱族群标签：鳗鱼与两栖族群",
+      "raw": "§8Eel and Amphibian Family",
+      "text": "Eel and Amphibian Family",
+      "placeholders": [],
+      "translate": true,
+      "zh": "鳗鱼与两栖族群"
+    },
+    {
+      "id": "dec_item_family_panda",
+      "context": "狩猎箱族群标签：熊猫族群",
+      "raw": "§8Panda Family",
+      "text": "Panda Family",
+      "placeholders": [],
+      "translate": true,
+      "zh": "熊猫族群"
+    },
+    {
+      "id": "dec_item_family_reptile_lizard",
+      "context": "狩猎箱族群标签：爬行与蜥蜴族群",
+      "raw": "§8Reptile and Lizard Family",
+      "text": "Reptile and Lizard Family",
+      "placeholders": [],
+      "translate": true,
+      "zh": "爬行与蜥蜴族群"
+    },
+    {
+      "id": "dec_item_family_poltergeist_cave",
+      "context": "狩猎箱族群标签：骚灵与洞穴栖居者族群",
+      "raw": "§8Poltergeist and Cave Dweller Family",
+      "text": "Poltergeist and Cave Dweller Family",
+      "placeholders": [],
+      "translate": true,
+      "zh": "骚灵与洞穴栖居者族群"
+    },
+    {
+      "id": "dec_item_family_crime",
+      "context": "狩猎箱族群标签：犯罪族群",
+      "raw": "§8Crime Family",
+      "text": "Crime Family",
+      "placeholders": [],
+      "translate": true,
+      "zh": "犯罪族群"
+    },
+    {
+      "id": "dec_item_family_frog",
+      "context": "狩猎箱族群标签：蛙类族群",
+      "raw": "§8Frog Family",
+      "text": "Frog Family",
+      "placeholders": [],
+      "translate": true,
+      "zh": "蛙类族群"
+    },
+    {
+      "id": "dec_item_family_dinosaur",
+      "context": "狩猎箱族群标签：恐龙族群",
+      "raw": "§8Dinosaur Family",
+      "text": "Dinosaur Family",
+      "placeholders": [],
+      "translate": true,
+      "zh": "恐龙族群"
+    },
+    {
+      "id": "dec_item_family_eel_serpent_amphibian",
+      "context": "狩猎箱族群标签：鳗鱼、蛇类与两栖族群",
+      "raw": "§8Eel, Serpent, and Amphibian Family",
+      "text": "Eel, Serpent, and Amphibian Family",
+      "placeholders": [],
+      "translate": true,
+      "zh": "鳗鱼、蛇类与两栖族群"
+    },
+    {
+      "id": "dec_item_family_demon_bird",
+      "context": "狩猎箱族群标签：恶魔与鸟类族群",
+      "raw": "§8Demon and Bird Family",
+      "text": "Demon and Bird Family",
+      "placeholders": [],
+      "translate": true,
+      "zh": "恶魔与鸟类族群"
+    },
+    {
+      "id": "dec_item_family_miracle_bug",
+      "context": "狩猎箱族群标签：奇迹与虫类族群",
+      "raw": "§8Miracle and Bug Family",
+      "text": "Miracle and Bug Family",
+      "placeholders": [],
+      "translate": true,
+      "zh": "奇迹与虫类族群"
+    },
+    {
+      "id": "dec_item_hunting_power_dragon",
+      "mob_refs": [
+        {
+          "text": "Power Dragon",
+          "zh": "力量巨龙"
+        }
+      ],
+      "context": "狩猎箱条目名：力量巨龙",
+      "raw": "§6Power Dragon",
+      "text": "Power Dragon",
+      "placeholders": [],
+      "translate": true,
+      "zh": "力量巨龙"
+    },
+    {
+      "id": "dec_item_hunting_apex_dragon",
+      "mob_refs": [
+        {
+          "text": "Apex Dragon",
+          "zh": "巅峰龙"
+        }
+      ],
+      "context": "狩猎箱条目名：巅峰龙",
+      "raw": "§6Apex Dragon",
+      "text": "Apex Dragon",
+      "placeholders": [],
+      "translate": true,
+      "zh": "巅峰龙"
+    },
+    {
+      "id": "dec_item_hunting_keeled_slug",
+      "mob_refs": [
+        {
+          "text": "Keeled Slug",
+          "zh": "脊背蛞蝓"
+        }
+      ],
+      "context": "狩猎箱条目名：脊背蛞蝓",
+      "raw": "§aKeeled Slug",
+      "text": "Keeled Slug",
+      "placeholders": [],
+      "translate": true,
+      "zh": "脊背蛞蝓"
+    },
+    {
+      "id": "dec_item_hunting_komodo_dragon",
+      "mob_refs": [
+        {
+          "text": "Komodo Dragon",
+          "zh": "科莫多巨蜥"
+        }
+      ],
+      "context": "狩猎箱条目名：科莫多巨蜥",
+      "raw": "§5Komodo Dragon",
+      "text": "Komodo Dragon",
+      "placeholders": [],
+      "translate": true,
+      "zh": "科莫多巨蜥"
+    }
+  ]
+}

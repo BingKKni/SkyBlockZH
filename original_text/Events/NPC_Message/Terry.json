@@ -427,6 +427,64 @@
       "id": "terry_phone_give_item",
       "ref": "Dungeons/ChatMessage/Dungeon_Hub_Tasks_and_NPC_Options.json#npc_option_give_item",
       "context": "Abiphone 加联系人: [GIVE ITEM] 选项;复用已有 CHAT 按钮,其左括号、正文、右括号已独立分段。Wiki 呈现为 §a,真实颜色、点击、hover 和 insertion 由服务器组件保留,不猜命令。"
+    },
+    {
+      "id": "terry_welcome_shack",
+      "map_refs": [{"text": "Terry's Shack", "zh": "Terry 的小屋"}],
+      "context": "实测新对白: 欢迎玩家来到 Terry 的小屋",
+      "text": "Ahoy, %s! Welcome to Terry's Shack!",
+      "placeholders": [
+        {
+          "token": "%s",
+          "desc": "玩家名",
+          "type": "player_name",
+          "example": "inkkni"
+        }
+      ],
+      "gloss": "沿用 Terry 水手口吻「嘿哟」;Terry 为 NPC 人名保留英文。",
+      "translate": true,
+      "zh": "嘿哟, %s! 欢迎来到 Terry 的小屋!",
+      "raw": "§fAhoy, §6%s§f! Welcome to §bTerry's Shack§f!",
+      "segments": [
+        {"color": "§f", "text": "Ahoy, ", "zh": "嘿哟, "},
+        {"color": "§6", "text": "%s", "zh": "%s"},
+        {"color": "§f", "text": "! Welcome to ", "zh": "! 欢迎来到 "},
+        {"color": "§b", "text": "Terry's Shack", "zh": "Terry 的小屋"},
+        {"color": "§f", "text": "!", "zh": "!"}
+      ]
+    },
+    {
+      "id": "terry_looking_for_hunk_of_ice",
+      "item_refs": [{"text": "Hunk of Ice", "zh": "冰块碎片"}, {"text": "Hunk of Blue Ice", "zh": "蓝冰碎片"}],
+      "context": "实测新对白: 说明正在收集冰块碎片和蓝冰碎片",
+      "text": "I'm looking for Hunk of Ice and Hunk of Blue Ice.",
+      "placeholders": [],
+      "gloss": "沿用既有物品译名「冰块碎片」「蓝冰碎片」。",
+      "translate": true,
+      "zh": "我正在收冰块碎片和蓝冰碎片。",
+      "raw": "§fI'm looking for §aHunk of Ice §fand §9Hunk of Blue Ice§f.",
+      "segments": [
+        {"color": "§f", "text": "I'm looking for ", "zh": "我正在收"},
+        {"color": "§a", "text": "Hunk of Ice ", "zh": "冰块碎片"},
+        {"color": "§f", "text": "and ", "zh": "和"},
+        {"color": "§9", "text": "Hunk of Blue Ice", "zh": "蓝冰碎片"},
+        {"color": "§f", "text": ".", "zh": "。"}
+      ]
+    },
+    {
+      "id": "terry_sell_reforge_stones",
+      "context": "实测新对白: 带回足够冰块碎片后会出售鱼竿重铸石",
+      "text": "Bring enough hunks back to me and I might even sell you some Reforge Stones for your fishing rods.",
+      "placeholders": [],
+      "gloss": "",
+      "translate": true,
+      "zh": "攒够了冰块带回来，说不定我还会卖你几块给鱼竿用的重铸石。",
+      "raw": "§fBring enough hunks back to me and I might even sell you some §aReforge Stones §ffor your fishing rods.",
+      "segments": [
+        {"color": "§f", "text": "Bring enough hunks back to me and I might even sell you some ", "zh": "攒够了冰块带回来，说不定我还会卖你几块给鱼竿用的"},
+        {"color": "§a", "text": "Reforge Stones ", "zh": "重铸石"},
+        {"color": "§f", "text": "for your fishing rods.", "zh": "。"}
+      ]
     }
   ],
   "wiki_last_edited": "This page was last edited on 3 September 2026, at 01:32."

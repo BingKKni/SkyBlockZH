@@ -1,0 +1,291 @@
+{
+  "source": "SkyZH 双机运行时采集；https://hypixelskyblock.minecraft.wiki/w/Loadouts；https://hypixelskyblock.minecraft.wiki/w/Chocolate_Factory",
+  "verified_ingame": true,
+  "lines": [
+    {
+      "id": "capture_a32c5164aee0",
+      "context": "两台电脑采集的服务器界面文本；整句匹配，不按英文折行拆译",
+      "raw": "§7Spend §6%1$s Chocolate §7in the §6Chocolate Shop §7to unlock this special §aChocolate Rabbit§7!",
+      "text": "Spend %1$s Chocolate in the Chocolate Shop to unlock this special Chocolate Rabbit!",
+      "placeholders": [
+        {
+          "token": "%1$s",
+          "type": "number",
+          "example": "800B",
+          "desc": "服务器当前值，保留实时数值和样式"
+        }
+      ],
+      "translate": true,
+      "segments": [
+        {
+          "color": "§7",
+          "text": "Spend ",
+          "zh": "累计消费 ",
+          "order": 2
+        },
+        {
+          "color": "§6",
+          "text": "%1$s Chocolate ",
+          "zh": "%1$s 巧克力",
+          "order": 3
+        },
+        {
+          "color": "§7",
+          "text": "in the ",
+          "zh": "在",
+          "order": 0
+        },
+        {
+          "color": "§6",
+          "text": "Chocolate Shop ",
+          "zh": "巧克力商店",
+          "order": 1
+        },
+        {
+          "color": "§7",
+          "text": "to unlock this special ",
+          "zh": "即可解锁这只特别的",
+          "order": 4
+        },
+        {
+          "color": "§a",
+          "text": "Chocolate Rabbit",
+          "zh": "巧克力兔",
+          "order": 5
+        },
+        {
+          "color": "§7",
+          "text": "!",
+          "zh": "!",
+          "order": 6
+        }
+      ],
+      "zh": "在巧克力商店累计消费 %1$s 巧克力即可解锁这只特别的巧克力兔!",
+      "samples": [
+        [
+          "§7Spend §6800B Chocolate §7in the",
+          "§6Chocolate Shop §7to unlock this special",
+          "§aChocolate Rabbit§7!"
+        ]
+      ],
+      "currency_refs": [
+        {
+          "text": "Chocolate",
+          "zh": "巧克力"
+        }
+      ]
+    },
+    {
+      "id": "capture_143fb2db692d",
+      "context": "两台电脑采集的服务器界面文本；整句匹配，不按英文折行拆译",
+      "raw": "§cRequires %1$s Chocolate spent!",
+      "text": "Requires %1$s Chocolate spent!",
+      "placeholders": [
+        {
+          "token": "%1$s",
+          "type": "number",
+          "example": "800B",
+          "desc": "服务器当前值，保留实时数值和样式"
+        }
+      ],
+      "translate": true,
+      "zh": "需要累计消费 %1$s 巧克力!",
+      "samples": [
+        [
+          "§cRequires 800B Chocolate spent!"
+        ]
+      ],
+      "currency_refs": [
+        {
+          "text": "Chocolate",
+          "zh": "巧克力"
+        }
+      ]
+    },
+    {
+      "id": "capture_4945a787fc51",
+      "context": "两台电脑采集的服务器界面文本；整句匹配，不按英文折行拆译",
+      "raw": "§7Doubles the odds of finding §6§lGolden §6§lRabbits§7.",
+      "text": "Doubles the odds of finding Golden Rabbits.",
+      "placeholders": [],
+      "translate": true,
+      "segments": [
+        {
+          "color": "§7",
+          "text": "Doubles the odds of finding ",
+          "zh": "发现"
+        },
+        {
+          "color": "§6§l",
+          "text": "Golden Rabbits",
+          "zh": "黄金兔"
+        },
+        {
+          "color": "§7",
+          "text": ".",
+          "zh": "的概率翻倍。"
+        }
+      ],
+      "zh": "发现黄金兔的概率翻倍。",
+      "samples": [
+        [
+          "§7Doubles the odds of finding §6§lGolden",
+          "§6§lRabbits§7."
+        ]
+      ]
+    },
+    {
+      "id": "capture_0cf2405a50ba",
+      "context": "两台电脑采集的服务器界面文本；整句匹配，不按英文折行拆译",
+      "raw": "§7Each of your §dMythic Rabbits §7grant §6%1$s Chocolate §7per second.",
+      "text": "Each of your Mythic Rabbits grant %1$s Chocolate per second.",
+      "placeholders": [
+        {
+          "token": "%1$s",
+          "type": "number",
+          "example": "+5",
+          "desc": "服务器当前值，保留实时数值和样式"
+        }
+      ],
+      "translate": true,
+      "segments": [
+        {
+          "color": "§7",
+          "text": "Each of your ",
+          "zh": "每拥有一只"
+        },
+        {
+          "color": "§d",
+          "text": "Mythic Rabbits ",
+          "zh": "神话兔"
+        },
+        {
+          "color": "§7",
+          "text": "grant ",
+          "zh": "，每秒额外产出 "
+        },
+        {
+          "color": "§6",
+          "text": "%1$s Chocolate ",
+          "zh": "%1$s 巧克力"
+        },
+        {
+          "color": "§7",
+          "text": "per second.",
+          "zh": "。"
+        }
+      ],
+      "zh": "每拥有一只神话兔，每秒额外产出 %1$s 巧克力。",
+      "samples": [
+        [
+          "§7Each of your §dMythic Rabbits §7grant",
+          "§6+5 Chocolate §7per second."
+        ]
+      ],
+      "currency_refs": [
+        {
+          "text": "Chocolate",
+          "zh": "巧克力"
+        }
+      ]
+    },
+    {
+      "id": "capture_b3254c780b4e",
+      "context": "两台电脑采集的服务器界面文本；整句匹配，不按英文折行拆译",
+      "raw": "§7Reduces the cost of your Employee §7upgrades by §a%1$s§7.",
+      "text": "Reduces the cost of your Employee upgrades by %1$s.",
+      "placeholders": [
+        {
+          "token": "%1$s",
+          "type": "percentage",
+          "example": "1%",
+          "desc": "服务器当前值，保留实时数值和样式"
+        }
+      ],
+      "translate": true,
+      "segments": [
+        {
+          "color": "§7",
+          "text": "Reduces the cost of your Employee upgrades by ",
+          "zh": "员工升级费用降低 "
+        },
+        {
+          "color": "§a",
+          "text": "%1$s",
+          "zh": "%1$s"
+        },
+        {
+          "color": "§7",
+          "text": ".",
+          "zh": "。"
+        }
+      ],
+      "zh": "员工升级费用降低 %1$s。",
+      "samples": [
+        [
+          "§7Reduces the cost of your Employee",
+          "§7upgrades by §a1%§7."
+        ]
+      ]
+    },
+    {
+      "id": "capture_e352c6b24880",
+      "context": "两台电脑采集的服务器界面文本；整句匹配，不按英文折行拆译",
+      "raw": "§7To help test on §aAlpha§7, claim a bundle §7of free §6Chocolate§7, courtesy of §aHoppity§7!",
+      "text": "To help test on Alpha, claim a bundle of free Chocolate, courtesy of Hoppity!",
+      "placeholders": [],
+      "translate": true,
+      "segments": [
+        {
+          "color": "§7",
+          "text": "To help test on ",
+          "zh": "为协助"
+        },
+        {
+          "color": "§a",
+          "text": "Alpha",
+          "zh": "测试服"
+        },
+        {
+          "color": "§7",
+          "text": ", claim a bundle of free ",
+          "zh": "测试，可领取一批免费"
+        },
+        {
+          "color": "§6",
+          "text": "Chocolate",
+          "zh": "巧克力"
+        },
+        {
+          "color": "§7",
+          "text": ", courtesy of ",
+          "zh": "，由 "
+        },
+        {
+          "color": "§a",
+          "text": "Hoppity",
+          "zh": "Hoppity"
+        },
+        {
+          "color": "§7",
+          "text": "!",
+          "zh": " 赠送!"
+        }
+      ],
+      "zh": "为协助测试服测试，可领取一批免费巧克力，由 Hoppity 赠送!",
+      "samples": [
+        [
+          "§7To help test on §aAlpha§7, claim a bundle",
+          "§7of free §6Chocolate§7, courtesy of",
+          "§aHoppity§7!"
+        ]
+      ],
+      "currency_refs": [
+        {
+          "text": "Chocolate",
+          "zh": "巧克力"
+        }
+      ]
+    }
+  ]
+}

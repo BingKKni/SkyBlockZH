@@ -39,8 +39,8 @@
     },
     {
       "id": "enchant_bazaar_level",
-      "raw": "%1$s ➜ %1$s %2$s",
-      "text": "%1$s ➜ %1$s %2$s",
+      "raw": "%1$s ➜ %2$s %3$s",
+      "text": "%1$s ➜ %2$s %3$s",
       "placeholders": [
         {
           "token": "%1$s",
@@ -50,13 +50,19 @@
         },
         {
           "token": "%2$s",
+          "type": "enchantment_name",
+          "example": "Looting",
+          "desc": "服务器动态值"
+        },
+        {
+          "token": "%3$s",
           "type": "tier",
           "example": "VII",
           "desc": "服务器动态值"
         }
       ],
       "translate": true,
-      "zh": "%1$s ➜ %1$s %2$s"
+      "zh": "%1$s ➜ %2$s %3$s"
     }
   ]
 }

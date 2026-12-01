@@ -1,0 +1,2081 @@
+{
+  "source": "SkyZH_Logs 双机运行时采集",
+  "fetched_at": "2026-12-01",
+  "verified_ingame": true,
+  "messages": [
+    {
+      "id": "chat_saved_tuning_slot",
+      "context": "饰品袋秘术：将调优点数保存至模板槽位",
+      "raw": "§aSaved §eTuning Points §ato template slot #%s",
+      "text": "Saved Tuning Points to template slot #%s",
+      "placeholders": [
+        {
+          "token": "%s",
+          "type": "number",
+          "example": "1",
+          "desc": "模板槽位编号"
+        }
+      ],
+      "translate": true,
+      "zh": "已将调优点数保存至模板槽位 #%s",
+      "segments": [
+        {
+          "color": "§a",
+          "text": "Saved ",
+          "zh": "已将"
+        },
+        {
+          "color": "§e",
+          "text": "Tuning Points ",
+          "zh": "调优点数"
+        },
+        {
+          "color": "§a",
+          "text": "to template slot #%s",
+          "zh": "保存至模板槽位 #%s"
+        }
+      ]
+    },
+    {
+      "id": "chat_loaded_tuning_slot",
+      "context": "饰品袋秘术：从模板槽位加载调优点数",
+      "raw": "§aLoaded §eTuning Points §afrom template slot #%s",
+      "text": "Loaded Tuning Points from template slot #%s",
+      "placeholders": [
+        {
+          "token": "%s",
+          "type": "number",
+          "example": "1",
+          "desc": "模板槽位编号"
+        }
+      ],
+      "translate": true,
+      "zh": "已从模板槽位 #%s 加载调优点数",
+      "segments": [
+        {
+          "color": "§a",
+          "text": "Loaded ",
+          "zh": "已",
+          "order": 0
+        },
+        {
+          "color": "§e",
+          "text": "Tuning Points ",
+          "zh": "调优点数",
+          "order": 2
+        },
+        {
+          "color": "§a",
+          "text": "from template slot #%s",
+          "zh": "从模板槽位 #%s 加载",
+          "order": 1
+        }
+      ]
+    },
+    {
+      "id": "chat_extra_xp_orbs_chance",
+      "context": "技能升级奖励行：额外经验球掉落几率",
+      "layout": "chat_source_alignment",
+      "raw": "§a+%s §7chance for extra §aXP Orbs",
+      "text": "+%s chance for extra XP Orbs",
+      "placeholders": [
+        {
+          "token": "%s",
+          "type": "percentage",
+          "example": "50%",
+          "desc": "额外经验球几率"
+        }
+      ],
+      "translate": true,
+      "zh": "+%s 几率获得额外经验球",
+      "segments": [
+        {
+          "color": "§a",
+          "text": "+%s ",
+          "zh": "+%s "
+        },
+        {
+          "color": "§7",
+          "text": "chance for extra ",
+          "zh": "几率获得额外"
+        },
+        {
+          "color": "§a",
+          "text": "XP Orbs",
+          "zh": "经验球"
+        }
+      ]
+    },
+    {
+      "id": "chat_very_rare_drop_stacked",
+      "context": "击杀猎魔首领掉落多个物品时的非常稀有掉落播报",
+      "raw": "§9§lVERY RARE DROP! §7(%1$sx §a%2$s§7) §b(+%3$s✯ Magic Find)",
+      "text": "VERY RARE DROP! (%1$sx %2$s) (+%3$s✯ Magic Find)",
+      "placeholders": [
+        {
+          "token": "%1$s",
+          "type": "number",
+          "example": "32",
+          "desc": "掉落数量"
+        },
+        {
+          "token": "%2$s",
+          "type": "loot_item_name",
+          "example": "Toxic Arrow Poison",
+          "desc": "掉落物品名"
+        },
+        {
+          "token": "%3$s",
+          "type": "number",
+          "example": "72",
+          "desc": "魔法寻宝数值"
+        }
+      ],
+      "translate": true,
+      "zh": "非常稀有掉落! (%1$sx %2$s) (+%3$s✯ 魔法寻宝)",
+      "segments": [
+        {
+          "color": "§9§l",
+          "text": "VERY RARE DROP! ",
+          "zh": "非常稀有掉落! "
+        },
+        {
+          "color": "§7",
+          "text": "(%1$sx ",
+          "zh": "(%1$sx "
+        },
+        {
+          "color": "§a",
+          "text": "%2$s",
+          "zh": "%2$s"
+        },
+        {
+          "color": "§7",
+          "text": ") ",
+          "zh": ") "
+        },
+        {
+          "color": "§b",
+          "text": "(+%3$s✯ Magic Find)",
+          "zh": "(+%3$s✯ 魔法寻宝)"
+        }
+      ]
+    },
+    {
+      "id": "chat_loot_share_shard",
+      "context": "战利品共享获得属性碎片播报",
+      "raw": "§e§lLOOT SHARE! §fYou received a §a%1$s Shard §ffor assisting §b%2$s§f!",
+      "text": "LOOT SHARE! You received a %1$s Shard for assisting %2$s!",
+      "placeholders": [
+        {
+          "token": "%1$s",
+          "type": "shard_kind",
+          "example": "Flaming Spider",
+          "desc": "碎片物种名"
+        },
+        {
+          "token": "%2$s",
+          "type": "player_name",
+          "example": "kaempfer09",
+          "desc": "协助的玩家名"
+        }
+      ],
+      "translate": true,
+      "zh": "战利品共享! 你因协助 %2$s 获得了%1$s碎片!",
+      "segments": [
+        {
+          "color": "§e§l",
+          "text": "LOOT SHARE! ",
+          "zh": "战利品共享! ",
+          "order": 0
+        },
+        {
+          "color": "§f",
+          "text": "You received a ",
+          "zh": "你因协助 ",
+          "order": 1
+        },
+        {
+          "color": "§a",
+          "text": "%1$s Shard ",
+          "zh": "%1$s碎片",
+          "order": 4
+        },
+        {
+          "color": "§f",
+          "text": "for assisting ",
+          "zh": " 获得了",
+          "order": 3
+        },
+        {
+          "color": "§b",
+          "text": "%2$s",
+          "zh": "%2$s",
+          "order": 2
+        },
+        {
+          "color": "§f",
+          "text": "!",
+          "zh": "!",
+          "order": 5
+        }
+      ]
+    },
+    {
+      "id": "chat_gift_found_progress",
+      "context": "Jerry 的工坊寻找隐藏礼物进度播报",
+      "raw": "§2§lGIFT! §aYou found a §f%1$s§a! §7(§f%2$s§7/§a%3$s§7)",
+      "text": "GIFT! You found a %1$s! (%2$s/%3$s)",
+      "placeholders": [
+        {
+          "token": "%1$s",
+          "type": "catalog_item_name",
+          "example": "White Gift",
+          "desc": "礼物名称"
+        },
+        {
+          "token": "%2$s",
+          "type": "number",
+          "example": "1",
+          "desc": "当前已找到数量"
+        },
+        {
+          "token": "%3$s",
+          "type": "number",
+          "example": "20",
+          "desc": "总数量"
+        }
+      ],
+      "translate": true,
+      "zh": "礼物! 你找到了%1$s! (%2$s/%3$s)",
+      "segments": [
+        {
+          "color": "§2§l",
+          "text": "GIFT! ",
+          "zh": "礼物! "
+        },
+        {
+          "color": "§a",
+          "text": "You found a ",
+          "zh": "你找到了"
+        },
+        {
+          "color": "§f",
+          "text": "%1$s",
+          "zh": "%1$s"
+        },
+        {
+          "color": "§a",
+          "text": "! ",
+          "zh": "! "
+        },
+        {
+          "color": "§7",
+          "text": "(",
+          "zh": "("
+        },
+        {
+          "color": "§f",
+          "text": "%2$s",
+          "zh": "%2$s"
+        },
+        {
+          "color": "§7",
+          "text": "/",
+          "zh": "/"
+        },
+        {
+          "color": "§a",
+          "text": "%3$s",
+          "zh": "%3$s"
+        },
+        {
+          "color": "§7",
+          "text": ")",
+          "zh": ")"
+        }
+      ]
+    },
+    {
+      "id": "chat_plus_seconds",
+      "context": "计时挑战中增加剩余秒数提示",
+      "raw": "§a+%s Seconds!",
+      "text": "+%s Seconds!",
+      "placeholders": [
+        {
+          "token": "%s",
+          "type": "number",
+          "example": "19",
+          "desc": "增加的秒数"
+        }
+      ],
+      "translate": true,
+      "zh": "+%s 秒!"
+    },
+    {
+      "id": "chat_stealth_enchant_unnoticed",
+      "context": "Stealth 附魔触发：生物未察觉玩家接近",
+      "raw": "§7§oThe %s didn't notice your presence thanks to your Stealth enchantment!",
+      "text": "The %s didn't notice your presence thanks to your Stealth enchantment!",
+      "placeholders": [
+        {
+          "token": "%s",
+          "type": "mob_name",
+          "example": "Coralot",
+          "desc": "生物名称"
+        }
+      ],
+      "gloss": "Stealth 是空岛专属附魔，保留英文。",
+      "translate": true,
+      "zh": "多亏了你的 Stealth 附魔，%s 没有察觉到你的靠近!"
+    },
+    {
+      "id": "chat_torrhus_canyon_chapter",
+      "map_refs": [
+        {
+          "text": "Torrhus Canyon",
+          "zh": "Torrhus 峡谷"
+        }
+      ],
+      "context": "进入 Torrhus 峡谷章节横幅标题",
+      "raw": "§6Torrhus Canyon§7 - §fChapter %s",
+      "text": "Torrhus Canyon - Chapter %s",
+      "placeholders": [
+        {
+          "token": "%s",
+          "type": "tier",
+          "example": "I",
+          "desc": "章节编号"
+        }
+      ],
+      "translate": true,
+      "zh": "Torrhus 峡谷 - 第 %s 章",
+      "segments": [
+        {
+          "color": "§6",
+          "text": "Torrhus Canyon",
+          "zh": "Torrhus 峡谷"
+        },
+        {
+          "color": "§7",
+          "text": " - ",
+          "zh": " - "
+        },
+        {
+          "color": "§f",
+          "text": "Chapter %s",
+          "zh": "第 %s 章"
+        }
+      ]
+    },
+    {
+      "id": "chat_torrhus_climb_peak",
+      "map_refs": [
+        {
+          "text": "Torrhus Springs",
+          "zh": "Torrhus 泉"
+        }
+      ],
+      "context": "Torrhus 峡谷区域发现引导",
+      "raw": "§fClimb up to the peak of §bTorrhus Springs§f.",
+      "text": "Climb up to the peak of Torrhus Springs.",
+      "placeholders": [],
+      "translate": true,
+      "zh": "登上 Torrhus 泉的顶峰。",
+      "segments": [
+        {
+          "color": "§f",
+          "text": "Climb up to the peak of ",
+          "zh": "登上 "
+        },
+        {
+          "color": "§b",
+          "text": "Torrhus Springs",
+          "zh": "Torrhus 泉"
+        },
+        {
+          "color": "§f",
+          "text": ".",
+          "zh": "的顶峰。"
+        }
+      ]
+    },
+    {
+      "id": "chat_torrhus_meet_miria",
+      "context": "Torrhus 峡谷区域发现引导：结识 Miria 并参加竞赛",
+      "raw": "§fMeet §bMiria §fand partake in §bMiria's Contests§f.",
+      "text": "Meet Miria and partake in Miria's Contests.",
+      "placeholders": [],
+      "translate": true,
+      "zh": "结识 Miria 并参加 Miria 的竞赛。",
+      "segments": [
+        {
+          "color": "§f",
+          "text": "Meet ",
+          "zh": "结识 "
+        },
+        {
+          "color": "§b",
+          "text": "Miria ",
+          "zh": "Miria "
+        },
+        {
+          "color": "§f",
+          "text": "and partake in ",
+          "zh": "并参加 "
+        },
+        {
+          "color": "§b",
+          "text": "Miria's Contests",
+          "zh": "Miria 的竞赛"
+        },
+        {
+          "color": "§f",
+          "text": ".",
+          "zh": "。"
+        }
+      ]
+    },
+    {
+      "id": "chat_torrhus_mountain_goats",
+      "mob_refs": [
+        {
+          "text": "Mountain Goats",
+          "zh": "山羊"
+        }
+      ],
+      "context": "Torrhus 峡谷区域发现引导：当心山羊",
+      "raw": "§fKeep an eye out for pesky §7Mountain Goats§f!",
+      "text": "Keep an eye out for pesky Mountain Goats!",
+      "placeholders": [],
+      "translate": true,
+      "zh": "当心烦人的山羊!",
+      "segments": [
+        {
+          "color": "§f",
+          "text": "Keep an eye out for pesky ",
+          "zh": "当心烦人的"
+        },
+        {
+          "color": "§7",
+          "text": "Mountain Goats",
+          "zh": "山羊"
+        },
+        {
+          "color": "§f",
+          "text": "!",
+          "zh": "!"
+        }
+      ]
+    },
+    {
+      "id": "chat_torrhus_hunt_critters_high",
+      "context": "Torrhus 峡谷区域发现引导：狩猎高处小动物",
+      "raw": "§eHunt §fcritters that live high up.",
+      "text": "Hunt critters that live high up.",
+      "placeholders": [],
+      "translate": true,
+      "zh": "狩猎栖息在高处的小动物。",
+      "segments": [
+        {
+          "color": "§e",
+          "text": "Hunt ",
+          "zh": "狩猎"
+        },
+        {
+          "color": "§f",
+          "text": "critters that live high up.",
+          "zh": "栖息在高处的小动物。"
+        }
+      ]
+    },
+    {
+      "id": "chat_torrhus_fish_sea_creatures",
+      "context": "Torrhus 峡谷区域发现引导：垂钓 Torrhus 海洋生物",
+      "raw": "§fGo fishing for §6Torrhus Sea Creatures§f.",
+      "text": "Go fishing for Torrhus Sea Creatures.",
+      "placeholders": [],
+      "translate": true,
+      "zh": "垂钓 Torrhus 海洋生物。",
+      "segments": [
+        {
+          "color": "§f",
+          "text": "Go fishing for ",
+          "zh": "垂钓 "
+        },
+        {
+          "color": "§6",
+          "text": "Torrhus Sea Creatures",
+          "zh": "Torrhus 海洋生物"
+        },
+        {
+          "color": "§f",
+          "text": ".",
+          "zh": "。"
+        }
+      ]
+    },
+    {
+      "id": "chat_torrhus_dive_springs",
+      "map_refs": [
+        {
+          "text": "Torrhus Springs",
+          "zh": "Torrhus 泉"
+        }
+      ],
+      "context": "Torrhus 峡谷区域发现引导：潜入 Torrhus 泉",
+      "raw": "§fDive down into §bTorrhus Springs§f.",
+      "text": "Dive down into Torrhus Springs.",
+      "placeholders": [],
+      "translate": true,
+      "zh": "潜入 Torrhus 泉。",
+      "segments": [
+        {
+          "color": "§f",
+          "text": "Dive down into ",
+          "zh": "潜入 "
+        },
+        {
+          "color": "§b",
+          "text": "Torrhus Springs",
+          "zh": "Torrhus 泉"
+        },
+        {
+          "color": "§f",
+          "text": ".",
+          "zh": "。"
+        }
+      ]
+    },
+    {
+      "id": "chat_torrhus_hunt_springs_mobs",
+      "context": "Torrhus 峡谷区域发现引导：狩猎泉水内外生物",
+      "raw": "§eHunt §fmobs that live in and around the §bSprings§f!",
+      "text": "Hunt mobs that live in and around the Springs!",
+      "placeholders": [],
+      "translate": true,
+      "zh": "狩猎栖息在泉水内外的生物!",
+      "segments": [
+        {
+          "color": "§e",
+          "text": "Hunt ",
+          "zh": "狩猎"
+        },
+        {
+          "color": "§f",
+          "text": "mobs that live in and around the ",
+          "zh": "栖息在"
+        },
+        {
+          "color": "§b",
+          "text": "Springs",
+          "zh": "泉水"
+        },
+        {
+          "color": "§f",
+          "text": "!",
+          "zh": "内外的生物!"
+        }
+      ]
+    },
+    {
+      "id": "chat_torrhus_fishing_net_hunt",
+      "item_refs": [
+        {
+          "text": "Fishing Net",
+          "zh": "捕鱼网"
+        }
+      ],
+      "context": "Torrhus 峡谷区域发现引导：使用捕鱼网狩猎",
+      "raw": "§fUse your §9Fishing Net §fto §eHunt§f.",
+      "text": "Use your Fishing Net to Hunt.",
+      "placeholders": [],
+      "translate": true,
+      "zh": "使用你的捕鱼网进行狩猎。",
+      "segments": [
+        {
+          "color": "§f",
+          "text": "Use your ",
+          "zh": "使用你的"
+        },
+        {
+          "color": "§9",
+          "text": "Fishing Net ",
+          "zh": "捕鱼网"
+        },
+        {
+          "color": "§f",
+          "text": "to ",
+          "zh": "进行"
+        },
+        {
+          "color": "§e",
+          "text": "Hunt",
+          "zh": "狩猎"
+        },
+        {
+          "color": "§f",
+          "text": ".",
+          "zh": "。"
+        }
+      ]
+    },
+    {
+      "id": "chat_torrhus_swim_spring_depths",
+      "map_refs": [
+        {
+          "text": "Spring Depths",
+          "zh": "深泉区"
+        }
+      ],
+      "context": "Torrhus 峡谷区域发现引导：游向深泉区",
+      "raw": "§fSwim down deeper into the §9Spring Depths§f.",
+      "text": "Swim down deeper into the Spring Depths.",
+      "placeholders": [],
+      "translate": true,
+      "zh": "游向更深处的深泉区。",
+      "segments": [
+        {
+          "color": "§f",
+          "text": "Swim down deeper into the ",
+          "zh": "游向更深处的"
+        },
+        {
+          "color": "§9",
+          "text": "Spring Depths",
+          "zh": "深泉区"
+        },
+        {
+          "color": "§f",
+          "text": ".",
+          "zh": "。"
+        }
+      ]
+    },
+    {
+      "id": "chat_safari_talk_manager",
+      "map_refs": [
+        {
+          "text": "Critter Safari",
+          "zh": "小动物游猎"
+        }
+      ],
+      "context": "小动物游猎引导：与游猎管理员交谈",
+      "raw": "§7Talk to the §2Safari Manager§7 to enter the §2Critter Safari§7.",
+      "text": "Talk to the Safari Manager to enter the Critter Safari.",
+      "placeholders": [],
+      "translate": true,
+      "zh": "与游猎管理员交谈以进入小动物游猎。",
+      "segments": [
+        {
+          "color": "§7",
+          "text": "Talk to the ",
+          "zh": "与"
+        },
+        {
+          "color": "§2",
+          "text": "Safari Manager",
+          "zh": "游猎管理员"
+        },
+        {
+          "color": "§7",
+          "text": " to enter the ",
+          "zh": "交谈以进入"
+        },
+        {
+          "color": "§2",
+          "text": "Critter Safari",
+          "zh": "小动物游猎"
+        },
+        {
+          "color": "§7",
+          "text": ".",
+          "zh": "。"
+        }
+      ]
+    },
+    {
+      "id": "chat_safari_talk_andrea",
+      "context": "小动物游猎引导：与 Andrea 交谈查看里程碑",
+      "raw": "§7Talk to §aAndrea§7 to view your §2Safari Milestones§7.",
+      "text": "Talk to Andrea to view your Safari Milestones.",
+      "placeholders": [],
+      "translate": true,
+      "zh": "与 Andrea 交谈查看你的游猎里程碑。",
+      "segments": [
+        {
+          "color": "§7",
+          "text": "Talk to ",
+          "zh": "与 "
+        },
+        {
+          "color": "§a",
+          "text": "Andrea",
+          "zh": "Andrea"
+        },
+        {
+          "color": "§7",
+          "text": " to view your ",
+          "zh": " 交谈查看你的"
+        },
+        {
+          "color": "§2",
+          "text": "Safari Milestones",
+          "zh": "游猎里程碑"
+        },
+        {
+          "color": "§7",
+          "text": ".",
+          "zh": "。"
+        }
+      ]
+    },
+    {
+      "id": "chat_safari_talk_archie",
+      "context": "小动物游猎引导：与 Archie 交谈查看精华商店",
+      "raw": "§7Talk to §6Archie§7 to view the §2Safari Essence Shop§7.",
+      "text": "Talk to Archie to view the Safari Essence Shop.",
+      "placeholders": [],
+      "translate": true,
+      "zh": "与 Archie 交谈查看游猎精华商店。",
+      "segments": [
+        {
+          "color": "§7",
+          "text": "Talk to ",
+          "zh": "与 "
+        },
+        {
+          "color": "§6",
+          "text": "Archie",
+          "zh": "Archie"
+        },
+        {
+          "color": "§7",
+          "text": " to view the ",
+          "zh": " 交谈查看"
+        },
+        {
+          "color": "§2",
+          "text": "Safari Essence Shop",
+          "zh": "游猎精华商店"
+        },
+        {
+          "color": "§7",
+          "text": ".",
+          "zh": "。"
+        }
+      ]
+    },
+    {
+      "id": "chat_safari_tickets_option",
+      "context": "小动物游猎交互选项按钮：询问如何获取游猎门票",
+      "raw": "§e ➜ §6[How can I get Safari Tickets?]",
+      "text": "➜ [How can I get Safari Tickets?]",
+      "placeholders": [],
+      "translate": true,
+      "zh": "➜ [如何获取游猎门票?]",
+      "segments": [
+        {
+          "color": "§e",
+          "text": "➜ ",
+          "zh": "➜ "
+        },
+        {
+          "color": "§6",
+          "text": "[",
+          "zh": "["
+        },
+        {
+          "color": "§6",
+          "text": "How can I get Safari Tickets?",
+          "zh": "如何获取游猎门票?"
+        },
+        {
+          "color": "§6",
+          "text": "]",
+          "zh": "]"
+        }
+      ]
+    },
+    {
+      "id": "chat_safari_explore_biomes",
+      "context": "小动物游猎引导：探索生态群系",
+      "raw": "§7Explore the various §6Biomes§7.",
+      "text": "Explore the various Biomes.",
+      "placeholders": [],
+      "translate": true,
+      "zh": "探索各色生态群系。",
+      "segments": [
+        {
+          "color": "§7",
+          "text": "Explore the various ",
+          "zh": "探索各色"
+        },
+        {
+          "color": "§6",
+          "text": "Biomes",
+          "zh": "生态群系"
+        },
+        {
+          "color": "§7",
+          "text": ".",
+          "zh": "。"
+        }
+      ]
+    },
+    {
+      "id": "chat_safari_use_capsules",
+      "context": "小动物游猎引导：使用小动物胶囊捕捉小动物",
+      "raw": "§7Use §cCritter Capsules§7 to catch §a Critters§7.",
+      "text": "Use Critter Capsules to catch  Critters.",
+      "placeholders": [],
+      "translate": true,
+      "zh": "使用小动物胶囊捕捉  小动物。",
+      "segments": [
+        {
+          "color": "§7",
+          "text": "Use ",
+          "zh": "使用"
+        },
+        {
+          "color": "§c",
+          "text": "Critter Capsules",
+          "zh": "小动物胶囊"
+        },
+        {
+          "color": "§7",
+          "text": " to catch ",
+          "zh": "捕捉 "
+        },
+        {
+          "color": "§a",
+          "text": " Critters",
+          "zh": " 小动物"
+        },
+        {
+          "color": "§7",
+          "text": ".",
+          "zh": "。"
+        }
+      ]
+    },
+    {
+      "id": "chat_safari_gain_essence",
+      "context": "小动物游猎引导：获取游猎精华",
+      "raw": "§7Gain §2Safari Essence§7.",
+      "text": "Gain Safari Essence.",
+      "placeholders": [],
+      "translate": true,
+      "zh": "获取游猎精华。",
+      "segments": [
+        {
+          "color": "§7",
+          "text": "Gain ",
+          "zh": "获取"
+        },
+        {
+          "color": "§2",
+          "text": "Safari Essence",
+          "zh": "游猎精华"
+        },
+        {
+          "color": "§7",
+          "text": ".",
+          "zh": "。"
+        }
+      ],
+      "currency_refs": [
+        {
+          "text": "Safari Essence",
+          "zh": "游猎精华"
+        }
+      ]
+    },
+    {
+      "id": "chat_safari_bring_friends",
+      "context": "小动物游猎引导：带上好友同行",
+      "raw": "§7Bring your §eFriends§7 along!",
+      "text": "Bring your Friends along!",
+      "placeholders": [],
+      "translate": true,
+      "zh": "带上你的好友同行!",
+      "segments": [
+        {
+          "color": "§7",
+          "text": "Bring your ",
+          "zh": "带上你的"
+        },
+        {
+          "color": "§e",
+          "text": "Friends",
+          "zh": "好友"
+        },
+        {
+          "color": "§7",
+          "text": " along!",
+          "zh": "同行!"
+        }
+      ]
+    },
+    {
+      "id": "chat_safari_head_start",
+      "context": "小动物游猎开局先发优势获得起始道具",
+      "raw": "§a§lHEAD START!§6 You started with a §b%s§6!",
+      "text": "HEAD START! You started with a %s!",
+      "placeholders": [
+        {
+          "token": "%s",
+          "type": "catalog_item_name",
+          "example": "Yogi Berry",
+          "desc": "起始道具名"
+        }
+      ],
+      "translate": true,
+      "zh": "先发优势! 你开局获得了一个%s!",
+      "segments": [
+        {
+          "color": "§a§l",
+          "text": "HEAD START!",
+          "zh": "先发优势!"
+        },
+        {
+          "color": "§6",
+          "text": " You started with a ",
+          "zh": " 你开局获得了一个"
+        },
+        {
+          "color": "§b",
+          "text": "%s",
+          "zh": "%s"
+        },
+        {
+          "color": "§6",
+          "text": "!",
+          "zh": "!"
+        }
+      ]
+    },
+    {
+      "id": "chat_safari_new_discovery_critter",
+      "context": "小动物游猎新发现提示（含交互按钮 [I GET IT]）",
+      "raw": "§#55FF55§lNEW DISCOVERY! §#FFFFFFYou've discovered a new §#55FF55 Critter§#FFFFFF! Check your §#55FF55Critterdex§#FFFFFF to claim the rewards! §#55FFFF§l[I GET IT]",
+      "text": "NEW DISCOVERY! You've discovered a new  Critter! Check your Critterdex to claim the rewards! [I GET IT]",
+      "placeholders": [],
+      "translate": true,
+      "zh": "新发现! 你发现了一种新的  小动物! 查看你的小动物图鉴领取奖励! [我知道了]",
+      "segments": [
+        {
+          "color": "§a§l",
+          "text": "NEW DISCOVERY! ",
+          "zh": "新发现! "
+        },
+        {
+          "color": "§f",
+          "text": "You've discovered a new ",
+          "zh": "你发现了一种新的 "
+        },
+        {
+          "color": "§a",
+          "text": " Critter",
+          "zh": " 小动物"
+        },
+        {
+          "color": "§f",
+          "text": "! Check your ",
+          "zh": "! 查看你的"
+        },
+        {
+          "color": "§a",
+          "text": "Critterdex",
+          "zh": "小动物图鉴"
+        },
+        {
+          "color": "§f",
+          "text": " to claim the rewards! ",
+          "zh": "领取奖励! "
+        },
+        {
+          "color": "§b§l",
+          "text": "[",
+          "zh": "["
+        },
+        {
+          "color": "§b§l",
+          "text": "I GET IT",
+          "zh": "我知道了"
+        },
+        {
+          "color": "§b§l",
+          "text": "]",
+          "zh": "]"
+        }
+      ]
+    },
+    {
+      "id": "chat_safari_icy_biome_cold_tip",
+      "context": "小动物游猎冰原生态群系寒冷提示（含交互按钮 [I GET IT]）",
+      "raw": "§9§lBRRR! §#FFFFFFYou'll start gaining §#55FFFF❄ Cold§#FFFFFF while in the §#55FFFFIcy Biome§#FFFFFF. As you get colder, your ✦ Speed will decrease. You can use campfires scattered around the biome to keep warm! §#55FFFF§l[I GET IT]",
+      "text": "BRRR! You'll start gaining ❄ Cold while in the Icy Biome. As you get colder, your ✦ Speed will decrease. You can use campfires scattered around the biome to keep warm! [I GET IT]",
+      "placeholders": [],
+      "translate": true,
+      "zh": "好冷! 身处冰雪生态区时会持续积累 ❄ 寒冷。随着寒冷加深，你的 ✦ 速度会降低。可以靠近群系各处的篝火取暖! [我知道了]",
+      "segments": [
+        {
+          "color": "§9§l",
+          "text": "BRRR! ",
+          "zh": "好冷! ",
+          "order": 0
+        },
+        {
+          "color": "§f",
+          "text": "You'll start gaining ",
+          "zh": "身处",
+          "order": 1
+        },
+        {
+          "color": "§b",
+          "text": "❄ Cold",
+          "zh": "❄ 寒冷",
+          "order": 4
+        },
+        {
+          "color": "§f",
+          "text": " while in the ",
+          "zh": "时会持续积累 ",
+          "order": 3
+        },
+        {
+          "color": "§b",
+          "text": "Icy Biome",
+          "zh": "冰雪生态区",
+          "order": 2
+        },
+        {
+          "color": "§f",
+          "text": ". As you get colder, your ✦ Speed will decrease. You can use campfires scattered around the biome to keep warm! ",
+          "zh": "。随着寒冷加深，你的 ✦ 速度会降低。可以靠近群系各处的篝火取暖! ",
+          "order": 5
+        },
+        {
+          "color": "§b§l",
+          "text": "[",
+          "zh": "[",
+          "order": 6
+        },
+        {
+          "color": "§b§l",
+          "text": "I GET IT",
+          "zh": "我知道了",
+          "order": 7
+        },
+        {
+          "color": "§b§l",
+          "text": "]",
+          "zh": "]",
+          "order": 8
+        }
+      ],
+      "map_refs": [
+        {
+          "text": "Icy Biome",
+          "zh": "冰雪生态区"
+        }
+      ]
+    },
+    {
+      "id": "chat_safari_milestone_reached",
+      "context": "小动物游猎达成某生态群系里程碑播报",
+      "raw": "§2§lMILESTONES! §aYou have reached §9Milestone %1$s§a for the §9%2$s§a! §6§lCLICK HERE §eto claim the rewards!",
+      "text": "MILESTONES! You have reached Milestone %1$s for the %2$s! CLICK HERE to claim the rewards!",
+      "placeholders": [
+        {
+          "token": "%1$s",
+          "type": "tier",
+          "example": "I",
+          "desc": "里程碑等级"
+        },
+        {
+          "token": "%2$s",
+          "type": "category_name",
+          "example": "Icy Biome",
+          "desc": "生态群系名"
+        }
+      ],
+      "translate": true,
+      "zh": "里程碑! 你达成了%2$s的里程碑 %1$s! 点击此处领取奖励!",
+      "segments": [
+        {
+          "color": "§2§l",
+          "text": "MILESTONES! ",
+          "zh": "里程碑! ",
+          "order": 0
+        },
+        {
+          "color": "§a",
+          "text": "You have reached ",
+          "zh": "你达成了",
+          "order": 1
+        },
+        {
+          "color": "§9",
+          "text": "Milestone %1$s",
+          "zh": "里程碑 %1$s",
+          "order": 4
+        },
+        {
+          "color": "§a",
+          "text": " for the ",
+          "zh": "的",
+          "order": 3
+        },
+        {
+          "color": "§9",
+          "text": "%2$s",
+          "zh": "%2$s",
+          "order": 2
+        },
+        {
+          "color": "§a",
+          "text": "! ",
+          "zh": "! ",
+          "order": 5
+        },
+        {
+          "color": "§6§l",
+          "text": "CLICK HERE ",
+          "zh": "点击此处",
+          "order": 6
+        },
+        {
+          "color": "§e",
+          "text": "to claim the rewards!",
+          "zh": "领取奖励!",
+          "order": 7
+        }
+      ]
+    },
+    {
+      "id": "chat_received_shard_a",
+      "context": "获得属性碎片提示",
+      "raw": "§aYou received a §9%s Shard§a!",
+      "text": "You received a %s Shard!",
+      "placeholders": [
+        {
+          "token": "%s",
+          "type": "shard_kind",
+          "example": "Hideonfloor",
+          "desc": "碎片物种名"
+        }
+      ],
+      "translate": true,
+      "zh": "你获得了%s碎片!",
+      "segments": [
+        {
+          "color": "§a",
+          "text": "You received a ",
+          "zh": "你获得了"
+        },
+        {
+          "color": "§9",
+          "text": "%s Shard",
+          "zh": "%s碎片"
+        },
+        {
+          "color": "§a",
+          "text": "!",
+          "zh": "!"
+        }
+      ]
+    },
+    {
+      "id": "chat_select_option_sure_no_thanks",
+      "context": "NPC 对话交互按钮：[Sure] [No thanks...]",
+      "raw": "§eSelect an option: §a[Sure] §c[No thanks...]",
+      "text": "Select an option: [Sure] [No thanks...]",
+      "placeholders": [],
+      "translate": true,
+      "zh": "选择一个选项: [好的] [不用了……]",
+      "segments": [
+        {
+          "color": "§e",
+          "text": "Select an option: ",
+          "zh": "选择一个选项: "
+        },
+        {
+          "color": "§a",
+          "text": "[",
+          "zh": "["
+        },
+        {
+          "color": "§a",
+          "text": "Sure",
+          "zh": "好的"
+        },
+        {
+          "color": "§a",
+          "text": "]",
+          "zh": "]"
+        },
+        {
+          "color": "§a",
+          "text": " ",
+          "zh": " "
+        },
+        {
+          "color": "§c",
+          "text": "[",
+          "zh": "["
+        },
+        {
+          "color": "§c",
+          "text": "No thanks...",
+          "zh": "不用了……"
+        },
+        {
+          "color": "§c",
+          "text": "]",
+          "zh": "]"
+        }
+      ]
+    },
+    {
+      "id": "chat_reach_sb_level_unlock_bazaar",
+      "context": "集市区域引导：达到 SkyBlock 等级解锁集市",
+      "raw": "§fReach §bSkyBlock Level %s §fto unlock the §6Bazaar.",
+      "text": "Reach SkyBlock Level %s to unlock the Bazaar.",
+      "placeholders": [
+        {
+          "token": "%s",
+          "type": "number",
+          "example": "7",
+          "desc": "等级要求"
+        }
+      ],
+      "translate": true,
+      "zh": "达到 SkyBlock 等级 %s 以解锁集市。",
+      "segments": [
+        {
+          "color": "§f",
+          "text": "Reach ",
+          "zh": "达到 "
+        },
+        {
+          "color": "§b",
+          "text": "SkyBlock Level %s ",
+          "zh": "SkyBlock 等级 %s "
+        },
+        {
+          "color": "§f",
+          "text": "to unlock the ",
+          "zh": "以解锁"
+        },
+        {
+          "color": "§6",
+          "text": "Bazaar.",
+          "zh": "集市。"
+        }
+      ]
+    },
+    {
+      "id": "chat_use_bazaar_buy_sell_bulk",
+      "context": "集市区域引导：批量买入和卖出物品",
+      "raw": "§fUse the §6Bazaar §fto §aBuy §fand §cSell §fitems in bulk.",
+      "text": "Use the Bazaar to Buy and Sell items in bulk.",
+      "placeholders": [],
+      "translate": true,
+      "zh": "使用集市批量买入和卖出物品。",
+      "segments": [
+        {
+          "color": "§f",
+          "text": "Use the ",
+          "zh": "使用"
+        },
+        {
+          "color": "§6",
+          "text": "Bazaar ",
+          "zh": "集市"
+        },
+        {
+          "color": "§f",
+          "text": "to ",
+          "zh": "批量"
+        },
+        {
+          "color": "§a",
+          "text": "Buy ",
+          "zh": "买入"
+        },
+        {
+          "color": "§f",
+          "text": "and ",
+          "zh": "和"
+        },
+        {
+          "color": "§c",
+          "text": "Sell ",
+          "zh": "卖出"
+        },
+        {
+          "color": "§f",
+          "text": "items in bulk.",
+          "zh": "物品。"
+        }
+      ]
+    },
+    {
+      "id": "chat_magic_find_explanation",
+      "context": "魔法寻宝机制说明聊天提示",
+      "raw": "§b✯ Magic Find §7increases your chance of dropping items when killing mobs. For every §b+1✯ Magic Find §7you have, an item's base drop chance is increased by §a1% §7of its original value. For example, a §a1% §7drop chance becomes §a1.01% §7with §b1 ✯ Magic Find§7.",
+      "text": "✯ Magic Find increases your chance of dropping items when killing mobs. For every +1✯ Magic Find you have, an item's base drop chance is increased by 1% of its original value. For example, a 1% drop chance becomes 1.01% with 1 ✯ Magic Find.",
+      "placeholders": [],
+      "translate": true,
+      "zh": "✯ 魔法寻宝会提高你击杀怪物时掉落物品的概率。每拥有 +1✯ 魔法寻宝，物品的基础掉落概率就会按原值提高 1%。例如，1% 的掉落概率变为 1.01%（拥有 1 ✯ 魔法寻宝时）。",
+      "segments": [
+        {
+          "color": "§b",
+          "text": "✯ Magic Find ",
+          "zh": "✯ 魔法寻宝"
+        },
+        {
+          "color": "§7",
+          "text": "increases your chance of dropping items when killing mobs. For every ",
+          "zh": "会提高你击杀怪物时掉落物品的概率。每拥有 "
+        },
+        {
+          "color": "§b",
+          "text": "+1✯ Magic Find ",
+          "zh": "+1✯ 魔法寻宝"
+        },
+        {
+          "color": "§7",
+          "text": "you have, an item's base drop chance is increased by ",
+          "zh": "，物品的基础掉落概率就会按原值提高 "
+        },
+        {
+          "color": "§a",
+          "text": "1% ",
+          "zh": "1%"
+        },
+        {
+          "color": "§7",
+          "text": "of its original value. For example, a ",
+          "zh": "。例如，"
+        },
+        {
+          "color": "§a",
+          "text": "1% ",
+          "zh": "1% "
+        },
+        {
+          "color": "§7",
+          "text": "drop chance becomes ",
+          "zh": "的掉落概率变为 "
+        },
+        {
+          "color": "§a",
+          "text": "1.01% ",
+          "zh": "1.01%"
+        },
+        {
+          "color": "§7",
+          "text": "with ",
+          "zh": "（拥有 "
+        },
+        {
+          "color": "§b",
+          "text": "1 ✯ Magic Find",
+          "zh": "1 ✯ 魔法寻宝"
+        },
+        {
+          "color": "§7",
+          "text": ".",
+          "zh": "时）。"
+        }
+      ]
+    },
+    {
+      "id": "chat_obtain_booster_cookie_island_npc",
+      "item_refs": [
+        {
+          "text": "Booster Cookie",
+          "zh": "增益曲奇"
+        }
+      ],
+      "context": "提示可在私人岛屿的社区商店 NPC 处获取增益曲奇",
+      "raw": "§eObtain a §6Booster Cookie §efrom the Community Shop NPC on your Island!",
+      "text": "Obtain a Booster Cookie from the Community Shop NPC on your Island!",
+      "placeholders": [],
+      "translate": true,
+      "zh": "在私人岛屿上的社区商店 NPC 处获取增益曲奇!",
+      "segments": [
+        {
+          "color": "§e",
+          "text": "Obtain a ",
+          "zh": "在私人岛屿上的社区商店 NPC 处获取"
+        },
+        {
+          "color": "§6",
+          "text": "Booster Cookie ",
+          "zh": "增益曲奇"
+        },
+        {
+          "color": "§e",
+          "text": "from the Community Shop NPC on your Island!",
+          "zh": "!"
+        }
+      ]
+    },
+    {
+      "id": "chat_spawned_island_npc",
+      "context": "在私人岛屿召唤岛屿 NPC 提示",
+      "raw": "§aYou spawned %s at your location!",
+      "text": "You spawned %s at your location!",
+      "placeholders": [
+        {
+          "token": "%s",
+          "type": "npc_name",
+          "example": "Builder",
+          "desc": "NPC 名称"
+        }
+      ],
+      "translate": true,
+      "zh": "你在当前位置召唤了 %s!"
+    },
+    {
+      "id": "chat_grants_charm_chance_reward",
+      "layout": "chat_source_alignment",
+      "context": "等级奖励行：提供魅惑概率",
+      "raw": "§fGrants §a+%s§f §b❣ Charm Chance§f.",
+      "text": "Grants +%s ❣ Charm Chance.",
+      "placeholders": [
+        {
+          "token": "%s",
+          "type": "number",
+          "example": "0.04",
+          "desc": "魅惑概率加成"
+        }
+      ],
+      "translate": true,
+      "zh": "获得 +%s ❣ 魅惑概率。",
+      "segments": [
+        {
+          "color": "§f",
+          "text": "Grants ",
+          "zh": "获得 "
+        },
+        {
+          "color": "§a",
+          "text": "+%s",
+          "zh": "+%s"
+        },
+        {
+          "color": "§f",
+          "text": " ",
+          "zh": " "
+        },
+        {
+          "color": "§b",
+          "text": "❣ Charm Chance",
+          "zh": "❣ 魅惑概率"
+        },
+        {
+          "color": "§f",
+          "text": ".",
+          "zh": "。"
+        }
+      ]
+    },
+    {
+      "id": "chat_grants_fishing_speed_reward",
+      "layout": "chat_source_alignment",
+      "context": "等级奖励行：提供钓鱼速度",
+      "raw": "§fGrants §a+%s§f §b☂ Fishing Speed§f.",
+      "text": "Grants +%s ☂ Fishing Speed.",
+      "placeholders": [
+        {
+          "token": "%s",
+          "type": "number",
+          "example": "1",
+          "desc": "钓鱼速度加成"
+        }
+      ],
+      "translate": true,
+      "zh": "获得 +%s ☂ 钓鱼速度。",
+      "segments": [
+        {
+          "color": "§f",
+          "text": "Grants ",
+          "zh": "获得 "
+        },
+        {
+          "color": "§a",
+          "text": "+%s",
+          "zh": "+%s"
+        },
+        {
+          "color": "§f",
+          "text": " ",
+          "zh": " "
+        },
+        {
+          "color": "§b",
+          "text": "☂ Fishing Speed",
+          "zh": "☂ 钓鱼速度"
+        },
+        {
+          "color": "§f",
+          "text": ".",
+          "zh": "。"
+        }
+      ]
+    },
+    {
+      "id": "chat_deal_more_damage_sea_creatures",
+      "layout": "chat_source_alignment",
+      "context": "钓鱼等级奖励行：对海洋生物造成更高伤害",
+      "raw": "§fDeal §a%s§f more damage to §3Sea Creatures§f.",
+      "text": "Deal %s more damage to Sea Creatures.",
+      "placeholders": [
+        {
+          "token": "%s",
+          "type": "percentage",
+          "example": "4%",
+          "desc": "增伤百分比"
+        }
+      ],
+      "translate": true,
+      "zh": "对海洋生物造成的伤害提高 %s。",
+      "segments": [
+        {
+          "color": "§f",
+          "text": "Deal ",
+          "zh": "对",
+          "order": 0
+        },
+        {
+          "color": "§a",
+          "text": "%s",
+          "zh": "%s",
+          "order": 3
+        },
+        {
+          "color": "§f",
+          "text": " more damage to ",
+          "zh": "造成的伤害提高 ",
+          "order": 2
+        },
+        {
+          "color": "§3",
+          "text": "Sea Creatures",
+          "zh": "海洋生物",
+          "order": 1
+        },
+        {
+          "color": "§f",
+          "text": ".",
+          "zh": "。",
+          "order": 4
+        }
+      ]
+    },
+    {
+      "id": "chat_gemstone_dwarven_forge_recipe",
+      "layout": "chat_source_alignment",
+      "context": "收藏品升级奖励行：解锁完美宝石矮人熔炉配方",
+      "raw": "§6%1$s %2$s %3$s Gemstone §7Dwarven Forge Recipe",
+      "text": "%1$s %2$s %3$s Gemstone Dwarven Forge Recipe",
+      "placeholders": [
+        {
+          "token": "%1$s",
+          "type": "icon",
+          "example": "❤",
+          "desc": "宝石图标"
+        },
+        {
+          "token": "%2$s",
+          "type": "gemstone_quality",
+          "example": "Perfect",
+          "desc": "宝石品质"
+        },
+        {
+          "token": "%3$s",
+          "type": "gemstone_kind",
+          "example": "Ruby",
+          "desc": "宝石种类"
+        }
+      ],
+      "translate": true,
+      "zh": "%1$s %2$s %3$s 宝石矮人熔炉配方",
+      "segments": [
+        {
+          "color": "§6",
+          "text": "%1$s %2$s %3$s Gemstone ",
+          "zh": "%1$s %2$s %3$s 宝石"
+        },
+        {
+          "color": "§7",
+          "text": "Dwarven Forge Recipe",
+          "zh": "矮人熔炉配方"
+        }
+      ]
+    },
+    {
+      "id": "chat_power_stone_unlock_reward",
+      "layout": "chat_source_alignment",
+      "context": "收藏品解锁能力石奖励行",
+      "raw": "§a%s §7Power Stone",
+      "text": "%s Power Stone",
+      "placeholders": [
+        {
+          "token": "%s",
+          "type": "catalog_item_name",
+          "example": "Displaced Leech",
+          "desc": "能力石物品名"
+        }
+      ],
+      "translate": true,
+      "zh": "%s能力石",
+      "segments": [
+        {
+          "color": "§a",
+          "text": "%s ",
+          "zh": "%s"
+        },
+        {
+          "color": "§7",
+          "text": "Power Stone",
+          "zh": "能力石"
+        }
+      ]
+    },
+    {
+      "id": "chat_unlocked_auto_pickup",
+      "layout": "center_chat_banner",
+      "context": "解锁自动拾取聊天横幅",
+      "raw": "§2§kX§e §e§lYOU UNLOCKED §a§lAUTO-PICKUP§e§l! §2§kX",
+      "text": "X YOU UNLOCKED AUTO-PICKUP! X",
+      "placeholders": [],
+      "translate": true,
+      "zh": "X 你解锁了自动拾取! X",
+      "segments": [
+        {
+          "color": "§2§k",
+          "text": "X",
+          "zh": "X"
+        },
+        {
+          "color": "§e",
+          "text": " ",
+          "zh": " "
+        },
+        {
+          "color": "§e§l",
+          "text": "YOU UNLOCKED ",
+          "zh": "你解锁了"
+        },
+        {
+          "color": "§a§l",
+          "text": "AUTO-PICKUP",
+          "zh": "自动拾取"
+        },
+        {
+          "color": "§e§l",
+          "text": "! ",
+          "zh": "! "
+        },
+        {
+          "color": "§2§k",
+          "text": "X",
+          "zh": "X"
+        }
+      ]
+    },
+    {
+      "id": "chat_emblem_mining_helix",
+      "layout": "chat_source_alignment",
+      "context": "奖励行：解锁挖矿螺旋徽章",
+      "raw": "§8+§aMining Helix Emblem §7§lᛝ",
+      "text": "+Mining Helix Emblem ᛝ",
+      "placeholders": [],
+      "translate": true,
+      "zh": "+挖矿螺旋徽章 ᛝ",
+      "segments": [
+        {
+          "color": "§8",
+          "text": "+",
+          "zh": "+"
+        },
+        {
+          "color": "§a",
+          "text": "Mining Helix Emblem ",
+          "zh": "挖矿螺旋徽章 "
+        },
+        {
+          "color": "§7§l",
+          "text": "ᛝ",
+          "zh": "ᛝ"
+        }
+      ]
+    },
+    {
+      "id": "chat_knocked_into_void_by_mob",
+      "context": "死亡播报：被怪物击落虚空",
+      "raw": "§c ☠ §7You were knocked into the void by %s.",
+      "text": "☠ You were knocked into the void by %s.",
+      "placeholders": [
+        {
+          "token": "%s",
+          "type": "mob_name",
+          "example": "Voracious Spider",
+          "desc": "怪物名"
+        }
+      ],
+      "translate": true,
+      "zh": "☠ 你被%s击落虚空。",
+      "segments": [
+        {
+          "color": "§c",
+          "text": "☠ ",
+          "zh": "☠ "
+        },
+        {
+          "color": "§7",
+          "text": "You were knocked into the void by %s.",
+          "zh": "你被%s击落虚空。"
+        }
+      ]
+    },
+    {
+      "id": "chat_no_gemstone_slots_available",
+      "context": "宝石镶嵌失败：没有该宝石对应的槽位",
+      "raw": "§cThere aren't any slots available for that Gemstone!",
+      "text": "There aren't any slots available for that Gemstone!",
+      "placeholders": [],
+      "translate": true,
+      "zh": "没有可用于该宝石的槽位!"
+    },
+    {
+      "id": "chat_unlocked_gemstone_slot_on_item",
+      "context": "在装备上解锁宝石槽位播报",
+      "raw": "§aYou unlocked a %1$s %2$s Gemstone Slot on your §b%3$s§a!",
+      "text": "You unlocked a %1$s %2$s Gemstone Slot on your %3$s!",
+      "placeholders": [
+        {
+          "token": "%1$s",
+          "type": "icon",
+          "example": "☘",
+          "desc": "宝石槽图标"
+        },
+        {
+          "token": "%2$s",
+          "type": "gemstone_kind",
+          "example": "Jade",
+          "desc": "宝石种类"
+        },
+        {
+          "token": "%3$s",
+          "type": "item_name",
+          "example": "Glacial Divan's Drill",
+          "desc": "装备名"
+        }
+      ],
+      "translate": true,
+      "zh": "你解锁了一个 %1$s %2$s 宝石槽位，装备: %3$s!",
+      "segments": [
+        {
+          "color": "§a",
+          "text": "You unlocked a %1$s %2$s Gemstone Slot on your ",
+          "zh": "你解锁了一个 %1$s %2$s 宝石槽位，装备: "
+        },
+        {
+          "color": "§b",
+          "text": "%3$s",
+          "zh": "%3$s"
+        },
+        {
+          "color": "§a",
+          "text": "!",
+          "zh": "!"
+        }
+      ]
+    },
+    {
+      "id": "chat_quiver_low_arrows",
+      "context": "箭袋余量不足提示",
+      "raw": "§c§lQUIVER! §cYou only have %1$s §9%2$s §cleft!",
+      "text": "QUIVER! You only have %1$s %2$s left!",
+      "placeholders": [
+        {
+          "token": "%1$s",
+          "type": "number",
+          "example": "10",
+          "desc": "剩余数量"
+        },
+        {
+          "token": "%2$s",
+          "type": "raw",
+          "example": "Bouncy Arrows",
+          "desc": "箭矢名称"
+        }
+      ],
+      "translate": true,
+      "zh": "箭袋! 你只剩 %1$s 支%2$s了!",
+      "segments": [
+        {
+          "color": "§c§l",
+          "text": "QUIVER! ",
+          "zh": "箭袋! "
+        },
+        {
+          "color": "§c",
+          "text": "You only have %1$s ",
+          "zh": "你只剩 %1$s 支"
+        },
+        {
+          "color": "§9",
+          "text": "%2$s ",
+          "zh": "%2$s"
+        },
+        {
+          "color": "§c",
+          "text": "left!",
+          "zh": "了!"
+        }
+      ]
+    },
+    {
+      "id": "chat_quiver_out_of_arrows",
+      "context": "箭袋耗尽提示",
+      "raw": "§c§lQUIVER! §cYou have run out of §9%s§c!",
+      "text": "QUIVER! You have run out of %s!",
+      "placeholders": [
+        {
+          "token": "%s",
+          "type": "raw",
+          "example": "Bouncy Arrows",
+          "desc": "箭矢名称"
+        }
+      ],
+      "translate": true,
+      "zh": "箭袋! 你的%s已用完!",
+      "segments": [
+        {
+          "color": "§c§l",
+          "text": "QUIVER! ",
+          "zh": "箭袋! "
+        },
+        {
+          "color": "§c",
+          "text": "You have run out of ",
+          "zh": "你的"
+        },
+        {
+          "color": "§9",
+          "text": "%s",
+          "zh": "%s"
+        },
+        {
+          "color": "§c",
+          "text": "!",
+          "zh": "已用完!"
+        }
+      ]
+    },
+    {
+      "id": "chat_shining_first_trophy_catch",
+      "context": "首次钓到钻石等品质奖杯鱼全服广播",
+      "raw": "§9§lSHINING! §a%1$s§e caught their first §b§l%2$s §9%3$s§e!",
+      "text": "SHINING! %1$s caught their first %2$s %3$s!",
+      "placeholders": [
+        {
+          "token": "%1$s",
+          "type": "player_display",
+          "example": "[VIP+] PoBoLo87",
+          "desc": "玩家名及头衔"
+        },
+        {
+          "token": "%2$s",
+          "type": "trophy_quality",
+          "example": "DIAMOND",
+          "desc": "奖杯品质"
+        },
+        {
+          "token": "%3$s",
+          "type": "trophy_catch_name",
+          "example": "Lavahorse",
+          "desc": "奖杯鱼名称"
+        }
+      ],
+      "translate": true,
+      "zh": "闪耀! %1$s 首次钓到了%2$s%3$s!",
+      "segments": [
+        {
+          "color": "§9§l",
+          "text": "SHINING! ",
+          "zh": "闪耀! "
+        },
+        {
+          "color": "§a",
+          "text": "%1$s",
+          "zh": "%1$s"
+        },
+        {
+          "color": "§e",
+          "text": " caught their first ",
+          "zh": " 首次钓到了"
+        },
+        {
+          "color": "§b§l",
+          "text": "%2$s ",
+          "zh": "%2$s"
+        },
+        {
+          "color": "§9",
+          "text": "%3$s",
+          "zh": "%3$s"
+        },
+        {
+          "color": "§e",
+          "text": "!",
+          "zh": "!"
+        }
+      ]
+    },
+    {
+      "id": "chat_put_midas_weapon_left_slot",
+      "context": "Midas 武器升级界面提示：将 Midas 武器放入左侧槽位",
+      "raw": "§cPlease put a Midas weapon into the left slot!",
+      "text": "Please put a Midas weapon into the left slot!",
+      "placeholders": [],
+      "translate": true,
+      "zh": "请将 Midas 武器放入左侧槽位!"
+    },
+    {
+      "id": "chat_widget_enabled_in_area",
+      "context": "Tab 小部件开关提示：已在指定区域启用",
+      "raw": "§aThe %1$s Widget is now ENABLED when in the %2$s.",
+      "text": "The %1$s Widget is now ENABLED when in the %2$s.",
+      "placeholders": [
+        {
+          "token": "%1$s",
+          "type": "category_name",
+          "example": "Accessory Bag",
+          "desc": "小部件名称"
+        },
+        {
+          "token": "%2$s",
+          "type": "location_name",
+          "example": "Dwarven Mines",
+          "desc": "区域名称"
+        }
+      ],
+      "translate": true,
+      "zh": "%1$s小部件现已在%2$s启用。"
+    },
+    {
+      "id": "chat_widget_disabled_in_area",
+      "context": "Tab 小部件开关提示：已在指定区域禁用",
+      "raw": "§cThe %1$s Widget is now DISABLED when in the %2$s.",
+      "text": "The %1$s Widget is now DISABLED when in the %2$s.",
+      "placeholders": [
+        {
+          "token": "%1$s",
+          "type": "category_name",
+          "example": "Stats",
+          "desc": "小部件名称"
+        },
+        {
+          "token": "%2$s",
+          "type": "location_name",
+          "example": "Dwarven Mines",
+          "desc": "区域名称"
+        }
+      ],
+      "translate": true,
+      "zh": "%1$s小部件现已在%2$s禁用。"
+    },
+    {
+      "id": "chat_cancelled_auction_for_item",
+      "context": "玩家取消拍卖行上架播报",
+      "raw": "§6%1$s§f §ecancelled an auction for §6%2$s§e!",
+      "text": "%1$s cancelled an auction for %2$s!",
+      "placeholders": [
+        {
+          "token": "%1$s",
+          "type": "player_display",
+          "example": "[MVP++] inkkni",
+          "desc": "玩家名及头衔"
+        },
+        {
+          "token": "%2$s",
+          "type": "loot_item_name",
+          "example": "Perfect Chisel",
+          "desc": "拍卖物品名"
+        }
+      ],
+      "translate": true,
+      "zh": "%1$s 取消了%2$s的拍卖!",
+      "segments": [
+        {
+          "color": "§6",
+          "text": "%1$s",
+          "zh": "%1$s"
+        },
+        {
+          "color": "§f",
+          "text": " ",
+          "zh": " "
+        },
+        {
+          "color": "§e",
+          "text": "cancelled an auction for ",
+          "zh": "取消了"
+        },
+        {
+          "color": "§6",
+          "text": "%2$s",
+          "zh": "%2$s"
+        },
+        {
+          "color": "§e",
+          "text": "!",
+          "zh": "的拍卖!"
+        }
+      ]
+    },
+    {
+      "id": "chat_plus_item_recipe",
+      "layout": "chat_source_alignment",
+      "context": "收藏品升级奖励行：解锁物品配方",
+      "raw": "§8+§a%s §7Recipe",
+      "text": "+%s Recipe",
+      "placeholders": [
+        {
+          "token": "%s",
+          "type": "catalog_item_name",
+          "example": "Nether Wart",
+          "desc": "物品名"
+        }
+      ],
+      "translate": true,
+      "zh": "+%s配方",
+      "segments": [
+        {
+          "color": "§8",
+          "text": "+",
+          "zh": "+"
+        },
+        {
+          "color": "§a",
+          "text": "%s ",
+          "zh": "%s"
+        },
+        {
+          "color": "§7",
+          "text": "Recipe",
+          "zh": "配方"
+        }
+      ]
+    }
+  ]
+}
