@@ -1263,9 +1263,9 @@ public final class TranslationHarness {
 		check("凿子挖掘次数", "§7Charges: §e3", Surface.ITEM, "§7挖掘次数: §e3");
 		check("宝藏加成是动态值", "§7Bonus Treasure: §a+300%", Surface.ITEM, "§7宝藏加成: §a+300%");
 		check("鬼火加成不重复说额外获得", "§6• §7Grants §6+100 Mining Speed§7.", Surface.ITEM,
-			"§6- +100 挖掘速度§7。");
+			"§6•  挖掘速度 +100§7。");
 		check("提灯加成同一写法", "§5• §7Grants §6+100 Mining Speed§7.", Surface.ITEM,
-			"§5- §6+100 挖掘速度§7。");
+			"§5• §6 挖掘速度 +100§7。");
 		check("右键使用不是食用", "§eRight-click to consume!", Surface.ITEM, "§e右键点击使用!");
 		check("活动预告不说被动活动", "§eThis is a passive event! §bIt's happening everywhere in the §bDwarven Mines!",
 			Surface.CHAT, "§b这个活动在整个矮人矿山都会生效!");

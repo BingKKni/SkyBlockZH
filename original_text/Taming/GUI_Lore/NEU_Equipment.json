@@ -5476,36 +5476,47 @@
         }
       ],
       "translate": true,
-      "zh": "每 %1$s 次命中时，造成相当于你最终伤害 %2$s 的伤害，波及 %3$s 格内的敌人。被命中的敌人造成的伤害降低 %4$s，持续 %5$s 秒。",
+      "zh": "每命中 %1$s 次生物，额外对 %3$s 格内的敌人施加 %2$s 伤害。此外，被命中的敌人造成的伤害降低 %4$s，持续 %5$s 秒。",
+      "gloss": "用户拍板：按每命中若干次生物、范围额外伤害、命中敌人减伤的顺序表述。百分比随宠物等级变化，不固定为截图的 0.5%。",
       "source_items": [
         "ANKYLOSAURUS;4"
       ],
-      "_review": "no-matching-segment:of your final damage to enemies within %3$s blocks. Enemies hit deal ",
       "segments": [
         {
           "color": "§7",
           "text": "Every %1$sth hit deals ",
-          "zh": "每 %1$s 次命中时，造成相当于你最终伤害 "
+          "zh": "每命中 %1$s 次生物，",
+          "order": 0
         },
         {
           "color": "§a",
           "text": "%2$s ",
-          "zh": "%2$s "
+          "zh": "%2$s",
+          "order": 2
         },
         {
           "color": "§7",
-          "text": "of your final damage to enemies within %3$s blocks. Enemies hit deal ",
-          "zh": "的伤害，波及 %3$s 格内的敌人。被命中的敌人造成的伤害降低 "
+          "text": "of your final damage to enemies within %3$s blocks. ",
+          "zh": "额外对 %3$s 格内的敌人施加 ",
+          "order": 1
+        },
+        {
+          "color": "§7",
+          "text": "Enemies hit deal ",
+          "zh": " 伤害。此外，被命中的敌人造成的伤害降低 ",
+          "order": 3
         },
         {
           "color": "§a",
           "text": "%4$s ",
-          "zh": "%4$s"
+          "zh": "%4$s",
+          "order": 4
         },
         {
           "color": "§7",
           "text": "less damage for %5$ss.",
-          "zh": "，持续 %5$s 秒。"
+          "zh": "，持续 %5$s 秒。",
+          "order": 5
         }
       ],
       "samples": [
