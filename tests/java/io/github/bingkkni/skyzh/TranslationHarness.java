@@ -295,8 +295,8 @@ public final class TranslationHarness {
 			"§5✿ §d节庆 岩浆领主靴子 §6✪✪✪✪✪");
 		checkTooltipName("Midas物品图标与大师星保留", "§d Gilded Midas\' Sword §6✪✪✪✪✪§c➎",
 			"§d 镀金 Midas 之剑 §6✪✪✪✪✪§c➎");
-		check("染色名称不借用材料Bone译名", "§f✿ Bone Dyed", Surface.ITEM, "§f✿ 骨白染色");
-		check("染色动态名称来自专用词表", "§6✿ Mango Dyed", Surface.ITEM, "§6✿ 芒果黄染色");
+		check("染色名称不借用材料Bone译名", "§f✿ Bone Dyed", Surface.ITEM, "§f✿ Bone 染色");
+		check("染色动态名称来自专用词表", "§6✿ Mango Dyed", Surface.ITEM, "§6✿ Mango 染色");
 		check("染料专名保留英文搜索名", "§5✿ Byzantium Dyed", Surface.ITEM, "§5✿ Byzantium 染色");
 		check("技能伤害动态加成括号与颜色保留", "§7Ability Damage: §c+10% §9(+10%) §8(+15.4%)", Surface.ITEM,
 			"§7技能伤害: §c+10% §9(+10%) §8(+15.4%)");
@@ -311,9 +311,9 @@ public final class TranslationHarness {
 		checkTooltipName("带图标的重铸物品名保留图标及星级", "§5 Strengthened Bone Necklace §6✪✪✪✪✪",
 			"§5 强化 骨制项链 §6✪✪✪✪✪");
 		checkTooltipName("重铸巨人之剑保留地牢星级", "§dFabled Giant's Sword §6✪✪✪✪✪",
-			"§d传奇 巨人之剑 §6✪✪✪✪✪");
+			"§d虚幻 巨人之剑 §6✪✪✪✪✪");
 		checkTooltipName("拍卖列表中带数量的重铸名保留星级与数量",
-			"§dFabled Giant's Sword §6✪✪✪✪✪ §8x1", "§d传奇 巨人之剑 §6✪✪✪✪✪ §8x1");
+			"§dFabled Giant's Sword §6✪✪✪✪✪ §8x1", "§d虚幻 巨人之剑 §6✪✪✪✪✪ §8x1");
 		// Hyper is a reforge word, but Hyper Catalyst is a whole catalog name with its own record.
 		checkTooltipName("以重铸词开头的目录物品名不拆成重铸前缀", "§5Hyper Catalyst", "§5超级催化剂");
 		checkTooltipName("目录物品名带星级也不拆成重铸前缀", "§9Heavy Helmet §6✪✪", "§9沉重头盔 §6✪✪");
@@ -439,7 +439,7 @@ public final class TranslationHarness {
 		check("Mining 全图活动无时长写法", "§e§lPASSIVE EVENT §9§lGONE WITH THE WIND", Surface.BOSS_BAR,
 			"§e§l活动 §9§l随风而逝");
 		check("Hub 任务 BossBar", "§fObjective: §eGive Rose Red Dye to Marco", Surface.BOSS_BAR,
-			"§f目标: §e把玫瑰红染料交给 Marco");
+			"§f目标: §e把 Rose Red 染料交给 Marco");
 		checkRow("私人岛小人数量", "§b§lMinions: §f19§7/§r19", "§b§l小人: §f19§7/19");
 
 		// A decimal point is not the end of a sentence. Before this the action bar's skill readout was
@@ -3103,7 +3103,7 @@ public final class TranslationHarness {
 		check("Ubik 实机带句尾空格的台词", ubik + " ", Surface.CHAT, reward + " ");
 		check("Ubik 不带句尾空格的台词", ubik, Surface.CHAT, reward);
 		check("染料广播保留等级和玩家名", "§d§lWOW! §6[MVP§c++§6] Arsech found a §bCeleste Dye§6!", Surface.CHAT,
-			"§d§l哇！§6[MVP§c++§6] Arsech 找到了§b天青染料§6！");
+			"§d§l哇！§6[MVP§c++§6] Arsech 找到了§b Celeste 染料§6！");
 		check("猪猪商店浮空字", "§d§lYEAR OF THE PIG SHOP", Surface.HOLOGRAM, "§d§l猪猪商店");
 
 		List<String> buffs = List.of(
@@ -3174,7 +3174,7 @@ public final class TranslationHarness {
 
 	/** Fixed UI capture regression: ordered lore, term isolation, and clues that must survive translation. */
 	private static void checkFixedMenus(Path corpusRoot) throws Exception {
-		for (String file : List.of("capture-fixed-menus-cases.json", "dual-computer-cases.json", "takeover-repair-cases.json", "npc-fishing-september-cases.json", "fishing-npc-dialogue-cases.json", "release-0.6-cases.json", "crimson-quest-cases.json", "galatea-cases.json", "hunting-garden-capture-cases.json", "october-live-round-cases.json", "workshop-cases.json", "wiki-expansion-cases.json", "bazaar-item-names-cases.json", "rift-live-capture-cases.json", "rift-session-cases.json", "garden-weather-feast-cases.json", "village-living-cave-cases.json", "rift-post-build-cases.json", "castle-capture-cases.json", "slayer-rng-capture-cases.json", "spider-session-cases.json", "dual-live-round-cases.json", "moonglade-capture-cases.json", "slayer-current-capture-cases.json", "dual-computer-followup-cases.json", "mountaintop-live-capture-cases.json", "nov03-capture-cases.json", "nov04-combat-cases.json", "nov04-dungeons-cases.json", "nov04-skills-cases.json", "nov04-islands-cases.json", "nov04-hub-cases.json", "nov04-integration-cases.json", "runtime-followup-cases.json", "nov06-capture-cases.json", "nov07-capture-cases.json", "nov11-capture-cases.json", "nov12-capture-cases.json", "three-computer-capture-cases.json", "nov17-capture-cases.json")) {
+		for (String file : List.of("capture-fixed-menus-cases.json", "dual-computer-cases.json", "takeover-repair-cases.json", "npc-fishing-september-cases.json", "fishing-npc-dialogue-cases.json", "release-0.6-cases.json", "crimson-quest-cases.json", "galatea-cases.json", "hunting-garden-capture-cases.json", "october-live-round-cases.json", "workshop-cases.json", "wiki-expansion-cases.json", "bazaar-item-names-cases.json", "rift-live-capture-cases.json", "rift-session-cases.json", "garden-weather-feast-cases.json", "village-living-cave-cases.json", "rift-post-build-cases.json", "castle-capture-cases.json", "slayer-rng-capture-cases.json", "spider-session-cases.json", "dual-live-round-cases.json", "moonglade-capture-cases.json", "slayer-current-capture-cases.json", "dual-computer-followup-cases.json", "mountaintop-live-capture-cases.json", "nov03-capture-cases.json", "nov04-combat-cases.json", "nov04-dungeons-cases.json", "nov04-skills-cases.json", "nov04-islands-cases.json", "nov04-hub-cases.json", "nov04-integration-cases.json", "runtime-followup-cases.json", "nov06-capture-cases.json", "nov07-capture-cases.json", "nov11-capture-cases.json", "nov12-capture-cases.json", "three-computer-capture-cases.json", "nov17-capture-cases.json", "mining-remastered-cases.json")) {
 		Path path = corpusRoot.toAbsolutePath().getParent().resolve("tests/resources/" + file);
 		JsonObject fixture = JsonParser.parseString(Files.readString(path, StandardCharsets.UTF_8)).getAsJsonObject();
 		for (JsonElement value : fixture.getAsJsonArray("cases")) {
@@ -3737,7 +3737,7 @@ public final class TranslationHarness {
 			"§dJacob 的农业竞赛§7活动开始。");
 		check("重铸中文与加成之间不夹空格", "§9Magnetic Bonus", Surface.ITEM, "§9磁力加成");
 		check("远古重铸加成名称", "§9Ancient Bonus", Surface.ITEM, "§9远古加成");
-		check("Fabled 重铸加成名称", "§9Fabled Bonus", Surface.ITEM, "§9传奇加成");
+		check("Fabled 重铸加成名称", "§9Fabled Bonus", Surface.ITEM, "§9虚幻加成");
 		checkNoMatch("未核实 Bonus 标题不再由宽泛重铸模板吞掉", "§9Unverified Bonus", Surface.ITEM);
 		check("Undead 重铸沿用亡灵", "§9Undead Bonus", Surface.ITEM, "§9亡灵加成");
 		checkNoMatch("Composter 旧模板不吞陌生效果尾行", "§7consumed Potion by §a50%§7.", Surface.ITEM);
@@ -3778,7 +3778,7 @@ public final class TranslationHarness {
 		check("地牢稀有度行的弓", "§6§lEPIC DUNGEON BOW", Surface.ITEM, "§6§l史诗地牢弓");
 		check("地牢稀有度行的斧", "§a§lUNCOMMON DUNGEON AXE", Surface.ITEM, "§a§l罕见地牢斧");
 		check("原版木剑用官方译名", "§fWooden Sword", Surface.ITEM, "§f木剑");
-		check("终端里的原版灰色染料", "§fGray Dye", Surface.ITEM, "§f灰色染料");
+		check("终端里的原版灰色染料", "§fGray Dye", Surface.ITEM, "§fGray 染料");
 		check("空岛染料名仍保留英文", "§aNyanza Dye", Surface.ITEM, "§aNyanza 染料");
 		check("亡灵剑带数量", "§fUndead Sword §8x1", Surface.ITEM, "§f亡灵剑 §8x1");
 		checkNoMatch("自造剑名带数量不再被截断", "§9Gentle Dreadlord Sword §8x1", Surface.ITEM);

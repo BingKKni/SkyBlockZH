@@ -1,0 +1,4867 @@
+{
+  "source": "runtime capture (SkyZH); https://hypixelskyblock.minecraft.wiki/w/Mining; https://hypixelskyblock.minecraft.wiki/w/Baby_Yeti_Pet",
+  "fetched_at": "2026-12-02",
+  "verified_ingame": true,
+  "entries": [
+    {
+      "id": "mining_chapter_access_reward",
+      "context": "章节奖励列表的加号属于原文；保留各段颜色，不与相邻传送卷轴合并。",
+      "gloss": "社区 Wiki 的 Golemforge 页面尚无正文，以实际采集的完整奖励列表为准。",
+      "raw": "§8+§aAccess to the §7 §f%s",
+      "text": "+Access to the  %s",
+      "translate": true,
+      "zh": "+解锁 %s",
+      "placeholders": [{"token":"%s","type":"location_name","example":"Iron Mine"}],
+      "segments": [
+        {"color":"§8","text":"+","zh":"+"},
+        {"color":"§a","text":"Access to the ","zh":"解锁"},
+        {"color":"§7","text":" ","zh":" "},
+        {"color":"§f","text":"%s","zh":"%s"}
+      ],
+      "samples": [["  §8+§aAccess to the §7 §fIron Mine"], ["  §8+§aAccess to the §7 §6Gold Mine"]]
+    },
+    {"id":"capture_reforge_bonus_knowledgeable","context":"实测重铸加成标题；精确匹配，避免宽泛 Bonus 模板误吞未知文本。","raw":"§9Knowledgeable Bonus","text":"Knowledgeable Bonus","translate":true,"zh":"博识加成"},
+    {"id":"capture_reforge_bonus_tangled","context":"实测重铸加成标题；精确匹配，避免宽泛 Bonus 模板误吞未知文本。","raw":"§9Tangled Bonus","text":"Tangled Bonus","translate":true,"zh":"缠绕加成"},
+    {"id":"capture_reforge_bonus_slippery","context":"实测重铸加成标题；精确匹配，避免宽泛 Bonus 模板误吞未知文本。","raw":"§9Slippery Bonus","text":"Slippery Bonus","translate":true,"zh":"滑溜加成"},
+    {"id":"capture_reforge_bonus_polished","context":"实测重铸加成标题；精确匹配，避免宽泛 Bonus 模板误吞未知文本。","raw":"§9Polished Bonus","text":"Polished Bonus","translate":true,"zh":"抛光加成"},
+    {"id":"capture_reforge_bonus_lively","context":"实测重铸加成标题；精确匹配，避免宽泛 Bonus 模板误吞未知文本。","raw":"§9Lively Bonus","text":"Lively Bonus","translate":true,"zh":"活力加成"},
+    {"id":"capture_reforge_bonus_slimy","context":"实测重铸加成标题；精确匹配，避免宽泛 Bonus 模板误吞未知文本。","raw":"§9Slimy Bonus","text":"Slimy Bonus","translate":true,"zh":"黏滑加成"},
+    {"id":"capture_reforge_bonus_oxidizing","context":"实测重铸加成标题；精确匹配，避免宽泛 Bonus 模板误吞未知文本。","raw":"§9Oxidizing Bonus","text":"Oxidizing Bonus","translate":true,"zh":"氧化加成"},
+    {
+      "id": "mining_chapter_access",
+      "context": "本轮实测菜单及章节奖励；数值与颜色以服务器采集为准。",
+      "raw": "§aAccess to the §7 §f%s",
+      "text": "Access to the  %s",
+      "translate": true,
+      "zh": "解锁 %s",
+      "placeholders": [
+        {
+          "token": "%s",
+          "type": "location_name",
+          "example": "Iron Mine",
+          "desc": "解锁区域；复用地点词表"
+        }
+      ],
+      "segments": [
+        {
+          "color": "§a",
+          "text": "Access to the ",
+          "zh": "解锁"
+        },
+        {
+          "color": "§7",
+          "text": " ",
+          "zh": " "
+        },
+        {
+          "color": "§f",
+          "text": "%s",
+          "zh": "%s"
+        }
+      ],
+      "samples": [
+        [
+          "§aAccess to the §7 §fIron Mine"
+        ],
+        [
+          "§aAccess to the §7 §2Dwarven Mines"
+        ]
+      ]
+    },
+    {
+      "id": "mining_chapter_reward_hint",
+      "context": "本轮实测菜单及章节奖励；数值与颜色以服务器采集为准。",
+      "raw": "§cGiven as a Chapter reward!",
+      "text": "Given as a Chapter reward!",
+      "translate": true,
+      "zh": "章节奖励!",
+      "placeholders": [],
+      "segments": [
+        {
+          "color": "§c",
+          "text": "Given as a Chapter reward!",
+          "zh": "章节奖励!"
+        }
+      ]
+    },
+    {
+      "id": "mining_chapter_reward_repurchase",
+      "context": "本轮实测菜单及章节奖励；数值与颜色以服务器采集为准。",
+      "raw": "§7Given as part of §6Deep Caverns Chapters §7Chapter %1$s rewards. If lost, it can be re-purchased from Rusty for §6%2$s Coins§7.",
+      "text": "Given as part of Deep Caverns Chapters Chapter %1$s rewards. If lost, it can be re-purchased from Rusty for %2$s Coins.",
+      "translate": true,
+      "zh": "作为深层洞穴章节第 %1$s 章的奖励获得。遗失后，可向 Rusty 重新购买，价格为 %2$s 硬币。",
+      "placeholders": [
+        {
+          "token": "%1$s",
+          "type": "number",
+          "example": "1",
+          "desc": "实时数值"
+        },
+        {
+          "token": "%2$s",
+          "type": "number",
+          "example": "10,000",
+          "desc": "实时数值"
+        }
+      ],
+      "segments": [
+        {
+          "color": "§7",
+          "text": "Given as part of ",
+          "zh": "作为"
+        },
+        {
+          "color": "§6",
+          "text": "Deep Caverns Chapters ",
+          "zh": "深层洞穴章节"
+        },
+        {
+          "color": "§7",
+          "text": "Chapter %1$s rewards. If lost, it can be re-purchased from Rusty for ",
+          "zh": "第 %1$s 章的奖励获得。遗失后，可向 Rusty 重新购买，价格为 "
+        },
+        {
+          "color": "§6",
+          "text": "%2$s Coins",
+          "zh": "%2$s 硬币"
+        },
+        {
+          "color": "§7",
+          "text": ".",
+          "zh": "。"
+        }
+      ],
+      "map_refs": [
+        {
+          "text": "Deep Caverns",
+          "zh": "深层洞穴"
+        }
+      ],
+      "currency_refs": [
+        {
+          "text": "Coins",
+          "zh": "硬币"
+        }
+      ],
+      "samples": [
+        [
+          "§7Given as part of §6Deep Caverns",
+          "§6Chapters §7Chapter 1 rewards. If lost,",
+          "§7it can be re-purchased from Rusty",
+          "§7for §610,000 Coins§7."
+        ]
+      ]
+    },
+    {
+      "id": "mining_lantern_buff_title",
+      "context": "本轮实测菜单及章节奖励；数值与颜色以服务器采集为准。",
+      "raw": "§fOrb Buff: Golemheart Lantern",
+      "text": "Orb Buff: Golemheart Lantern",
+      "translate": true,
+      "zh": "部署物增益: 傀儡之心灯笼",
+      "placeholders": [],
+      "segments": [
+        {
+          "color": "§f",
+          "text": "Orb Buff: Golemheart Lantern",
+          "zh": "部署物增益: 傀儡之心灯笼"
+        }
+      ]
+    },
+    {
+      "id": "dec_capture_bdc0c45c5ef5",
+      "context": "服务器物品 Lore 完整说明；Fast Travel；Golemforge - Spawn",
+      "raw": "§7Your first stop for extended mining-related activities and home to SkyBlock's local janitor Rusty.",
+      "text": "Your first stop for extended mining-related activities and home to SkyBlock's local janitor Rusty.",
+      "placeholders": [],
+      "translate": true,
+      "zh": "挖矿进阶之旅的第一站，也是 SkyBlock 本地清洁工 Rusty 的家。",
+      "samples": [
+        [
+          "§7Your first stop for extended",
+          "§7mining-related activities and home to",
+          "§7SkyBlock's local janitor Rusty."
+        ]
+      ]
+    },
+    {
+      "id": "dec_capture_f4bd9ad2ca42",
+      "context": "服务器物品 Lore 完整说明；Deep Caverns ➜ Chapter I；Reach Lapis Lazuli Collection III",
+      "raw": "§7This collection contains many useful §6Mining §7and §dEnchanting §7items.",
+      "text": "This collection contains many useful Mining and Enchanting items.",
+      "placeholders": [],
+      "translate": true,
+      "zh": "此收藏品包含许多实用的挖矿和附魔物品。",
+      "samples": [
+        [
+          "§7This collection contains many useful",
+          "§6Mining §7and §dEnchanting §7items."
+        ]
+      ],
+      "segments": [
+        {
+          "color": "§7",
+          "text": "This collection contains many useful ",
+          "zh": "此收藏品包含许多实用的"
+        },
+        {
+          "color": "§6",
+          "text": "Mining ",
+          "zh": "挖矿"
+        },
+        {
+          "color": "§7",
+          "text": "and ",
+          "zh": "和"
+        },
+        {
+          "color": "§d",
+          "text": "Enchanting ",
+          "zh": "附魔"
+        },
+        {
+          "color": "§7",
+          "text": "items.",
+          "zh": "物品。"
+        }
+      ]
+    },
+    {
+      "id": "dec_capture_572303fdde39",
+      "context": "服务器物品 Lore 完整说明；Deep Caverns ➜ Chapter II；Reach Redstone Dust Collection III",
+      "raw": "§7This collection is focused on increasing your §aAccessory Bag Slots§7.",
+      "text": "This collection is focused on increasing your Accessory Bag Slots.",
+      "placeholders": [],
+      "translate": true,
+      "zh": "此收藏品主要用于增加饰品袋槽位。",
+      "samples": [
+        [
+          "§7This collection is focused on",
+          "§7increasing your §aAccessory Bag Slots§7."
+        ]
+      ],
+      "segments": [
+        {
+          "color": "§7",
+          "text": "This collection is focused on increasing your ",
+          "zh": "此收藏品主要用于增加"
+        },
+        {
+          "color": "§a",
+          "text": "Accessory Bag Slots",
+          "zh": "饰品袋槽位"
+        },
+        {
+          "color": "§7",
+          "text": ".",
+          "zh": "。"
+        }
+      ]
+    },
+    {
+      "id": "dec_capture_31efb1d52534",
+      "context": "服务器物品 Lore 完整说明；Deep Caverns ➜ Chapter III；Reach Emerald Collection III",
+      "raw": "§7Many Accessories, §9Reforge Stones§7, and other pieces of gear call this collection their home.",
+      "text": "Many Accessories, Reforge Stones, and other pieces of gear call this collection their home.",
+      "placeholders": [],
+      "translate": true,
+      "zh": "许多饰品、重铸石和其他装备都出自此收藏品。",
+      "samples": [
+        [
+          "§7Many Accessories, §9Reforge Stones§7,",
+          "§7and other pieces of gear call this",
+          "§7collection their home."
+        ]
+      ],
+      "segments": [
+        {
+          "color": "§7",
+          "text": "Many Accessories, ",
+          "zh": "许多饰品、"
+        },
+        {
+          "color": "§9",
+          "text": "Reforge Stones",
+          "zh": "重铸石"
+        },
+        {
+          "color": "§7",
+          "text": ", and other pieces of gear call this collection their home.",
+          "zh": "和其他装备都出自此收藏品。"
+        }
+      ]
+    },
+    {
+      "id": "dec_capture_1bef6fe25ec4",
+      "context": "服务器物品 Lore 完整说明；Deep Caverns ➜ Chapter IV；Reach Diamond Collection III",
+      "raw": "§7A great collection if you want to get your §a Defense §7up.",
+      "text": "A great collection if you want to get your  Defense up.",
+      "placeholders": [],
+      "translate": true,
+      "zh": "想提高 防御力，选此收藏品准没错。",
+      "samples": [
+        [
+          "§7A great collection if you want to get",
+          "§7your §a Defense §7up."
+        ]
+      ],
+      "segments": [
+        {
+          "color": "§7",
+          "text": "A great collection if you want to get your ",
+          "zh": "想提高"
+        },
+        {
+          "color": "§a",
+          "text": " Defense ",
+          "zh": " 防御力"
+        },
+        {
+          "color": "§7",
+          "text": "up.",
+          "zh": "，选此收藏品准没错。"
+        }
+      ]
+    },
+    {
+      "id": "dec_capture_7ad08e52f072",
+      "context": "服务器物品 Lore 完整说明；Golemforge ➜ Chapter I；Reach Copper Ingot Collection I",
+      "raw": "§7You can find a variety of useful mining items in this collection.",
+      "text": "You can find a variety of useful mining items in this collection.",
+      "placeholders": [],
+      "translate": true,
+      "zh": "此收藏品中有各种实用的挖矿物品。",
+      "samples": [
+        [
+          "§7You can find a variety of useful",
+          "§7mining items in this collection."
+        ]
+      ]
+    },
+    {
+      "id": "dec_capture_8872cacd53eb",
+      "context": "服务器物品 Lore 完整说明；Golemforge ➜ Chapter I；Forge a Copper Golem Pet",
+      "raw": "§7Visit §eGolemsmith Gertrude §7in the village to learn how.",
+      "text": "Visit Golemsmith Gertrude in the village to learn how.",
+      "placeholders": [],
+      "translate": true,
+      "zh": "拜访村里的傀儡匠 Gertrude，了解具体方法。",
+      "samples": [
+        [
+          "§7Visit §eGolemsmith Gertrude §7in the",
+          "§7village to learn how."
+        ]
+      ],
+      "segments": [
+        {
+          "color": "§7",
+          "text": "Visit ",
+          "zh": "拜访村里的"
+        },
+        {
+          "color": "§e",
+          "text": "Golemsmith Gertrude ",
+          "zh": "傀儡匠 Gertrude"
+        },
+        {
+          "color": "§7",
+          "text": "in the village to learn how.",
+          "zh": "，了解具体方法。"
+        }
+      ]
+    },
+    {
+      "id": "dec_capture_d4c294d1f353",
+      "context": "服务器物品 Lore 完整说明；Golemforge ➜ Chapter II；Reach Iron Ingot Collection II",
+      "raw": "§7There are two armor sets, a weapon, and an accessory line to be found in this collection.",
+      "text": "There are two armor sets, a weapon, and an accessory line to be found in this collection.",
+      "placeholders": [],
+      "translate": true,
+      "zh": "此收藏品包含两套护甲、一把武器和一系列饰品。",
+      "samples": [
+        [
+          "§7There are two armor sets, a weapon,",
+          "§7and an accessory line to be found in",
+          "§7this collection."
+        ]
+      ]
+    },
+    {
+      "id": "dec_capture_f1c3a073fc7c",
+      "context": "服务器物品 Lore 完整说明；Golemforge ➜ Chapter III；Reach Gold Ingot Collection III",
+      "raw": "§7There's a weapon, reforge stone, pet item, and more in this collection. It has it all!",
+      "text": "There's a weapon, reforge stone, pet item, and more in this collection. It has it all!",
+      "placeholders": [],
+      "translate": true,
+      "zh": "武器、重铸石、宠物道具……此收藏品应有尽有!",
+      "samples": [
+        [
+          "§7There's a weapon, reforge stone,",
+          "§7pet item, and more in this collection.",
+          "§7It has it all!"
+        ]
+      ]
+    },
+    {
+      "id": "dec_capture_0f6fc7c98ccb",
+      "context": "服务器物品 Lore 完整说明；(2/6) Featured Update Items；Living Alloy",
+      "raw": "§6Ores §7you break regenerate §atwice as quickly§7.",
+      "text": "Ores you break regenerate twice as quickly.",
+      "placeholders": [],
+      "translate": true,
+      "zh": "矿石的再生速度提升 1 倍。",
+      "samples": [
+        [
+          "§6Ores §7you break regenerate §atwice as",
+          "§aquickly§7."
+        ]
+      ],
+      "segments": [
+        {
+          "color": "§6",
+          "text": "Ores ",
+          "zh": "矿石"
+        },
+        {
+          "color": "§7",
+          "text": "you break regenerate ",
+          "zh": "的再生速度"
+        },
+        {
+          "color": "§a",
+          "text": "twice as quickly",
+          "zh": "提升 1 倍"
+        },
+        {
+          "color": "§7",
+          "text": ".",
+          "zh": "。"
+        }
+      ]
+    },
+    {
+      "id": "dec_capture_4e0796887075",
+      "context": "服务器物品 Lore 完整说明；(3/6) Featured Update Items；Golem Sword",
+      "raw": "§7Grants §6%1$s❤ §7for §a%2$s§7. If you are wearing a full set of §9Golem Armor§7, grants §6%3$s❤ §7instead.",
+      "text": "Grants %1$s❤ for %2$s. If you are wearing a full set of Golem Armor, grants %3$s❤ instead.",
+      "placeholders": [
+        {
+          "token": "%1$s",
+          "type": "number",
+          "example": "100",
+          "desc": "服务器实时数值或时长"
+        },
+        {
+          "token": "%2$s",
+          "type": "duration",
+          "example": "30s",
+          "desc": "服务器实时数值或时长"
+        },
+        {
+          "token": "%3$s",
+          "type": "number",
+          "example": "200",
+          "desc": "服务器实时数值或时长"
+        }
+      ],
+      "translate": true,
+      "zh": "获得 %1$s❤，持续 %2$s。若穿戴全套傀儡护甲，则改为获得 %3$s❤。",
+      "samples": [
+        [
+          "§7Grants §6100❤ §7for §a30s§7. If you are wearing a",
+          "§7full set of §9Golem Armor§7, grants §6200❤ §7instead."
+        ]
+      ],
+      "segments": [
+        {
+          "color": "§7",
+          "text": "Grants ",
+          "zh": "获得 "
+        },
+        {
+          "color": "§6",
+          "text": "%1$s❤ ",
+          "zh": "%1$s❤"
+        },
+        {
+          "color": "§7",
+          "text": "for ",
+          "zh": "，持续 "
+        },
+        {
+          "color": "§a",
+          "text": "%2$s",
+          "zh": "%2$s"
+        },
+        {
+          "color": "§7",
+          "text": ". If you are wearing a full set of ",
+          "zh": "。若穿戴全套"
+        },
+        {
+          "color": "§9",
+          "text": "Golem Armor",
+          "zh": "傀儡护甲"
+        },
+        {
+          "color": "§7",
+          "text": ", grants ",
+          "zh": "，则改为获得 "
+        },
+        {
+          "color": "§6",
+          "text": "%3$s❤ ",
+          "zh": "%3$s❤"
+        },
+        {
+          "color": "§7",
+          "text": "instead.",
+          "zh": "。"
+        }
+      ],
+      "item_refs": [
+        {
+          "text": "Golem Armor",
+          "zh": "傀儡护甲"
+        }
+      ]
+    },
+    {
+      "id": "dec_capture_b6038174e128",
+      "context": "服务器物品 Lore 完整说明；Copper Ingot III Rewards；Weather Wand",
+      "raw": "§7Allows you to change the weather on your  §bPrivate Island§7.",
+      "text": "Allows you to change the weather on your  Private Island.",
+      "placeholders": [],
+      "translate": true,
+      "zh": "更改你的  私人岛屿上的天气。",
+      "samples": [
+        [
+          "§7Allows you to change the weather on your ",
+          "§bPrivate Island§7."
+        ]
+      ],
+      "segments": [
+        {
+          "color": "§7",
+          "text": "Allows you to change the weather on your  ",
+          "zh": "更改你的  "
+        },
+        {
+          "color": "§b",
+          "text": "Private Island",
+          "zh": "私人岛屿"
+        },
+        {
+          "color": "§7",
+          "text": ".",
+          "zh": "上的天气。"
+        }
+      ]
+    },
+    {
+      "id": "dec_capture_8ffc25513f23",
+      "context": "服务器物品 Lore 完整说明；Copper Ingot V Rewards；Oxidizing Substance",
+      "raw": "§7Grants §f%1$s Speed §7if you've mined at least §a%2$s §7blocks in the last §a%3$s§7.",
+      "text": "Grants %1$s Speed if you've mined at least %2$s blocks in the last %3$s.",
+      "placeholders": [
+        {
+          "token": "%1$s",
+          "type": "number",
+          "example": "+25",
+          "desc": "服务器实时数值或时长"
+        },
+        {
+          "token": "%2$s",
+          "type": "number",
+          "example": "10",
+          "desc": "服务器实时数值或时长"
+        },
+        {
+          "token": "%3$s",
+          "type": "duration",
+          "example": "30s",
+          "desc": "服务器实时数值或时长"
+        }
+      ],
+      "translate": true,
+      "zh": "若最近 %3$s内挖掘了至少 %2$s 格方块，则获得 %1$s 速度。",
+      "samples": [
+        [
+          "§7Grants §f+25 Speed §7if you've mined",
+          "§7at least §a10 §7blocks in the last §a30s§7."
+        ]
+      ],
+      "segments": [
+        {
+          "color": "§7",
+          "text": "Grants ",
+          "zh": "若最近 ",
+          "order": 0
+        },
+        {
+          "color": "§f",
+          "text": "%1$s Speed ",
+          "zh": "%1$s 速度",
+          "order": 5
+        },
+        {
+          "color": "§7",
+          "text": "if you've mined at least ",
+          "zh": "内挖掘了至少 ",
+          "order": 2
+        },
+        {
+          "color": "§a",
+          "text": "%2$s ",
+          "zh": "%2$s ",
+          "order": 3
+        },
+        {
+          "color": "§7",
+          "text": "blocks in the last ",
+          "zh": "格方块，则获得 ",
+          "order": 4
+        },
+        {
+          "color": "§a",
+          "text": "%3$s",
+          "zh": "%3$s",
+          "order": 1
+        },
+        {
+          "color": "§7",
+          "text": ".",
+          "zh": "。",
+          "order": 6
+        }
+      ]
+    },
+    {
+      "id": "dec_capture_269436647e4f",
+      "context": "服务器物品 Lore 完整说明；Golemforge；Golem Hat",
+      "raw": "§7Drops a §fCopper§7, §fIron§7, or §fGold Ingot §7at your feet.",
+      "text": "Drops a Copper, Iron, or Gold Ingot at your feet.",
+      "placeholders": [],
+      "translate": true,
+      "zh": "在脚边掉落铜锭、铁锭或金锭。",
+      "samples": [
+        [
+          "§7Drops a §fCopper§7, §fIron§7, or §fGold Ingot",
+          "§7at your feet."
+        ]
+      ],
+      "segments": [
+        {
+          "color": "§7",
+          "text": "Drops a ",
+          "zh": "在脚边掉落"
+        },
+        {
+          "color": "§f",
+          "text": "Copper",
+          "zh": "铜锭"
+        },
+        {
+          "color": "§7",
+          "text": ", ",
+          "zh": "、"
+        },
+        {
+          "color": "§f",
+          "text": "Iron",
+          "zh": "铁锭"
+        },
+        {
+          "color": "§7",
+          "text": ", or ",
+          "zh": "或"
+        },
+        {
+          "color": "§f",
+          "text": "Gold Ingot ",
+          "zh": "金锭"
+        },
+        {
+          "color": "§7",
+          "text": "at your feet.",
+          "zh": "。"
+        }
+      ],
+      "item_refs": [
+        {
+          "text": "Copper",
+          "zh": "铜锭"
+        },
+        {
+          "text": "Iron",
+          "zh": "铁锭"
+        },
+        {
+          "text": "Gold Ingot",
+          "zh": "金锭"
+        }
+      ]
+    },
+    {
+      "id": "dec_capture_83548192badd",
+      "context": "服务器物品 Lore 完整说明；Bank；Golemheart Chamber",
+      "raw": "§7Extracted from the depths of the  §6Golemforge§7.",
+      "text": "Extracted from the depths of the  Golemforge.",
+      "placeholders": [],
+      "translate": true,
+      "zh": "采自  傀儡锻炉深处。",
+      "samples": [
+        [
+          "§7Extracted from the depths of the ",
+          "§6Golemforge§7."
+        ]
+      ],
+      "segments": [
+        {
+          "color": "§7",
+          "text": "Extracted from the depths of the  ",
+          "zh": "采自  "
+        },
+        {
+          "color": "§6",
+          "text": "Golemforge",
+          "zh": "傀儡锻炉"
+        },
+        {
+          "color": "§7",
+          "text": ".",
+          "zh": "深处。"
+        }
+      ],
+      "map_refs": [
+        {
+          "text": "Golemforge",
+          "zh": "傀儡锻炉"
+        }
+      ]
+    },
+    {
+      "id": "dec_capture_dc786811fcca",
+      "context": "服务器物品 Lore 完整说明；Bank；Golemheart Ripper",
+      "raw": "§7Can extract §aGolemhearts §7once they are sufficiently heated.",
+      "text": "Can extract Golemhearts once they are sufficiently heated.",
+      "placeholders": [],
+      "translate": true,
+      "zh": "提取傀儡之心，但必须先将其充分加热。",
+      "samples": [
+        [
+          "§7Can extract §aGolemhearts §7once they",
+          "§7are sufficiently heated."
+        ]
+      ],
+      "segments": [
+        {
+          "color": "§7",
+          "text": "Can extract ",
+          "zh": "提取"
+        },
+        {
+          "color": "§a",
+          "text": "Golemhearts ",
+          "zh": "傀儡之心"
+        },
+        {
+          "color": "§7",
+          "text": "once they are sufficiently heated.",
+          "zh": "，但必须先将其充分加热。"
+        }
+      ],
+      "gloss": "Golemheart 指矿区内需加热提取的天然矿脉；实际所得物品为 Golemheart Chamber，不将矿脉误标为物品引用。"
+    },
+    {
+      "id": "dec_capture_a46ab50544a2",
+      "context": "服务器物品 Lore 完整说明；Bank；Excellent Golemheart Extractor",
+      "raw": "§7Allows for §6 Mining Fortune §7to work on §aGolemhearts §7at a §a%s §7rate.",
+      "text": "Allows for  Mining Fortune to work on Golemhearts at a %s rate.",
+      "placeholders": [
+        {
+          "token": "%s",
+          "type": "number",
+          "example": "10%",
+          "desc": "服务器实时数值或时长"
+        }
+      ],
+      "translate": true,
+      "zh": "使 挖掘时运对傀儡之心生效，生效比例为 %s。",
+      "samples": [
+        [
+          "§7Allows for §6 Mining Fortune §7to work",
+          "§7on §aGolemhearts §7at a §a10% §7rate."
+        ]
+      ],
+      "segments": [
+        {
+          "color": "§7",
+          "text": "Allows for ",
+          "zh": "使"
+        },
+        {
+          "color": "§6",
+          "text": " Mining Fortune ",
+          "zh": " 挖掘时运"
+        },
+        {
+          "color": "§7",
+          "text": "to work on ",
+          "zh": "对"
+        },
+        {
+          "color": "§a",
+          "text": "Golemhearts ",
+          "zh": "傀儡之心"
+        },
+        {
+          "color": "§7",
+          "text": "at a ",
+          "zh": "生效，生效比例为 "
+        },
+        {
+          "color": "§a",
+          "text": "%s ",
+          "zh": "%s"
+        },
+        {
+          "color": "§7",
+          "text": "rate.",
+          "zh": "。"
+        }
+      ],
+      "gloss": "Golemheart 指矿区内需加热提取的天然矿脉；实际所得物品为 Golemheart Chamber，不将矿脉误标为物品引用。"
+    },
+    {
+      "id": "dec_capture_71c788c103ac",
+      "context": "服务器物品 Lore 完整说明；Bank；Fancy Sword",
+      "raw": "§7Deals §c%s  Damage §7to mobs on  §6Mining Islands§7.",
+      "text": "Deals %s  Damage to mobs on  Mining Islands.",
+      "placeholders": [
+        {
+          "token": "%s",
+          "type": "number",
+          "example": "+150%",
+          "desc": "服务器实时数值或时长"
+        }
+      ],
+      "translate": true,
+      "zh": "对  挖矿岛屿上的生物造成 %s  伤害。",
+      "samples": [
+        [
+          "§7Deals §c+150%  Damage §7to mobs on ",
+          "§6Mining Islands§7."
+        ]
+      ],
+      "segments": [
+        {
+          "color": "§7",
+          "text": "Deals ",
+          "zh": "对  ",
+          "order": 0
+        },
+        {
+          "color": "§c",
+          "text": "%s  Damage ",
+          "zh": "%s  伤害",
+          "order": 3
+        },
+        {
+          "color": "§7",
+          "text": "to mobs on  ",
+          "zh": "上的生物造成 ",
+          "order": 2
+        },
+        {
+          "color": "§6",
+          "text": "Mining Islands",
+          "zh": "挖矿岛屿",
+          "order": 1
+        },
+        {
+          "color": "§7",
+          "text": ".",
+          "zh": "。",
+          "order": 4
+        }
+      ],
+      "map_refs": [
+        {
+          "text": "Mining Islands",
+          "zh": "挖矿岛屿"
+        }
+      ]
+    },
+    {
+      "id": "dec_capture_59e317bcaf84",
+      "context": "服务器物品 Lore 完整说明；(1/6) Featured Update Items；Autostep Talisman",
+      "raw": "§7Allows you to automatically walk up the side of a single full block.",
+      "text": "Allows you to automatically walk up the side of a single full block.",
+      "placeholders": [],
+      "translate": true,
+      "zh": "自动走上一格高的完整方块。",
+      "samples": [
+        [
+          "§7Allows you to automatically walk up",
+          "§7the side of a single full block."
+        ]
+      ]
+    },
+    {
+      "id": "dec_capture_a283ffe1236b",
+      "context": "服务器物品 Lore 完整说明；(1/6) Featured Update Items；Pocket Lightning Rod",
+      "raw": "§7Island §bWeather §7is §a%s §7more effective on you.",
+      "text": "Island Weather is %s more effective on you.",
+      "placeholders": [
+        {
+          "token": "%s",
+          "type": "number",
+          "example": "5%",
+          "desc": "服务器实时数值或时长"
+        }
+      ],
+      "translate": true,
+      "zh": "岛屿天气对你的效果提高 %s。",
+      "samples": [
+        [
+          "§7Island §bWeather §7is §a5% §7more effective",
+          "§7on you."
+        ]
+      ],
+      "segments": [
+        {
+          "color": "§7",
+          "text": "Island ",
+          "zh": "岛屿"
+        },
+        {
+          "color": "§b",
+          "text": "Weather ",
+          "zh": "天气"
+        },
+        {
+          "color": "§7",
+          "text": "is ",
+          "zh": "对你的效果提高 "
+        },
+        {
+          "color": "§a",
+          "text": "%s ",
+          "zh": "%s"
+        },
+        {
+          "color": "§7",
+          "text": "more effective on you.",
+          "zh": "。"
+        }
+      ]
+    },
+    {
+      "id": "dec_capture_57038d241207",
+      "context": "服务器物品 Lore 完整说明；(1/6) Featured Update Items；Ore Laser",
+      "raw": "§7Shoots a laser that replenishes nearby §6Ores §7faster. Also grants §6%s Ore Fortune§7.",
+      "text": "Shoots a laser that replenishes nearby Ores faster. Also grants %s Ore Fortune.",
+      "placeholders": [
+        {
+          "token": "%s",
+          "type": "number",
+          "example": "+25",
+          "desc": "服务器实时数值或时长"
+        }
+      ],
+      "translate": true,
+      "zh": "发射激光，加快附近矿石的再生。同时获得 %s 矿石时运。",
+      "samples": [
+        [
+          "§7Shoots a laser that replenishes",
+          "§7nearby §6Ores §7faster. Also grants",
+          "§6+25 Ore Fortune§7."
+        ]
+      ],
+      "segments": [
+        {
+          "color": "§7",
+          "text": "Shoots a laser that replenishes nearby ",
+          "zh": "发射激光，加快附近"
+        },
+        {
+          "color": "§6",
+          "text": "Ores ",
+          "zh": "矿石"
+        },
+        {
+          "color": "§7",
+          "text": "faster. Also grants ",
+          "zh": "的再生。同时获得 "
+        },
+        {
+          "color": "§6",
+          "text": "%s Ore Fortune",
+          "zh": "%s 矿石时运"
+        },
+        {
+          "color": "§7",
+          "text": ".",
+          "zh": "。"
+        }
+      ]
+    },
+    {
+      "id": "dec_capture_6487dc0f098e",
+      "context": "服务器物品 Lore 完整说明；Reforge Item；Rusty's Minecart",
+      "raw": "§7Can be placed on rails in the  §6Golemforge§7.",
+      "text": "Can be placed on rails in the  Golemforge.",
+      "placeholders": [],
+      "translate": true,
+      "zh": "可放在  傀儡锻炉的铁轨上。",
+      "samples": [
+        [
+          "§7Can be placed on rails in the",
+          "§7 §6Golemforge§7."
+        ]
+      ],
+      "segments": [
+        {
+          "color": "§7",
+          "text": "Can be placed on rails in the  ",
+          "zh": "可放在  "
+        },
+        {
+          "color": "§6",
+          "text": "Golemforge",
+          "zh": "傀儡锻炉"
+        },
+        {
+          "color": "§7",
+          "text": ".",
+          "zh": "的铁轨上。"
+        }
+      ],
+      "map_refs": [
+        {
+          "text": "Golemforge",
+          "zh": "傀儡锻炉"
+        }
+      ]
+    },
+    {
+      "id": "dec_capture_62d3c46c19fa",
+      "context": "服务器物品 Lore 完整说明；Reforge Item；Rusty's Minecart",
+      "raw": "§8§oThrough some magic only known to Rusty, this minecart is able to accelerate all on its own.",
+      "text": "Through some magic only known to Rusty, this minecart is able to accelerate all on its own.",
+      "placeholders": [],
+      "translate": true,
+      "zh": "这辆矿车会自行加速，靠的是什么魔法只有 Rusty 知道。",
+      "samples": [
+        [
+          "§8§oThrough some magic only known to",
+          "§8§oRusty, this minecart is able to",
+          "§8§oaccelerate all on its own."
+        ]
+      ]
+    },
+    {
+      "id": "dec_capture_90f3fcd9895d",
+      "context": "服务器物品 Lore 完整说明；\"smelt\" Recipes；Smelting Talisman",
+      "raw": "§7Automatically smelts §6Ores§7 that you mine unless your §6Mining Tool§7 is enchanted with §9Silk Touch§7.",
+      "text": "Automatically smelts Ores that you mine unless your Mining Tool is enchanted with Silk Touch.",
+      "placeholders": [],
+      "translate": true,
+      "zh": "自动熔炼你挖到的矿石，除非你的挖矿工具附有精准采集。",
+      "samples": [
+        [
+          "§7Automatically smelts §6Ores§7 that you",
+          "§7mine unless your §6Mining Tool§7 is",
+          "§7enchanted with §9Silk Touch§7."
+        ]
+      ],
+      "segments": [
+        {
+          "color": "§7",
+          "text": "Automatically smelts ",
+          "zh": "自动熔炼你挖到的"
+        },
+        {
+          "color": "§6",
+          "text": "Ores",
+          "zh": "矿石"
+        },
+        {
+          "color": "§7",
+          "text": " that you mine unless your ",
+          "zh": "，除非你的"
+        },
+        {
+          "color": "§6",
+          "text": "Mining Tool",
+          "zh": "挖矿工具"
+        },
+        {
+          "color": "§7",
+          "text": " is enchanted with ",
+          "zh": "附有"
+        },
+        {
+          "color": "§9",
+          "text": "Silk Touch",
+          "zh": "精准采集"
+        },
+        {
+          "color": "§7",
+          "text": ".",
+          "zh": "。"
+        }
+      ]
+    },
+    {
+      "id": "dec_capture_cdd25168c6b1",
+      "context": "服务器物品 Lore 完整说明；；Prospector Helmet",
+      "raw": "§a⚑ §a§lTIP! §7The more §6 Mining Fortune §7you have, the more mining drops you will receive.",
+      "text": "⚑ TIP! The more  Mining Fortune you have, the more mining drops you will receive.",
+      "placeholders": [],
+      "translate": true,
+      "zh": "⚑ 提示! 你的 挖掘时运越高，挖矿时获得的掉落物就越多。",
+      "samples": [
+        [
+          "§a⚑ §a§lTIP!",
+          "§7The more §6 Mining Fortune §7you have,",
+          "§7the more mining drops you will",
+          "§7receive."
+        ]
+      ],
+      "segments": [
+        {
+          "color": "§a",
+          "text": "⚑ ",
+          "zh": "⚑ "
+        },
+        {
+          "color": "§a§l",
+          "text": "TIP! ",
+          "zh": "提示! "
+        },
+        {
+          "color": "§7",
+          "text": "The more ",
+          "zh": "你的"
+        },
+        {
+          "color": "§6",
+          "text": " Mining Fortune ",
+          "zh": " 挖掘时运"
+        },
+        {
+          "color": "§7",
+          "text": "you have, the more mining drops you will receive.",
+          "zh": "越高，挖矿时获得的掉落物就越多。"
+        }
+      ]
+    },
+    {
+      "id": "dec_capture_2be2e7058898",
+      "context": "服务器物品 Lore 完整说明；Chapters；Golemforge",
+      "raw": "§7Progress through quests on the  §6Golemforge §7to unlock the rest of the island!",
+      "text": "Progress through quests on the  Golemforge to unlock the rest of the island!",
+      "placeholders": [],
+      "translate": true,
+      "zh": "完成  傀儡锻炉的任务，解锁岛屿的其余区域!",
+      "samples": [
+        [
+          "§7Progress through quests on the ",
+          "§6Golemforge §7to unlock the rest of the",
+          "§7island!"
+        ]
+      ],
+      "segments": [
+        {
+          "color": "§7",
+          "text": "Progress through quests on the  ",
+          "zh": "完成  "
+        },
+        {
+          "color": "§6",
+          "text": "Golemforge ",
+          "zh": "傀儡锻炉"
+        },
+        {
+          "color": "§7",
+          "text": "to unlock the rest of the island!",
+          "zh": "的任务，解锁岛屿的其余区域!"
+        }
+      ],
+      "map_refs": [
+        {
+          "text": "Golemforge",
+          "zh": "傀儡锻炉"
+        }
+      ]
+    },
+    {
+      "id": "dec_capture_efd3b1699119",
+      "context": "服务器物品 Lore 完整说明；Golemforge；Chapter I",
+      "raw": "§7Begin your journey into the mines.",
+      "text": "Begin your journey into the mines.",
+      "placeholders": [],
+      "translate": true,
+      "zh": "开始你的矿井之旅。",
+      "samples": [
+        [
+          "§7Begin your journey into the mines."
+        ]
+      ]
+    },
+    {
+      "id": "dec_capture_768b35e77115",
+      "context": "服务器物品 Lore 完整说明；Deep Caverns；Deep Caverns",
+      "raw": "§7Progress through quests in the  §6Deep Caverns §7to unlock the  §2Dwarven Mines§7!",
+      "text": "Progress through quests in the  Deep Caverns to unlock the  Dwarven Mines!",
+      "placeholders": [],
+      "translate": true,
+      "zh": "完成  深层洞穴的任务，解锁  矮人矿山!",
+      "samples": [
+        [
+          "§7Progress through quests in the ",
+          "§6Deep Caverns §7to unlock the ",
+          "§2Dwarven Mines§7!"
+        ]
+      ],
+      "segments": [
+        {
+          "color": "§7",
+          "text": "Progress through quests in the  ",
+          "zh": "完成  "
+        },
+        {
+          "color": "§6",
+          "text": "Deep Caverns ",
+          "zh": "深层洞穴"
+        },
+        {
+          "color": "§7",
+          "text": "to unlock the  ",
+          "zh": "的任务，解锁  "
+        },
+        {
+          "color": "§2",
+          "text": "Dwarven Mines",
+          "zh": "矮人矿山"
+        },
+        {
+          "color": "§7",
+          "text": "!",
+          "zh": "!"
+        }
+      ],
+      "map_refs": [
+        {
+          "text": "Deep Caverns",
+          "zh": "深层洞穴"
+        },
+        {
+          "text": "Dwarven Mines",
+          "zh": "矮人矿山"
+        }
+      ]
+    },
+    {
+      "id": "dec_capture_493af83310cf",
+      "context": "服务器物品 Lore 完整说明；Deep Caverns；Chapter I",
+      "raw": "§7Learn about the §dEnchanting §7skill.",
+      "text": "Learn about the Enchanting skill.",
+      "placeholders": [],
+      "translate": true,
+      "zh": "了解附魔技能。",
+      "samples": [
+        [
+          "§7Learn about the §dEnchanting §7skill."
+        ]
+      ],
+      "segments": [
+        {
+          "color": "§7",
+          "text": "Learn about the ",
+          "zh": "了解"
+        },
+        {
+          "color": "§d",
+          "text": "Enchanting ",
+          "zh": "附魔"
+        },
+        {
+          "color": "§7",
+          "text": "skill.",
+          "zh": "技能。"
+        }
+      ]
+    },
+    {
+      "id": "dec_capture_e49b99c2f62b",
+      "context": "服务器物品 Lore 完整说明；Deep Caverns；Chapter II",
+      "raw": "§7Learn about Accessories and delve deeper into the mines.",
+      "text": "Learn about Accessories and delve deeper into the mines.",
+      "placeholders": [],
+      "translate": true,
+      "zh": "了解饰品，向矿井更深处进发。",
+      "samples": [
+        [
+          "§7Learn about Accessories and delve",
+          "§7deeper into the mines."
+        ]
+      ]
+    },
+    {
+      "id": "dec_capture_d45de4f5ed31",
+      "context": "服务器物品 Lore 完整说明；Deep Caverns；Chapter III",
+      "raw": "§7Discover more new §9Reforge Stones §7and an overly-inhabited village with a Slime problem.",
+      "text": "Discover more new Reforge Stones and an overly-inhabited village with a Slime problem.",
+      "placeholders": [],
+      "translate": true,
+      "zh": "发现更多新的重铸石，以及一座村民过多、史莱姆成灾的村庄。",
+      "samples": [
+        [
+          "§7Discover more new §9Reforge Stones",
+          "§7and an overly-inhabited village with",
+          "§7a Slime problem."
+        ]
+      ],
+      "segments": [
+        {
+          "color": "§7",
+          "text": "Discover more new ",
+          "zh": "发现更多新的"
+        },
+        {
+          "color": "§9",
+          "text": "Reforge Stones ",
+          "zh": "重铸石"
+        },
+        {
+          "color": "§7",
+          "text": "and an overly-inhabited village with a Slime problem.",
+          "zh": "，以及一座村民过多、史莱姆成灾的村庄。"
+        }
+      ]
+    },
+    {
+      "id": "dec_capture_95e26321bd70",
+      "context": "服务器物品 Lore 完整说明；Deep Caverns；Chapter IV",
+      "raw": "§7Take on the last and most dangerous layer of the  §6Deep Caverns §7before going even deeper.",
+      "text": "Take on the last and most dangerous layer of the  Deep Caverns before going even deeper.",
+      "placeholders": [],
+      "translate": true,
+      "zh": "挑战  深层洞穴最后也是最危险的一层，然后继续深入。",
+      "samples": [
+        [
+          "§7Take on the last and most dangerous",
+          "§7layer of the  §6Deep Caverns",
+          "§7before going even deeper."
+        ]
+      ],
+      "segments": [
+        {
+          "color": "§7",
+          "text": "Take on the last and most dangerous layer of the  ",
+          "zh": "挑战  "
+        },
+        {
+          "color": "§6",
+          "text": "Deep Caverns ",
+          "zh": "深层洞穴"
+        },
+        {
+          "color": "§7",
+          "text": "before going even deeper.",
+          "zh": "最后也是最危险的一层，然后继续深入。"
+        }
+      ],
+      "map_refs": [
+        {
+          "text": "Deep Caverns",
+          "zh": "深层洞穴"
+        }
+      ]
+    },
+    {
+      "id": "dec_capture_477919003291",
+      "context": "服务器物品 Lore 完整说明；Deep Caverns；Use the Lift",
+      "raw": "§7Teleport to layers of the §6Deep Caverns §7that you have visited.",
+      "text": "Teleport to layers of the Deep Caverns that you have visited.",
+      "placeholders": [],
+      "translate": true,
+      "zh": "传送至你已到访过的深层洞穴各层。",
+      "samples": [
+        [
+          "§7Teleport to layers of the §6Deep",
+          "§6Caverns §7that you have visited."
+        ]
+      ],
+      "segments": [
+        {
+          "color": "§7",
+          "text": "Teleport to layers of the ",
+          "zh": "传送至你已到访过的"
+        },
+        {
+          "color": "§6",
+          "text": "Deep Caverns ",
+          "zh": "深层洞穴"
+        },
+        {
+          "color": "§7",
+          "text": "that you have visited.",
+          "zh": "各层。"
+        }
+      ],
+      "map_refs": [
+        {
+          "text": "Deep Caverns",
+          "zh": "深层洞穴"
+        }
+      ]
+    },
+    {
+      "id": "dec_capture_e1487abde3ce",
+      "context": "服务器物品 Lore 完整说明；Deep Caverns ➜ Chapter I；Use your Fancy Sword to kill a Lapis Zombie",
+      "raw": "§7A §cLapis Zombie §7roams the  §9Lapis Quarry§7. Put your new §fFancy Sword §7to the test against it!",
+      "text": "A Lapis Zombie roams the  Lapis Quarry. Put your new Fancy Sword to the test against it!",
+      "placeholders": [],
+      "translate": true,
+      "zh": "一只青金石僵尸正在  青金石采石场游荡。拿你新到手的华丽之剑去试试它的身手!",
+      "samples": [
+        [
+          "§7A §cLapis Zombie §7roams the  §9Lapis",
+          "§9Quarry§7. Put your new §fFancy Sword",
+          "§7to the test against it!"
+        ]
+      ],
+      "segments": [
+        {
+          "color": "§7",
+          "text": "A ",
+          "zh": "一只"
+        },
+        {
+          "color": "§c",
+          "text": "Lapis Zombie ",
+          "zh": "青金石僵尸"
+        },
+        {
+          "color": "§7",
+          "text": "roams the  ",
+          "zh": "正在  "
+        },
+        {
+          "color": "§9",
+          "text": "Lapis Quarry",
+          "zh": "青金石采石场"
+        },
+        {
+          "color": "§7",
+          "text": ". Put your new ",
+          "zh": "游荡。拿你新到手的"
+        },
+        {
+          "color": "§f",
+          "text": "Fancy Sword ",
+          "zh": "华丽之剑"
+        },
+        {
+          "color": "§7",
+          "text": "to the test against it!",
+          "zh": "去试试它的身手!"
+        }
+      ],
+      "map_refs": [
+        {
+          "text": "Lapis Quarry",
+          "zh": "青金石采石场"
+        }
+      ],
+      "item_refs": [
+        {
+          "text": "Fancy Sword",
+          "zh": "华丽之剑"
+        }
+      ],
+      "mob_refs": [
+        {
+          "text": "Lapis Zombie",
+          "zh": "青金石僵尸"
+        }
+      ]
+    },
+    {
+      "id": "dec_capture_3eaba1416751",
+      "context": "服务器物品 Lore 完整说明；Deep Caverns ➜ Chapter I；Find the Enchanted Cult",
+      "raw": "§7There are rumors of a cult who have dedicated their lives to §dEnchanting §7towards the back of this cavern.",
+      "text": "There are rumors of a cult who have dedicated their lives to Enchanting towards the back of this cavern.",
+      "placeholders": [],
+      "translate": true,
+      "zh": "据说这座洞窟深处有个教团，将毕生都奉献给了附魔。",
+      "samples": [
+        [
+          "§7There are rumors of a cult who",
+          "§7have dedicated their lives to",
+          "§dEnchanting §7towards the back of this",
+          "§7cavern."
+        ]
+      ],
+      "segments": [
+        {
+          "color": "§7",
+          "text": "There are rumors of a cult who have dedicated their lives to ",
+          "zh": "据说这座洞窟深处有个教团，将毕生都奉献给了"
+        },
+        {
+          "color": "§d",
+          "text": "Enchanting ",
+          "zh": "附魔"
+        },
+        {
+          "color": "§7",
+          "text": "towards the back of this cavern.",
+          "zh": "。"
+        }
+      ]
+    },
+    {
+      "id": "dec_capture_a2615e392e22",
+      "context": "服务器物品 Lore 完整说明；Deep Caverns ➜ Chapter I；Complete Elder Paige's Request",
+      "raw": "§7Learn how to enchant your items by talking to §dElder Paige§7.",
+      "text": "Learn how to enchant your items by talking to Elder Paige.",
+      "placeholders": [],
+      "translate": true,
+      "zh": "与Paige 长老 交谈，学习如何为物品附魔。",
+      "samples": [
+        [
+          "§7Learn how to enchant your items by",
+          "§7talking to §dElder Paige§7."
+        ]
+      ],
+      "segments": [
+        {
+          "color": "§7",
+          "text": "Learn how to enchant your items by talking to ",
+          "zh": "与"
+        },
+        {
+          "color": "§d",
+          "text": "Elder Paige",
+          "zh": "Paige 长老 "
+        },
+        {
+          "color": "§7",
+          "text": ".",
+          "zh": "交谈，学习如何为物品附魔。"
+        }
+      ]
+    },
+    {
+      "id": "dec_capture_a21d142de504",
+      "context": "服务器物品 Lore 完整说明；Deep Caverns ➜ Chapter I；Talk to Walter",
+      "raw": "§7Familiarize yourself with §9Superboom TNT §7and its various... explosive applications.",
+      "text": "Familiarize yourself with Superboom TNT and its various... explosive applications.",
+      "placeholders": [],
+      "translate": true,
+      "zh": "熟悉超级爆破 TNT 及其各种……爆炸性的用途。",
+      "samples": [
+        [
+          "§7Familiarize yourself with §9Superboom",
+          "§9TNT §7and its various... explosive",
+          "§7applications."
+        ]
+      ],
+      "segments": [
+        {
+          "color": "§7",
+          "text": "Familiarize yourself with ",
+          "zh": "熟悉"
+        },
+        {
+          "color": "§9",
+          "text": "Superboom TNT ",
+          "zh": "超级爆破 TNT "
+        },
+        {
+          "color": "§7",
+          "text": "and its various... explosive applications.",
+          "zh": "及其各种……爆炸性的用途。"
+        }
+      ],
+      "item_refs": [
+        {
+          "text": "Superboom TNT",
+          "zh": "超级爆破 TNT"
+        }
+      ]
+    },
+    {
+      "id": "dec_capture_c9ef3c0a5956",
+      "context": "服务器物品 Lore 完整说明；Deep Caverns ➜ Chapter I；Wear a Full Set of Lapis Armor",
+      "raw": "§7An upgrade to §fProspector Armor §7that gives even more §6 Mining Fortune§7.",
+      "text": "An upgrade to Prospector Armor that gives even more  Mining Fortune.",
+      "placeholders": [],
+      "translate": true,
+      "zh": "这是勘探者护甲的升级版，提供更多 挖掘时运。",
+      "samples": [
+        [
+          "§7An upgrade to §fProspector Armor",
+          "§7that gives even more §6 Mining",
+          "§6Fortune§7."
+        ]
+      ],
+      "segments": [
+        {
+          "color": "§7",
+          "text": "An upgrade to ",
+          "zh": "这是"
+        },
+        {
+          "color": "§f",
+          "text": "Prospector Armor ",
+          "zh": "勘探者护甲"
+        },
+        {
+          "color": "§7",
+          "text": "that gives even more ",
+          "zh": "的升级版，提供更多"
+        },
+        {
+          "color": "§6",
+          "text": " Mining Fortune",
+          "zh": " 挖掘时运"
+        },
+        {
+          "color": "§7",
+          "text": ".",
+          "zh": "。"
+        }
+      ],
+      "item_refs": [
+        {
+          "text": "Prospector Armor",
+          "zh": "勘探者护甲"
+        }
+      ]
+    },
+    {
+      "id": "dec_capture_f70ecc9b655c",
+      "context": "服务器物品 Lore 完整说明；Deep Caverns ➜ Chapter II；Talk to the Redstone Miner",
+      "raw": "§7Learn about Accessories and how to store more of them.",
+      "text": "Learn about Accessories and how to store more of them.",
+      "placeholders": [],
+      "translate": true,
+      "zh": "了解饰品，以及如何存放更多饰品。",
+      "samples": [
+        [
+          "§7Learn about Accessories and how to",
+          "§7store more of them."
+        ]
+      ]
+    },
+    {
+      "id": "dec_capture_d9211a78b381",
+      "context": "服务器物品 Lore 完整说明；Deep Caverns ➜ Chapter II；Find the Piglin's Den",
+      "raw": "§7It's little more than an encampment, but it does have a §6Bank §7and its very own §eMad Redstone Engineer§7.",
+      "text": "It's little more than an encampment, but it does have a Bank and its very own Mad Redstone Engineer.",
+      "placeholders": [],
+      "translate": true,
+      "zh": "这里不过是一处营地，却有银行，还有自己的疯狂红石工程师。",
+      "samples": [
+        [
+          "§7It's little more than an encampment,",
+          "§7but it does have a §6Bank §7and its very",
+          "§7own §eMad Redstone Engineer§7."
+        ]
+      ],
+      "segments": [
+        {
+          "color": "§7",
+          "text": "It's little more than an encampment, but it does have a ",
+          "zh": "这里不过是一处营地，却有"
+        },
+        {
+          "color": "§6",
+          "text": "Bank ",
+          "zh": "银行"
+        },
+        {
+          "color": "§7",
+          "text": "and its very own ",
+          "zh": "，还有自己的"
+        },
+        {
+          "color": "§e",
+          "text": "Mad Redstone Engineer",
+          "zh": "疯狂红石工程师"
+        },
+        {
+          "color": "§7",
+          "text": ".",
+          "zh": "。"
+        }
+      ]
+    },
+    {
+      "id": "dec_capture_73480b29137b",
+      "context": "服务器物品 Lore 完整说明；Deep Caverns ➜ Chapter II；Hold a Personal Mining Compactor 4000",
+      "raw": "§7A vital tool for inventory management while mining.",
+      "text": "A vital tool for inventory management while mining.",
+      "placeholders": [],
+      "translate": true,
+      "zh": "挖矿时管理物品栏的必备工具。",
+      "samples": [
+        [
+          "§7A vital tool for inventory",
+          "§7management while mining."
+        ]
+      ]
+    },
+    {
+      "id": "dec_capture_75ab870fae21",
+      "context": "服务器物品 Lore 完整说明；Deep Caverns ➜ Chapter III；Find Slimehold",
+      "raw": "§7Home to many, many, Villagers and some of the highest rent per square block around.",
+      "text": "Home to many, many, Villagers and some of the highest rent per square block around.",
+      "placeholders": [],
+      "translate": true,
+      "zh": "这里住着多得数不清的村民，每平方格的租金也贵得数一数二。",
+      "samples": [
+        [
+          "§7Home to many, many, Villagers and",
+          "§7some of the highest rent per square",
+          "§7block around."
+        ]
+      ]
+    },
+    {
+      "id": "dec_capture_bf9277b7927f",
+      "context": "服务器物品 Lore 完整说明；Deep Caverns ➜ Chapter III；Talk to the Smithmonger",
+      "raw": "§7He's all reforges and no words. And no §6Coins§7. He only accepts §aTrade Tokens §7from the §6Emerald Collection§7.",
+      "text": "He's all reforges and no words. And no Coins. He only accepts Trade Tokens from the Emerald Collection.",
+      "placeholders": [],
+      "translate": true,
+      "zh": "他只管重铸，不说话，也不收硬币。他只收交易代币，来自绿宝石收藏品。",
+      "samples": [
+        [
+          "§7He's all reforges and no words. And",
+          "§7no §6Coins§7. He only accepts §aTrade",
+          "§aTokens §7from the §6Emerald Collection§7."
+        ]
+      ],
+      "segments": [
+        {
+          "color": "§7",
+          "text": "He's all reforges and no words. And no ",
+          "zh": "他只管重铸，不说话，也不收"
+        },
+        {
+          "color": "§6",
+          "text": "Coins",
+          "zh": "硬币"
+        },
+        {
+          "color": "§7",
+          "text": ". He only accepts ",
+          "zh": "。他只收"
+        },
+        {
+          "color": "§a",
+          "text": "Trade Tokens ",
+          "zh": "交易代币"
+        },
+        {
+          "color": "§7",
+          "text": "from the ",
+          "zh": "，来自"
+        },
+        {
+          "color": "§6",
+          "text": "Emerald Collection",
+          "zh": "绿宝石收藏品"
+        },
+        {
+          "color": "§7",
+          "text": ".",
+          "zh": "。"
+        }
+      ],
+      "item_refs": [
+        {
+          "text": "Trade Tokens",
+          "zh": "交易代币"
+        }
+      ],
+      "currency_refs": [
+        {
+          "text": "Coins",
+          "zh": "硬币"
+        }
+      ]
+    },
+    {
+      "id": "dec_capture_ae8329b42c6c",
+      "context": "服务器物品 Lore 完整说明；Deep Caverns ➜ Chapter III；Craft a Talisman of Coins",
+      "raw": "§7An infinite money glitch? If you wait long enough, that is.",
+      "text": "An infinite money glitch? If you wait long enough, that is.",
+      "placeholders": [],
+      "translate": true,
+      "zh": "无限刷钱的漏洞? 前提是你等得够久。",
+      "samples": [
+        [
+          "§7An infinite money glitch? If you wait",
+          "§7long enough, that is."
+        ]
+      ]
+    },
+    {
+      "id": "dec_capture_79715b35a845",
+      "context": "服务器物品 Lore 完整说明；Deep Caverns ➜ Chapter III；Give a Pet an Ore Laser",
+      "raw": "§7Each Pet can hold one Pet Item at a time. This one helps you mine more §6Ores§7!",
+      "text": "Each Pet can hold one Pet Item at a time. This one helps you mine more Ores!",
+      "placeholders": [],
+      "translate": true,
+      "zh": "每只宠物同时只能携带一件宠物道具。这件能帮你挖到更多矿石!",
+      "samples": [
+        [
+          "§7Each Pet can hold one Pet Item at a",
+          "§7time. This one helps you mine more",
+          "§6Ores§7!"
+        ]
+      ],
+      "segments": [
+        {
+          "color": "§7",
+          "text": "Each Pet can hold one Pet Item at a time. This one helps you mine more ",
+          "zh": "每只宠物同时只能携带一件宠物道具。这件能帮你挖到更多"
+        },
+        {
+          "color": "§6",
+          "text": "Ores",
+          "zh": "矿石"
+        },
+        {
+          "color": "§7",
+          "text": "!",
+          "zh": "!"
+        }
+      ]
+    },
+    {
+      "id": "dec_capture_98e6f1995778",
+      "context": "服务器物品 Lore 完整说明；Deep Caverns ➜ Chapter III；Talk to Guy",
+      "raw": "§7The least trustworthy §eGuy §7in all of  §2Slimehold§7. He's also the most trustworthy §eGuy §7in all of  §2Slimehold§7.",
+      "text": "The least trustworthy Guy in all of  Slimehold. He's also the most trustworthy Guy in all of  Slimehold.",
+      "placeholders": [],
+      "translate": true,
+      "zh": "整个  史莱姆村最不可信的 Guy，也是整个  史莱姆村最可信的 Guy。",
+      "samples": [
+        [
+          "§7The least trustworthy §eGuy §7in all of",
+          "§7 §2Slimehold§7. He's also the most",
+          "§7trustworthy §eGuy §7in all of  §2Slimehold§7."
+        ]
+      ],
+      "segments": [
+        {
+          "color": "§7",
+          "text": "The least trustworthy ",
+          "zh": "最不可信的 ",
+          "order": 2
+        },
+        {
+          "color": "§e",
+          "text": "Guy ",
+          "zh": "Guy",
+          "order": 3
+        },
+        {
+          "color": "§7",
+          "text": "in all of  ",
+          "zh": "整个  ",
+          "order": 0
+        },
+        {
+          "color": "§2",
+          "text": "Slimehold",
+          "zh": "史莱姆村",
+          "order": 1
+        },
+        {
+          "color": "§7",
+          "text": ". He's also the most trustworthy ",
+          "zh": "最可信的 ",
+          "order": 6
+        },
+        {
+          "color": "§e",
+          "text": "Guy ",
+          "zh": "Guy",
+          "order": 7
+        },
+        {
+          "color": "§7",
+          "text": "in all of  ",
+          "zh": "，也是整个  ",
+          "order": 4
+        },
+        {
+          "color": "§2",
+          "text": "Slimehold",
+          "zh": "史莱姆村",
+          "order": 5
+        },
+        {
+          "color": "§7",
+          "text": ".",
+          "zh": "。",
+          "order": 8
+        }
+      ],
+      "map_refs": [
+        {
+          "text": "Slimehold",
+          "zh": "史莱姆村"
+        }
+      ]
+    },
+    {
+      "id": "dec_capture_ea6a867833ff",
+      "context": "服务器物品 Lore 完整说明；Deep Caverns ➜ Chapter IV；Wear a Full Set of Speckled Equipment",
+      "raw": "§7You can equip §9Equipment §7by going into your §aSkyBlock Menu §7and navigating to §aStats & Equipment§7.",
+      "text": "You can equip Equipment by going into your SkyBlock Menu and navigating to Stats & Equipment.",
+      "placeholders": [],
+      "translate": true,
+      "zh": "要穿戴装备，请打开 SkyBlock 菜单并前往属性与装备。",
+      "samples": [
+        [
+          "§7You can equip §9Equipment §7by going",
+          "§7into your §aSkyBlock Menu §7and",
+          "§7navigating to §aStats & Equipment§7."
+        ]
+      ],
+      "segments": [
+        {
+          "color": "§7",
+          "text": "You can equip ",
+          "zh": "要穿戴"
+        },
+        {
+          "color": "§9",
+          "text": "Equipment ",
+          "zh": "装备"
+        },
+        {
+          "color": "§7",
+          "text": "by going into your ",
+          "zh": "，请打开 "
+        },
+        {
+          "color": "§a",
+          "text": "SkyBlock Menu ",
+          "zh": "SkyBlock 菜单"
+        },
+        {
+          "color": "§7",
+          "text": "and navigating to ",
+          "zh": "并前往"
+        },
+        {
+          "color": "§a",
+          "text": "Stats & Equipment",
+          "zh": "属性与装备"
+        },
+        {
+          "color": "§7",
+          "text": ".",
+          "zh": "。"
+        }
+      ]
+    },
+    {
+      "id": "dec_capture_885cc7c812d6",
+      "context": "服务器物品 Lore 完整说明；Golemforge；Chapter II",
+      "raw": "§7Gear up by equipping some armor, summoning a Pet, and learning about reforges.",
+      "text": "Gear up by equipping some armor, summoning a Pet, and learning about reforges.",
+      "placeholders": [],
+      "translate": true,
+      "zh": "穿上护甲、召唤宠物，再了解一下重铸，武装自己。",
+      "samples": [
+        [
+          "§7Gear up by equipping some armor,",
+          "§7summoning a Pet, and learning about",
+          "§7reforges."
+        ]
+      ]
+    },
+    {
+      "id": "dec_capture_381cc22fef78",
+      "context": "服务器物品 Lore 完整说明；Golemforge；Chapter III",
+      "raw": "§7Finish up with the rest of the  §6Golemforge §7and prepare to head to the  §6Deep Caverns§7.",
+      "text": "Finish up with the rest of the  Golemforge and prepare to head to the  Deep Caverns.",
+      "placeholders": [],
+      "translate": true,
+      "zh": "完成  傀儡锻炉的剩余内容，准备前往  深层洞穴。",
+      "samples": [
+        [
+          "§7Finish up with the rest of the ",
+          "§6Golemforge §7and prepare to head to",
+          "§7the  §6Deep Caverns§7."
+        ]
+      ],
+      "segments": [
+        {
+          "color": "§7",
+          "text": "Finish up with the rest of the  ",
+          "zh": "完成  "
+        },
+        {
+          "color": "§6",
+          "text": "Golemforge ",
+          "zh": "傀儡锻炉"
+        },
+        {
+          "color": "§7",
+          "text": "and prepare to head to the  ",
+          "zh": "的剩余内容，准备前往  "
+        },
+        {
+          "color": "§6",
+          "text": "Deep Caverns",
+          "zh": "深层洞穴"
+        },
+        {
+          "color": "§7",
+          "text": ".",
+          "zh": "。"
+        }
+      ],
+      "map_refs": [
+        {
+          "text": "Golemforge",
+          "zh": "傀儡锻炉"
+        },
+        {
+          "text": "Deep Caverns",
+          "zh": "深层洞穴"
+        }
+      ]
+    },
+    {
+      "id": "dec_capture_7287f52775a4",
+      "context": "服务器物品 Lore 完整说明；SkyBlock Guides；⚑ Weather Information",
+      "raw": "§7Take a tour through the various §bWeather §7that can occur throughout SkyBlock and how to take advantage of them!",
+      "text": "Take a tour through the various Weather that can occur throughout SkyBlock and how to take advantage of them!",
+      "placeholders": [],
+      "translate": true,
+      "zh": "了解 SkyBlock 中各种天气及其利用方法!",
+      "samples": [
+        [
+          "§7Take a tour through the various",
+          "§bWeather §7that can occur throughout",
+          "§7SkyBlock and how to take advantage",
+          "§7of them!"
+        ]
+      ],
+      "segments": [
+        {
+          "color": "§7",
+          "text": "Take a tour through the various ",
+          "zh": "了解 SkyBlock 中各种"
+        },
+        {
+          "color": "§b",
+          "text": "Weather ",
+          "zh": "天气"
+        },
+        {
+          "color": "§7",
+          "text": "that can occur throughout SkyBlock and how to take advantage of them!",
+          "zh": "及其利用方法!"
+        }
+      ]
+    },
+    {
+      "id": "dec_capture_1bbdac9da6a1",
+      "context": "服务器物品 Lore 完整说明；(2/6) Featured Update Items；Endless Bushel",
+      "raw": "§7While at §cMax §7, gain §6%1$s❤ §7per second. Caps at §6%2$s❤§7.",
+      "text": "While at Max , gain %1$s❤ per second. Caps at %2$s❤.",
+      "placeholders": [
+        {
+          "token": "%1$s",
+          "type": "number",
+          "example": "+10",
+          "desc": "服务器实时数值或时长"
+        },
+        {
+          "token": "%2$s",
+          "type": "number",
+          "example": "250",
+          "desc": "服务器实时数值或时长"
+        }
+      ],
+      "translate": true,
+      "zh": "处于满  生命值时，每秒获得 %1$s❤，最多 %2$s❤。",
+      "samples": [
+        [
+          "§7While at §cMax §7, gain §6+10❤ §7per",
+          "§7second. Caps at §6250❤§7."
+        ]
+      ],
+      "segments": [
+        {
+          "color": "§7",
+          "text": "While at ",
+          "zh": "处于"
+        },
+        {
+          "color": "§c",
+          "text": "Max ",
+          "zh": "满  生命值"
+        },
+        {
+          "color": "§7",
+          "text": ", gain ",
+          "zh": "时，每秒获得 "
+        },
+        {
+          "color": "§6",
+          "text": "%1$s❤ ",
+          "zh": "%1$s❤"
+        },
+        {
+          "color": "§7",
+          "text": "per second. Caps at ",
+          "zh": "，最多 "
+        },
+        {
+          "color": "§6",
+          "text": "%2$s❤",
+          "zh": "%2$s❤"
+        },
+        {
+          "color": "§7",
+          "text": ".",
+          "zh": "。"
+        }
+      ]
+    },
+    {
+      "id": "dec_capture_88a3470d8e2f",
+      "context": "服务器物品 Lore 完整说明；(2/6) Featured Update Items；Anomaly Detector",
+      "raw": "§7While in  §6Mining Zones§7, detects anomalies every few minutes and points towards them.",
+      "text": "While in  Mining Zones, detects anomalies every few minutes and points towards them.",
+      "placeholders": [],
+      "translate": true,
+      "zh": "在  挖矿区域内每隔几分钟侦测一次异常，并指向异常位置。",
+      "samples": [
+        [
+          "§7While in  §6Mining Zones§7, detects",
+          "§7anomalies every few minutes and",
+          "§7points towards them."
+        ]
+      ],
+      "segments": [
+        {
+          "color": "§7",
+          "text": "While in  ",
+          "zh": "在  "
+        },
+        {
+          "color": "§6",
+          "text": "Mining Zones",
+          "zh": "挖矿区域"
+        },
+        {
+          "color": "§7",
+          "text": ", detects anomalies every few minutes and points towards them.",
+          "zh": "内每隔几分钟侦测一次异常，并指向异常位置。"
+        }
+      ],
+      "map_refs": [
+        {
+          "text": "Mining Zones",
+          "zh": "挖矿区域"
+        }
+      ]
+    },
+    {
+      "id": "dec_capture_4cd6e5ab87a9",
+      "context": "服务器物品 Lore 完整说明；(2/6) Featured Update Items；Anomaly Detector",
+      "raw": "§7Mining the anomalized block will drop lots of resources.",
+      "text": "Mining the anomalized block will drop lots of resources.",
+      "placeholders": [],
+      "translate": true,
+      "zh": "挖掘异常方块会掉落大量资源。",
+      "samples": [
+        [
+          "§7Mining the anomalized block will drop",
+          "§7lots of resources."
+        ]
+      ]
+    },
+    {
+      "id": "dec_capture_86344989bdd5",
+      "context": "服务器物品 Lore 完整说明；(2/6) Featured Update Items；Lazulian Brain",
+      "raw": "§7Consumes §a%1$s§7 of this Minion's generated items, replacing it with §3Skill XP §7that is worth §a%2$s§7 more.",
+      "text": "Consumes %1$s of this Minion's generated items, replacing it with Skill XP that is worth %2$s more.",
+      "placeholders": [
+        {
+          "token": "%1$s",
+          "type": "number",
+          "example": "50%",
+          "desc": "服务器实时数值或时长"
+        },
+        {
+          "token": "%2$s",
+          "type": "number",
+          "example": "100%",
+          "desc": "服务器实时数值或时长"
+        }
+      ],
+      "translate": true,
+      "zh": "消耗此小人产出物品的 %1$s，将其替换为技能经验，经验价值提高 %2$s。",
+      "samples": [
+        [
+          "§7Consumes §a50%§7 of this Minion's",
+          "§7generated items, replacing it with §3Skill",
+          "§3XP §7that is worth §a100%§7 more."
+        ]
+      ],
+      "segments": [
+        {
+          "color": "§7",
+          "text": "Consumes ",
+          "zh": "消耗此小人产出物品的 "
+        },
+        {
+          "color": "§a",
+          "text": "%1$s",
+          "zh": "%1$s"
+        },
+        {
+          "color": "§7",
+          "text": " of this Minion's generated items, replacing it with ",
+          "zh": "，将其替换为"
+        },
+        {
+          "color": "§3",
+          "text": "Skill XP ",
+          "zh": "技能经验"
+        },
+        {
+          "color": "§7",
+          "text": "that is worth ",
+          "zh": "，经验价值提高 "
+        },
+        {
+          "color": "§a",
+          "text": "%2$s",
+          "zh": "%2$s"
+        },
+        {
+          "color": "§7",
+          "text": " more.",
+          "zh": "。"
+        }
+      ]
+    },
+    {
+      "id": "dec_capture_6a773a714728",
+      "context": "服务器物品 Lore 完整说明；(2/6) Featured Update Items；Trade Token",
+      "raw": "§7Can be given to the §bSmithmonger§7 in exchange for various §9Reforge Stones§7.",
+      "text": "Can be given to the Smithmonger in exchange for various Reforge Stones.",
+      "placeholders": [],
+      "translate": true,
+      "zh": "交给铁匠商贩，可换取各种重铸石。",
+      "samples": [
+        [
+          "§7Can be given to the §bSmithmonger§7 in",
+          "§7exchange for various §9Reforge",
+          "§9Stones§7."
+        ]
+      ],
+      "segments": [
+        {
+          "color": "§7",
+          "text": "Can be given to the ",
+          "zh": "交给"
+        },
+        {
+          "color": "§b",
+          "text": "Smithmonger",
+          "zh": "铁匠商贩"
+        },
+        {
+          "color": "§7",
+          "text": " in exchange for various ",
+          "zh": "，可换取各种"
+        },
+        {
+          "color": "§9",
+          "text": "Reforge Stones",
+          "zh": "重铸石"
+        },
+        {
+          "color": "§7",
+          "text": ".",
+          "zh": "。"
+        }
+      ]
+    },
+    {
+      "id": "dec_capture_d1512cc323a0",
+      "context": "服务器物品 Lore 完整说明；(2/6) Featured Update Items；Reassembled Golemheart",
+      "raw": "§7Can be spent in the  §6Golemforge§7.",
+      "text": "Can be spent in the  Golemforge.",
+      "placeholders": [],
+      "translate": true,
+      "zh": "可在  傀儡锻炉消费。",
+      "samples": [
+        [
+          "§7Can be spent in the  §6Golemforge§7."
+        ]
+      ],
+      "segments": [
+        {
+          "color": "§7",
+          "text": "Can be spent in the  ",
+          "zh": "可在  "
+        },
+        {
+          "color": "§6",
+          "text": "Golemforge",
+          "zh": "傀儡锻炉"
+        },
+        {
+          "color": "§7",
+          "text": ".",
+          "zh": "消费。"
+        }
+      ],
+      "map_refs": [
+        {
+          "text": "Golemforge",
+          "zh": "傀儡锻炉"
+        }
+      ]
+    },
+    {
+      "id": "dec_capture_9c595824fe17",
+      "context": "服务器物品 Lore 完整说明；(2/6) Featured Update Items；Reassembled Golemheart",
+      "raw": "§8§oWhile pure Golemhearts are naturally occurring, they are impossible to extract without being sufficiently heated. This process, unfortunately, destroys most of the Golemheart during extraction.",
+      "text": "While pure Golemhearts are naturally occurring, they are impossible to extract without being sufficiently heated. This process, unfortunately, destroys most of the Golemheart during extraction.",
+      "placeholders": [],
+      "translate": true,
+      "zh": "纯净的傀儡之心虽是天然生成，却必须充分加热才能提取。遗憾的是，这会在提取过程中破坏傀儡之心的大部分结构。",
+      "samples": [
+        [
+          "§8§oWhile pure Golemhearts are naturally",
+          "§8§ooccurring, they are impossible to",
+          "§8§oextract without being sufficiently",
+          "§8§oheated. This process, unfortunately,",
+          "§8§odestroys most of the Golemheart",
+          "§8§oduring extraction."
+        ]
+      ],
+      "gloss": "Golemheart 指矿区内需加热提取的天然矿脉；实际所得物品为 Golemheart Chamber，不将矿脉误标为物品引用。"
+    },
+    {
+      "id": "dec_capture_54f6540a7d99",
+      "context": "服务器物品 Lore 完整说明；(4/6) Featured Update Items；Wolf Artifact",
+      "raw": "§7Take §c%s §7less §c Damage §7from §a Animal §7mobs.",
+      "text": "Take %s less  Damage from  Animal mobs.",
+      "placeholders": [
+        {
+          "token": "%s",
+          "type": "number",
+          "example": "15%",
+          "desc": "服务器实时数值或时长"
+        }
+      ],
+      "translate": true,
+      "zh": "受到 动物生物造成的 伤害减少 %s",
+      "samples": [
+        [
+          "§7Take §c15% §7less §c Damage §7from §a",
+          "§aAnimal §7mobs."
+        ]
+      ],
+      "segments": [
+        {
+          "color": "§7",
+          "text": "Take ",
+          "zh": "",
+          "omit": true,
+          "order": 0
+        },
+        {
+          "color": "§c",
+          "text": "%s ",
+          "zh": "%s",
+          "order": 6
+        },
+        {
+          "color": "§7",
+          "text": "less ",
+          "zh": "减少 ",
+          "order": 5
+        },
+        {
+          "color": "§c",
+          "text": " Damage ",
+          "zh": " 伤害",
+          "order": 4
+        },
+        {
+          "color": "§7",
+          "text": "from ",
+          "zh": "受到",
+          "order": 1
+        },
+        {
+          "color": "§a",
+          "text": " Animal ",
+          "zh": " 动物",
+          "order": 2
+        },
+        {
+          "color": "§7",
+          "text": "mobs.",
+          "zh": "生物造成的",
+          "order": 3
+        }
+      ]
+    },
+    {
+      "id": "dec_capture_cff1a3bec3b8",
+      "context": "服务器物品 Lore 完整说明；Golemforge ➜ Chapter I；Enter the Copper Mine",
+      "raw": "§7You can mine the veins here to increase your §6%s Collection§7.",
+      "text": "You can mine the veins here to increase your %s Collection.",
+      "placeholders": [
+        {
+          "token": "%s",
+          "type": "category_name",
+          "item": true,
+          "example": "Copper",
+          "desc": "矿脉对应的收藏品资源类别，非任意说明文字"
+        }
+      ],
+      "translate": true,
+      "zh": "挖掘这里的矿脉，提升你的%s收藏品进度。",
+      "samples": [
+        [
+          "§7You can mine the veins here to",
+          "§7increase your §6Copper Collection§7."
+        ],
+        [
+          "§7You can mine the veins here to",
+          "§7increase your §6Iron Collection§7."
+        ],
+        [
+          "§7You can mine the veins here to",
+          "§7increase your §6Redstone Dust",
+          "§6Collection§7."
+        ],
+        [
+          "§7You can mine the veins here to",
+          "§7increase your §6Emerald Collection§7."
+        ],
+        [
+          "§7You can mine the veins here to",
+          "§7increase your §6Diamond Collection§7."
+        ]
+      ],
+      "exclude": [
+        "You can mine the veins here to increase your Gold Collection."
+      ],
+      "gloss": "Gold 在现有 category_name 词表中表示金色，故单独保留 Gold Collection 的固定整句；其余资源复用此有界模板。",
+      "segments": [
+        {
+          "color": "§7",
+          "text": "You can mine the veins here to increase your ",
+          "zh": "挖掘这里的矿脉，提升你的"
+        },
+        {
+          "color": "§6",
+          "text": "%s Collection",
+          "zh": "%s收藏品"
+        },
+        {
+          "color": "§7",
+          "text": ".",
+          "zh": "进度。"
+        }
+      ]
+    },
+    {
+      "id": "dec_capture_9ec0594efc71",
+      "context": "服务器物品 Lore 完整说明；Golemforge ➜ Chapter I；Hold a Copper Pickaxe",
+      "raw": "§7A merchant in the village sells §fSticks §7(and §fCopper Ingots§7).",
+      "text": "A merchant in the village sells Sticks (and Copper Ingots).",
+      "placeholders": [],
+      "translate": true,
+      "zh": "村里的商人出售木棍（还有铜锭）。",
+      "samples": [
+        [
+          "§7A merchant in the village sells §fSticks",
+          "§7(and §fCopper Ingots§7)."
+        ]
+      ],
+      "segments": [
+        {
+          "color": "§7",
+          "text": "A merchant in the village sells ",
+          "zh": "村里的商人出售"
+        },
+        {
+          "color": "§f",
+          "text": "Sticks ",
+          "zh": "木棍"
+        },
+        {
+          "color": "§7",
+          "text": "(and ",
+          "zh": "（还有"
+        },
+        {
+          "color": "§f",
+          "text": "Copper Ingots",
+          "zh": "铜锭"
+        },
+        {
+          "color": "§7",
+          "text": ").",
+          "zh": "）。"
+        }
+      ],
+      "item_refs": [
+        {
+          "text": "Copper Ingots",
+          "zh": "铜锭"
+        },
+        {
+          "text": "Sticks",
+          "zh": "木棍"
+        }
+      ]
+    },
+    {
+      "id": "dec_capture_acbed4784e16",
+      "context": "服务器物品 Lore 完整说明；Golemforge ➜ Chapter I；Hold a Golemheart Ripper",
+      "raw": "§7Used to harvest §aGolemhearts §7if handled carefully.",
+      "text": "Used to harvest Golemhearts if handled carefully.",
+      "placeholders": [],
+      "translate": true,
+      "zh": "小心操作，即可采集傀儡之心。",
+      "samples": [
+        [
+          "§7Used to harvest §aGolemhearts §7if",
+          "§7handled carefully."
+        ]
+      ],
+      "segments": [
+        {
+          "color": "§7",
+          "text": "Used to harvest ",
+          "zh": "小心操作，即可采集"
+        },
+        {
+          "color": "§a",
+          "text": "Golemhearts ",
+          "zh": "傀儡之心"
+        },
+        {
+          "color": "§7",
+          "text": "if handled carefully.",
+          "zh": "。"
+        }
+      ],
+      "gloss": "Golemheart 指矿区内需加热提取的天然矿脉；实际所得物品为 Golemheart Chamber，不将矿脉误标为物品引用。"
+    },
+    {
+      "id": "dec_capture_e1fb58b45bd0",
+      "context": "服务器物品 Lore 完整说明；Golemforge ➜ Chapter I；Hold a Golemheart Ripper",
+      "raw": "§7Unlocked at §6Copper Collection II§7.",
+      "text": "Unlocked at Copper Collection II.",
+      "placeholders": [],
+      "translate": true,
+      "zh": "在铜收藏品 II 解锁。",
+      "samples": [
+        [
+          "§7Unlocked at §6Copper Collection II§7."
+        ]
+      ],
+      "segments": [
+        {
+          "color": "§7",
+          "text": "Unlocked at ",
+          "zh": "在"
+        },
+        {
+          "color": "§6",
+          "text": "Copper Collection II",
+          "zh": "铜收藏品 II "
+        },
+        {
+          "color": "§7",
+          "text": ".",
+          "zh": "解锁。"
+        }
+      ]
+    },
+    {
+      "id": "dec_capture_b459fcc56f70",
+      "context": "服务器物品 Lore 完整说明；Golemforge ➜ Chapter I；Extract a Golemheart",
+      "raw": "§7You can find the  §6Golemheart Mine §7at the back of the village.",
+      "text": "You can find the  Golemheart Mine at the back of the village.",
+      "placeholders": [],
+      "translate": true,
+      "zh": " 傀儡之心矿区就在村庄后方。",
+      "samples": [
+        [
+          "§7You can find the  §6Golemheart Mine",
+          "§7at the back of the village."
+        ]
+      ],
+      "segments": [
+        {
+          "color": "§7",
+          "text": "You can find the  ",
+          "zh": " "
+        },
+        {
+          "color": "§6",
+          "text": "Golemheart Mine ",
+          "zh": "傀儡之心矿区"
+        },
+        {
+          "color": "§7",
+          "text": "at the back of the village.",
+          "zh": "就在村庄后方。"
+        }
+      ],
+      "map_refs": [
+        {
+          "text": "Golemheart Mine",
+          "zh": "傀儡之心矿区"
+        }
+      ]
+    },
+    {
+      "id": "dec_capture_759a78eb8401",
+      "context": "服务器物品 Lore 完整说明；Golemforge ➜ Chapter II；Hold an Iron Pickaxe",
+      "raw": "§7It's better than a copper one!",
+      "text": "It's better than a copper one!",
+      "placeholders": [],
+      "translate": true,
+      "zh": "比铜制的那把更好!",
+      "samples": [
+        [
+          "§7It's better than a copper one!"
+        ]
+      ]
+    },
+    {
+      "id": "dec_capture_ccaeae2112b5",
+      "context": "服务器物品 Lore 完整说明；Golemforge ➜ Chapter II；Wear a full set of Prospector Armor",
+      "raw": "§7Each piece gives §6 Mining Fortune§7, which helps you get more drops!",
+      "text": "Each piece gives  Mining Fortune, which helps you get more drops!",
+      "placeholders": [],
+      "translate": true,
+      "zh": "每件提供 挖掘时运，帮你获得更多掉落物!",
+      "samples": [
+        [
+          "§7Each piece gives §6 Mining Fortune§7,",
+          "§7which helps you get more drops!"
+        ]
+      ],
+      "segments": [
+        {
+          "color": "§7",
+          "text": "Each piece gives ",
+          "zh": "每件提供"
+        },
+        {
+          "color": "§6",
+          "text": " Mining Fortune",
+          "zh": " 挖掘时运"
+        },
+        {
+          "color": "§7",
+          "text": ", which helps you get more drops!",
+          "zh": "，帮你获得更多掉落物!"
+        }
+      ]
+    },
+    {
+      "id": "dec_capture_21e3d6c21ad1",
+      "context": "服务器物品 Lore 完整说明；Golemforge ➜ Chapter II；Reforge a Pickaxe",
+      "raw": "§eBlacksmith William §7can help apply a basic reforge to your §6Pickaxe§7.",
+      "text": "Blacksmith William can help apply a basic reforge to your Pickaxe.",
+      "placeholders": [],
+      "translate": true,
+      "zh": "铁匠 William 能为你的镐子进行基础重铸。",
+      "samples": [
+        [
+          "§eBlacksmith William §7can help apply a",
+          "§7basic reforge to your §6Pickaxe§7."
+        ]
+      ],
+      "segments": [
+        {
+          "color": "§e",
+          "text": "Blacksmith William ",
+          "zh": "铁匠 William "
+        },
+        {
+          "color": "§7",
+          "text": "can help apply a basic reforge to your ",
+          "zh": "能为你的"
+        },
+        {
+          "color": "§6",
+          "text": "Pickaxe",
+          "zh": "镐子"
+        },
+        {
+          "color": "§7",
+          "text": ".",
+          "zh": "进行基础重铸。"
+        }
+      ]
+    },
+    {
+      "id": "dec_capture_d84d4176187d",
+      "context": "服务器物品 Lore 完整说明；Golemforge ➜ Chapter II；Hold a Beginner Mining Sack",
+      "raw": "§7Sacks hold large amounts of various resources. Nifty!",
+      "text": "Sacks hold large amounts of various resources. Nifty!",
+      "placeholders": [],
+      "translate": true,
+      "zh": "收纳袋能存放大量的各种资源，真方便!",
+      "samples": [
+        [
+          "§7Sacks hold large amounts of various",
+          "§7resources. Nifty!"
+        ]
+      ]
+    },
+    {
+      "id": "dec_capture_59c2836de4b0",
+      "context": "服务器物品 Lore 完整说明；Golemforge ➜ Chapter II；Forge an Iron Golem Pet",
+      "raw": "§7You'll need to visit §eGolemsmith Gertrude §7again for help.",
+      "text": "You'll need to visit Golemsmith Gertrude again for help.",
+      "placeholders": [],
+      "translate": true,
+      "zh": "你需要再次拜访傀儡匠 Gertrude 寻求帮助。",
+      "samples": [
+        [
+          "§7You'll need to visit §eGolemsmith",
+          "§eGertrude §7again for help."
+        ]
+      ],
+      "segments": [
+        {
+          "color": "§7",
+          "text": "You'll need to visit ",
+          "zh": "你需要再次拜访"
+        },
+        {
+          "color": "§e",
+          "text": "Golemsmith Gertrude ",
+          "zh": "傀儡匠 Gertrude "
+        },
+        {
+          "color": "§7",
+          "text": "again for help.",
+          "zh": "寻求帮助。"
+        }
+      ]
+    },
+    {
+      "id": "dec_capture_bef3d49161d6",
+      "context": "服务器物品 Lore 完整说明；Golemforge ➜ Chapter III；Enter the Gold Mine",
+      "raw": "§7You can mine the veins here to increase your §6Gold Collection§7.",
+      "text": "You can mine the veins here to increase your Gold Collection.",
+      "placeholders": [],
+      "translate": true,
+      "zh": "挖掘这里的矿脉，提升你的金收藏品进度。",
+      "samples": [
+        [
+          "§7You can mine the veins here to",
+          "§7increase your §6Gold Collection§7."
+        ]
+      ],
+      "segments": [
+        {
+          "color": "§7",
+          "text": "You can mine the veins here to increase your ",
+          "zh": "挖掘这里的矿脉，提升你的"
+        },
+        {
+          "color": "§6",
+          "text": "Gold Collection",
+          "zh": "金收藏品"
+        },
+        {
+          "color": "§7",
+          "text": ".",
+          "zh": "进度。"
+        }
+      ]
+    },
+    {
+      "id": "dec_capture_4b5ca0e88fdc",
+      "context": "服务器物品 Lore 完整说明；Golemforge ➜ Chapter III；Hold a Fancy Sword",
+      "raw": "§7It'll be useful for your venture into the  §6Deep Caverns§7.",
+      "text": "It'll be useful for your venture into the  Deep Caverns.",
+      "placeholders": [],
+      "translate": true,
+      "zh": "它会为你的  深层洞穴之旅派上用场。",
+      "samples": [
+        [
+          "§7It'll be useful for your venture into",
+          "§7the  §6Deep Caverns§7."
+        ]
+      ],
+      "segments": [
+        {
+          "color": "§7",
+          "text": "It'll be useful for your venture into the  ",
+          "zh": "它会为你的  "
+        },
+        {
+          "color": "§6",
+          "text": "Deep Caverns",
+          "zh": "深层洞穴"
+        },
+        {
+          "color": "§7",
+          "text": ".",
+          "zh": "之旅派上用场。"
+        }
+      ],
+      "map_refs": [
+        {
+          "text": "Deep Caverns",
+          "zh": "深层洞穴"
+        }
+      ]
+    },
+    {
+      "id": "dec_capture_d2f4add578a4",
+      "context": "服务器物品 Lore 完整说明；Golemforge ➜ Chapter III；Hold a Golemheart Extractor",
+      "raw": "§7Great for extracting even more §fGolemheart Chambers§7.",
+      "text": "Great for extracting even more Golemheart Chambers.",
+      "placeholders": [],
+      "translate": true,
+      "zh": "用于提取更多傀儡之心腔室，再合适不过。",
+      "samples": [
+        [
+          "§7Great for extracting even more",
+          "§fGolemheart Chambers§7."
+        ]
+      ],
+      "segments": [
+        {
+          "color": "§7",
+          "text": "Great for extracting even more ",
+          "zh": "用于提取更多"
+        },
+        {
+          "color": "§f",
+          "text": "Golemheart Chambers",
+          "zh": "傀儡之心腔室"
+        },
+        {
+          "color": "§7",
+          "text": ".",
+          "zh": "，再合适不过。"
+        }
+      ],
+      "item_refs": [
+        {
+          "text": "Golemheart Chambers",
+          "zh": "傀儡之心腔室"
+        }
+      ]
+    },
+    {
+      "id": "dec_capture_20bda7f626b1",
+      "context": "服务器物品 Lore 完整说明；Golemforge ➜ Chapter III；Talk to Rusty",
+      "raw": "§eRusty §7will let you buy back one-time claimable items you may have lost on your journey.",
+      "text": "Rusty will let you buy back one-time claimable items you may have lost on your journey.",
+      "placeholders": [],
+      "translate": true,
+      "zh": "Rusty 会让你买回旅途中弄丢的一次性领取物品。",
+      "samples": [
+        [
+          "§eRusty §7will let you buy back one-time",
+          "§7claimable items you may have lost on",
+          "§7your journey."
+        ]
+      ],
+      "segments": [
+        {
+          "color": "§e",
+          "text": "Rusty ",
+          "zh": "Rusty "
+        },
+        {
+          "color": "§7",
+          "text": "will let you buy back one-time claimable items you may have lost on your journey.",
+          "zh": "会让你买回旅途中弄丢的一次性领取物品。"
+        }
+      ]
+    },
+    {
+      "id": "dec_capture_abea67d07a39",
+      "context": "服务器物品 Lore 完整说明；Rusty The Janitor；The Janitor",
+      "raw": "§7Rusty watches over the neatness of the  §6Golemforge§7, but really he watches over the whole of §aSkyBlock§7.",
+      "text": "Rusty watches over the neatness of the  Golemforge, but really he watches over the whole of SkyBlock.",
+      "placeholders": [],
+      "translate": true,
+      "zh": "Rusty 照料着  傀儡锻炉的整洁，其实整个 SkyBlock 都在他的照看之下。",
+      "samples": [
+        [
+          "§7Rusty watches over the neatness of",
+          "§7the  §6Golemforge§7, but really he",
+          "§7watches over the whole of §aSkyBlock§7."
+        ]
+      ],
+      "segments": [
+        {
+          "color": "§7",
+          "text": "Rusty watches over the neatness of the  ",
+          "zh": "Rusty 照料着  "
+        },
+        {
+          "color": "§6",
+          "text": "Golemforge",
+          "zh": "傀儡锻炉"
+        },
+        {
+          "color": "§7",
+          "text": ", but really he watches over the whole of ",
+          "zh": "的整洁，其实整个 "
+        },
+        {
+          "color": "§a",
+          "text": "SkyBlock",
+          "zh": "SkyBlock "
+        },
+        {
+          "color": "§7",
+          "text": ".",
+          "zh": "都在他的照看之下。"
+        }
+      ],
+      "map_refs": [
+        {
+          "text": "Golemforge",
+          "zh": "傀儡锻炉"
+        }
+      ]
+    },
+    {
+      "id": "dec_capture_901f314a36d7",
+      "context": "服务器物品 Lore 完整说明；Rusty The Janitor；The Janitor",
+      "raw": "§7If you misplace a §6one-time reward §7from a quest, Rusty might sell you a replacement here!",
+      "text": "If you misplace a one-time reward from a quest, Rusty might sell you a replacement here!",
+      "placeholders": [],
+      "translate": true,
+      "zh": "如果你弄丢了任务中的一次性奖励，Rusty 或许会在这里卖给你一份替代品!",
+      "samples": [
+        [
+          "§7If you misplace a §6one-time reward",
+          "§7from a quest, Rusty might sell you a",
+          "§7replacement here!"
+        ]
+      ],
+      "segments": [
+        {
+          "color": "§7",
+          "text": "If you misplace a ",
+          "zh": "如果你弄丢了任务中的"
+        },
+        {
+          "color": "§6",
+          "text": "one-time reward ",
+          "zh": "一次性奖励"
+        },
+        {
+          "color": "§7",
+          "text": "from a quest, Rusty might sell you a replacement here!",
+          "zh": "，Rusty 或许会在这里卖给你一份替代品!"
+        }
+      ]
+    },
+    {
+      "id": "dec_capture_0ba050d25f20",
+      "context": "服务器物品 Lore 完整说明；(5/6) Featured Update Items；Vengeful Monarch Necklace",
+      "raw": "§7All stats on this piece of equipment are increased by §d%s §7while fighting a §4Slayer Boss§7!",
+      "text": "All stats on this piece of equipment are increased by %s while fighting a Slayer Boss!",
+      "placeholders": [
+        {
+          "token": "%s",
+          "type": "number",
+          "example": "50%",
+          "desc": "服务器实时数值或时长"
+        }
+      ],
+      "translate": true,
+      "zh": "与猎手 Boss 战斗时，此装备所有属性提高 %s!",
+      "samples": [
+        [
+          "§7All stats on this piece of equipment",
+          "§7are increased by §d50% §7while fighting a",
+          "§4Slayer Boss§7!"
+        ]
+      ],
+      "segments": [
+        {
+          "color": "§7",
+          "text": "All stats on this piece of equipment are increased by ",
+          "zh": "战斗时，此装备所有属性提高 ",
+          "order": 2
+        },
+        {
+          "color": "§d",
+          "text": "%s ",
+          "zh": "%s",
+          "order": 3
+        },
+        {
+          "color": "§7",
+          "text": "while fighting a ",
+          "zh": "与",
+          "order": 0
+        },
+        {
+          "color": "§4",
+          "text": "Slayer Boss",
+          "zh": "猎手 Boss ",
+          "order": 1
+        },
+        {
+          "color": "§7",
+          "text": "!",
+          "zh": "!",
+          "order": 4
+        }
+      ]
+    },
+    {
+      "id": "dec_capture_0763634229c4",
+      "context": "服务器物品 Lore 完整说明；Heart of the Mountain；Luck of the Cave",
+      "raw": "§7Increases the chance for you to trigger rare occurrences in the  §2Dwarven Mines §7by §a%s§7.",
+      "text": "Increases the chance for you to trigger rare occurrences in the  Dwarven Mines by %s.",
+      "placeholders": [
+        {
+          "token": "%s",
+          "type": "number",
+          "example": "6%",
+          "desc": "服务器实时数值或时长"
+        }
+      ],
+      "translate": true,
+      "zh": "在  矮人矿山触发稀有事件的概率提高 %s。",
+      "samples": [
+        [
+          "§7Increases the chance for you to",
+          "§7trigger rare occurrences in the ",
+          "§2Dwarven Mines §7by §a6%§7."
+        ]
+      ],
+      "segments": [
+        {
+          "color": "§7",
+          "text": "Increases the chance for you to trigger rare occurrences in the  ",
+          "zh": "在  "
+        },
+        {
+          "color": "§2",
+          "text": "Dwarven Mines ",
+          "zh": "矮人矿山"
+        },
+        {
+          "color": "§7",
+          "text": "by ",
+          "zh": "触发稀有事件的概率提高 "
+        },
+        {
+          "color": "§a",
+          "text": "%s",
+          "zh": "%s"
+        },
+        {
+          "color": "§7",
+          "text": ".",
+          "zh": "。"
+        }
+      ],
+      "map_refs": [
+        {
+          "text": "Dwarven Mines",
+          "zh": "矮人矿山"
+        }
+      ]
+    },
+    {
+      "id": "dec_capture_e45845db1b35",
+      "context": "服务器物品 Lore 完整说明；Smithmonger's Wares；Watermen's Encyclopedia",
+      "raw": "§7Grants §3%s☯ Fishing Wisdom §7towards non §3 Sea Creature §7catches.",
+      "text": "Grants %s☯ Fishing Wisdom towards non  Sea Creature catches.",
+      "placeholders": [
+        {
+          "token": "%s",
+          "type": "number",
+          "example": "+10",
+          "desc": "服务器实时数值或时长"
+        }
+      ],
+      "translate": true,
+      "zh": "获得 %s☯ 钓鱼智慧，适用于非 海洋生物渔获。",
+      "samples": [
+        [
+          "§7Grants §3+10☯ Fishing Wisdom §7towards",
+          "§7non §3 Sea Creature §7catches."
+        ]
+      ],
+      "segments": [
+        {
+          "color": "§7",
+          "text": "Grants ",
+          "zh": "获得 "
+        },
+        {
+          "color": "§3",
+          "text": "%s☯ Fishing Wisdom ",
+          "zh": "%s☯ 钓鱼智慧"
+        },
+        {
+          "color": "§7",
+          "text": "towards non ",
+          "zh": "，适用于非"
+        },
+        {
+          "color": "§3",
+          "text": " Sea Creature ",
+          "zh": " 海洋生物"
+        },
+        {
+          "color": "§7",
+          "text": "catches.",
+          "zh": "渔获。"
+        }
+      ]
+    },
+    {
+      "id": "dec_capture_32be7602d0be",
+      "context": "服务器物品 Lore 完整说明；Smithmonger's Wares；Gordian Knot",
+      "raw": "§7Deal §c%s  Damage §7to  Airborne mobs.",
+      "text": "Deal %s  Damage to  Airborne mobs.",
+      "placeholders": [
+        {
+          "token": "%s",
+          "type": "number",
+          "example": "+15%",
+          "desc": "服务器实时数值或时长"
+        }
+      ],
+      "translate": true,
+      "zh": "对  飞行生物造成 %s  伤害",
+      "samples": [
+        [
+          "§7Deal §c+15%  Damage §7to  Airborne",
+          "§7mobs."
+        ]
+      ],
+      "segments": [
+        {
+          "color": "§7",
+          "text": "Deal ",
+          "zh": "造成 ",
+          "order": 1
+        },
+        {
+          "color": "§c",
+          "text": "%s  Damage ",
+          "zh": "%s  伤害",
+          "order": 2
+        },
+        {
+          "color": "§7",
+          "text": "to  Airborne mobs.",
+          "zh": "对  飞行生物",
+          "order": 0
+        }
+      ]
+    },
+    {
+      "id": "dec_capture_6bd15eea1983",
+      "context": "服务器物品 Lore 完整说明；Smithmonger's Wares；Blade Oil",
+      "raw": "§7Consecutive hits on a mob grant §e%1$s Attack Speed §7for §a%2$s§7.",
+      "text": "Consecutive hits on a mob grant %1$s Attack Speed for %2$s.",
+      "placeholders": [
+        {
+          "token": "%1$s",
+          "type": "number",
+          "example": "+1",
+          "desc": "服务器实时数值或时长"
+        },
+        {
+          "token": "%2$s",
+          "type": "duration",
+          "example": "15s",
+          "desc": "服务器实时数值或时长"
+        }
+      ],
+      "translate": true,
+      "zh": "连续命中同一生物时，获得 %1$s 攻击速度，持续 %2$s。",
+      "samples": [
+        [
+          "§7Consecutive hits on a mob grant §e+1",
+          "§eAttack Speed §7for §a15s§7."
+        ]
+      ],
+      "segments": [
+        {
+          "color": "§7",
+          "text": "Consecutive hits on a mob grant ",
+          "zh": "连续命中同一生物时，获得 "
+        },
+        {
+          "color": "§e",
+          "text": "%1$s Attack Speed ",
+          "zh": "%1$s 攻击速度"
+        },
+        {
+          "color": "§7",
+          "text": "for ",
+          "zh": "，持续 "
+        },
+        {
+          "color": "§a",
+          "text": "%2$s",
+          "zh": "%2$s"
+        },
+        {
+          "color": "§7",
+          "text": ".",
+          "zh": "。"
+        }
+      ]
+    },
+    {
+      "id": "dec_capture_e9a4e9aead3d",
+      "context": "服务器物品 Lore 完整说明；(3/6) Featured Update Items；Golem Helmet",
+      "raw": "§7Grants immunity to knockback.",
+      "text": "Grants immunity to knockback.",
+      "placeholders": [],
+      "translate": true,
+      "zh": "免疫击退。",
+      "samples": [
+        [
+          "§7Grants immunity to knockback."
+        ]
+      ]
+    },
+    {
+      "id": "dec_capture_91b867a8ad54",
+      "context": "服务器物品 Lore 完整说明；(3/6) Featured Update Items；Emerald Helmet",
+      "raw": "§7Lose no §6Coins §7on death.",
+      "text": "Lose no Coins on death.",
+      "placeholders": [],
+      "translate": true,
+      "zh": "死亡时不损失硬币。",
+      "samples": [
+        [
+          "§7Lose no §6Coins §7on death."
+        ]
+      ],
+      "segments": [
+        {
+          "color": "§7",
+          "text": "Lose no ",
+          "zh": "死亡时不损失"
+        },
+        {
+          "color": "§6",
+          "text": "Coins ",
+          "zh": "硬币"
+        },
+        {
+          "color": "§7",
+          "text": "on death.",
+          "zh": "。"
+        }
+      ],
+      "currency_refs": [
+        {
+          "text": "Coins",
+          "zh": "硬币"
+        }
+      ]
+    },
+    {
+      "id": "dec_capture_6ec6f730ab97",
+      "context": "服务器物品 Lore 完整说明；Bank；Golemheart Ripper",
+      "raw": "§7Throw your pickaxe to create an explosion mining all ores in a §a%s §7block radius.",
+      "text": "Throw your pickaxe to create an explosion mining all ores in a %s block radius.",
+      "placeholders": [
+        {
+          "token": "%s",
+          "type": "number",
+          "example": "3",
+          "desc": "服务器实时数值或时长"
+        }
+      ],
+      "translate": true,
+      "zh": "投掷镐子引发爆炸，挖掘半径 %s 格内的所有矿石。",
+      "samples": [
+        [
+          "§7Throw your pickaxe to create an",
+          "§7explosion mining all ores in a §a3 §7block",
+          "§7radius."
+        ]
+      ],
+      "segments": [
+        {
+          "color": "§7",
+          "text": "Throw your pickaxe to create an explosion mining all ores in a ",
+          "zh": "投掷镐子引发爆炸，挖掘半径 "
+        },
+        {
+          "color": "§a",
+          "text": "%s ",
+          "zh": "%s "
+        },
+        {
+          "color": "§7",
+          "text": "block radius.",
+          "zh": "格内的所有矿石。"
+        }
+      ]
+    },
+    {
+      "id": "dec_capture_4c1dc33e78b2",
+      "context": "服务器物品 Lore 完整说明；(1/3) Armor Sets； Ancient Shadow Assassin Helmet ✪✪✪✪✪",
+      "raw": "§7Grants §c%s Strength §7for every mob you kill in §cThe Catacombs§7. §8(Strength resets after each run)",
+      "text": "Grants %s Strength for every mob you kill in The Catacombs. (Strength resets after each run)",
+      "placeholders": [
+        {
+          "token": "%s",
+          "type": "number",
+          "example": "+1",
+          "desc": "服务器实时数值或时长"
+        }
+      ],
+      "translate": true,
+      "zh": "在地牢中，每击杀一只生物，获得 %s 力量（每轮结束后重置力量）",
+      "samples": [
+        [
+          "§7Grants §c+1 Strength §7for every mob",
+          "§7you kill in §cThe Catacombs§7.",
+          "§8(Strength resets after each run)"
+        ]
+      ],
+      "segments": [
+        {
+          "color": "§7",
+          "text": "Grants ",
+          "zh": "获得 ",
+          "order": 3
+        },
+        {
+          "color": "§c",
+          "text": "%s Strength ",
+          "zh": "%s 力量",
+          "order": 4
+        },
+        {
+          "color": "§7",
+          "text": "for every mob you kill in ",
+          "zh": "在",
+          "order": 0
+        },
+        {
+          "color": "§c",
+          "text": "The Catacombs",
+          "zh": "地牢",
+          "order": 1
+        },
+        {
+          "color": "§7",
+          "text": ". ",
+          "zh": "中，每击杀一只生物，",
+          "order": 2
+        },
+        {
+          "color": "§8",
+          "text": "(Strength resets after each run)",
+          "zh": "（每轮结束后重置力量）",
+          "order": 5
+        }
+      ],
+      "map_refs": [
+        {
+          "text": "The Catacombs",
+          "zh": "地牢"
+        }
+      ]
+    },
+    {
+      "id": "dec_capture_a6d754ac8f20",
+      "context": "服务器物品 Lore 完整说明；(1/3) Armor Sets；Fierce Mastiff Chestplate",
+      "raw": "§8• §7Receive §a%s §7damage from §a Animal §7mobs.",
+      "text": "• Receive %s damage from  Animal mobs.",
+      "placeholders": [
+        {
+          "token": "%s",
+          "type": "number",
+          "example": "-10%",
+          "desc": "服务器实时数值或时长"
+        }
+      ],
+      "translate": true,
+      "zh": "• 受到 动物生物造成的伤害 %s",
+      "samples": [
+        [
+          "§8• §7Receive §a-10% §7damage from §a Animal §7mobs."
+        ]
+      ],
+      "segments": [
+        {
+          "color": "§8",
+          "text": "• ",
+          "zh": "• ",
+          "order": 0
+        },
+        {
+          "color": "§7",
+          "text": "Receive ",
+          "zh": "受到",
+          "order": 1
+        },
+        {
+          "color": "§a",
+          "text": "%s ",
+          "zh": "%s",
+          "order": 5
+        },
+        {
+          "color": "§7",
+          "text": "damage from ",
+          "zh": "伤害 ",
+          "order": 4
+        },
+        {
+          "color": "§a",
+          "text": " Animal ",
+          "zh": " 动物",
+          "order": 2
+        },
+        {
+          "color": "§7",
+          "text": "mobs.",
+          "zh": "生物造成的",
+          "order": 3
+        }
+      ]
+    },
+    {
+      "id": "dec_capture_b5f238e84620",
+      "context": "服务器物品 Lore 完整说明；(1/2) \"talis\" Recipes；Gratitude Talisman",
+      "raw": "§bVisitors §7give §c%s Brass.",
+      "text": "Visitors give %s Brass.",
+      "placeholders": [
+        {
+          "token": "%s",
+          "type": "number",
+          "example": "+1%",
+          "desc": "服务器实时数值或时长"
+        }
+      ],
+      "translate": true,
+      "zh": "访客给予的黄铜提高 %s。",
+      "samples": [
+        [
+          "§bVisitors §7give §c+1% Brass."
+        ]
+      ],
+      "segments": [
+        {
+          "color": "§b",
+          "text": "Visitors ",
+          "zh": "访客"
+        },
+        {
+          "color": "§7",
+          "text": "give ",
+          "zh": "给予的"
+        },
+        {
+          "color": "§c",
+          "text": "%s Brass.",
+          "zh": "黄铜提高 %s。"
+        }
+      ],
+      "currency_refs": [
+        {
+          "text": "Brass",
+          "zh": "黄铜",
+          "currency": "Copper"
+        }
+      ],
+      "gloss": "花园货币 Copper 已更名为 Brass；复用原花园货币翻译开关，不指铜锭材料。"
+    },
+    {
+      "id": "dec_capture_605649c3e03f",
+      "context": "服务器物品 Lore 完整说明；(1/2) \"talis\" Recipes；Vaccine Talisman",
+      "raw": "§7Take §c%s §7less §c Damage §7from §2Poison§7.",
+      "text": "Take %s less  Damage from Poison.",
+      "placeholders": [
+        {
+          "token": "%s",
+          "type": "number",
+          "example": "10%",
+          "desc": "服务器实时数值或时长"
+        }
+      ],
+      "translate": true,
+      "zh": "受到中毒造成的 伤害减少 %s。",
+      "samples": [
+        [
+          "§7Take §c10% §7less §c Damage §7from §2Poison§7."
+        ]
+      ],
+      "segments": [
+        {
+          "color": "§7",
+          "text": "Take ",
+          "zh": "受到",
+          "order": 0
+        },
+        {
+          "color": "§c",
+          "text": "%s ",
+          "zh": "%s",
+          "order": 5
+        },
+        {
+          "color": "§7",
+          "text": "less ",
+          "zh": "减少 ",
+          "order": 4
+        },
+        {
+          "color": "§c",
+          "text": " Damage ",
+          "zh": " 伤害",
+          "order": 3
+        },
+        {
+          "color": "§7",
+          "text": "from ",
+          "zh": "造成的",
+          "order": 2
+        },
+        {
+          "color": "§2",
+          "text": "Poison",
+          "zh": "中毒",
+          "order": 1
+        },
+        {
+          "color": "§7",
+          "text": ".",
+          "zh": "。",
+          "order": 6
+        }
+      ]
+    },
+    {
+      "id": "dec_capture_bcec83f1b51a",
+      "context": "服务器物品 Lore 完整说明；(1/2) \"talis\" Recipes；Talisman of Coins",
+      "raw": "§7Spawns §6Coins §7occasionally on §fPublic Islands §7that you can pick up.",
+      "text": "Spawns Coins occasionally on Public Islands that you can pick up.",
+      "placeholders": [],
+      "translate": true,
+      "zh": "在公共岛屿上，偶尔生成可供拾取的硬币",
+      "samples": [
+        [
+          "§7Spawns §6Coins §7occasionally on §fPublic",
+          "§fIslands §7that you can pick up."
+        ]
+      ],
+      "segments": [
+        {
+          "color": "§7",
+          "text": "Spawns ",
+          "zh": "偶尔生成可供拾取的",
+          "order": 3
+        },
+        {
+          "color": "§6",
+          "text": "Coins ",
+          "zh": "硬币",
+          "order": 4
+        },
+        {
+          "color": "§7",
+          "text": "occasionally on ",
+          "zh": "在",
+          "order": 0
+        },
+        {
+          "color": "§f",
+          "text": "Public Islands ",
+          "zh": "公共岛屿",
+          "order": 1
+        },
+        {
+          "color": "§7",
+          "text": "that you can pick up.",
+          "zh": "上，",
+          "order": 2
+        }
+      ],
+      "currency_refs": [
+        {
+          "text": "Coins",
+          "zh": "硬币"
+        }
+      ]
+    },
+    {
+      "id": "dec_capture_fe9435f5ddd5",
+      "context": "服务器物品 Lore 完整说明；(2/3) Armor Sets；Rampart Helmet",
+      "raw": "§7Grants §c%1$s Health§7, §c%2$s Strength§7, and §9%3$s Crit Damage §7while on the  §cCrimson Isle§7.",
+      "text": "Grants %1$s Health, %2$s Strength, and %3$s Crit Damage while on the  Crimson Isle.",
+      "placeholders": [
+        {
+          "token": "%1$s",
+          "type": "number",
+          "example": "+50",
+          "desc": "服务器实时数值或时长"
+        },
+        {
+          "token": "%2$s",
+          "type": "number",
+          "example": "+20",
+          "desc": "服务器实时数值或时长"
+        },
+        {
+          "token": "%3$s",
+          "type": "number",
+          "example": "+15",
+          "desc": "服务器实时数值或时长"
+        }
+      ],
+      "translate": true,
+      "zh": "获得 %1$s 生命值、%2$s 力量和%3$s 暴击伤害，生效地点为  绯红岛。",
+      "samples": [
+        [
+          "§7Grants §c+50 Health§7, §c+20 Strength§7,",
+          "§7and §9+15 Crit Damage §7while on the",
+          "§7 §cCrimson Isle§7."
+        ]
+      ],
+      "segments": [
+        {
+          "color": "§7",
+          "text": "Grants ",
+          "zh": "获得 "
+        },
+        {
+          "color": "§c",
+          "text": "%1$s Health",
+          "zh": "%1$s 生命值"
+        },
+        {
+          "color": "§7",
+          "text": ", ",
+          "zh": "、"
+        },
+        {
+          "color": "§c",
+          "text": "%2$s Strength",
+          "zh": "%2$s 力量"
+        },
+        {
+          "color": "§7",
+          "text": ", and ",
+          "zh": "和"
+        },
+        {
+          "color": "§9",
+          "text": "%3$s Crit Damage ",
+          "zh": "%3$s 暴击伤害"
+        },
+        {
+          "color": "§7",
+          "text": "while on the  ",
+          "zh": "，生效地点为  "
+        },
+        {
+          "color": "§c",
+          "text": "Crimson Isle",
+          "zh": "绯红岛"
+        },
+        {
+          "color": "§7",
+          "text": ".",
+          "zh": "。"
+        }
+      ],
+      "map_refs": [
+        {
+          "text": "Crimson Isle",
+          "zh": "绯红岛"
+        }
+      ]
+    },
+    {
+      "id": "dec_capture_0012c1f1e0e8",
+      "context": "服务器物品 Lore 完整说明；Enchant Item；Lapidary",
+      "raw": "§7Grants §6%1$s Gemstone Fortune §7and §6%2$s Mining Speed §7while mining Gemstones.",
+      "text": "Grants %1$s Gemstone Fortune and %2$s Mining Speed while mining Gemstones.",
+      "placeholders": [
+        {
+          "token": "%1$s",
+          "type": "number",
+          "example": "+10",
+          "desc": "服务器实时数值或时长"
+        },
+        {
+          "token": "%2$s",
+          "type": "number",
+          "example": "+20",
+          "desc": "服务器实时数值或时长"
+        }
+      ],
+      "translate": true,
+      "zh": "获得 %1$s 宝石时运和%2$s 挖掘速度，在挖掘宝石时生效。",
+      "samples": [
+        [
+          "§7Grants §6+10 Gemstone Fortune §7and",
+          "§6+20 Mining Speed §7while mining",
+          "§7Gemstones."
+        ]
+      ],
+      "segments": [
+        {
+          "color": "§7",
+          "text": "Grants ",
+          "zh": "获得 "
+        },
+        {
+          "color": "§6",
+          "text": "%1$s Gemstone Fortune ",
+          "zh": "%1$s 宝石时运"
+        },
+        {
+          "color": "§7",
+          "text": "and ",
+          "zh": "和"
+        },
+        {
+          "color": "§6",
+          "text": "%2$s Mining Speed ",
+          "zh": "%2$s 挖掘速度"
+        },
+        {
+          "color": "§7",
+          "text": "while mining Gemstones.",
+          "zh": "，在挖掘宝石时生效。"
+        }
+      ]
+    },
+    {
+      "id": "dec_capture_6464e67bec42",
+      "context": "服务器物品 Lore 完整说明；Enchant Item；Compact",
+      "raw": "§7Gain §3%1$s☯ Mining Wisdom §7and a §a%2$s §7chance to drop an enchanted item. §8%3$s blocks to tier up!",
+      "text": "Gain %1$s☯ Mining Wisdom and a %2$s chance to drop an enchanted item. %3$s blocks to tier up!",
+      "placeholders": [
+        {
+          "token": "%1$s",
+          "type": "number",
+          "example": "+1",
+          "desc": "服务器实时数值或时长"
+        },
+        {
+          "token": "%2$s",
+          "type": "number",
+          "example": "0.25%",
+          "desc": "服务器实时数值或时长"
+        },
+        {
+          "token": "%3$s",
+          "type": "number",
+          "example": "100",
+          "desc": "服务器实时数值或时长"
+        }
+      ],
+      "translate": true,
+      "zh": "获得 %1$s☯ 挖掘智慧，并有 %2$s 的概率掉落附魔物品。再挖掘 %3$s 格方块即可升级!",
+      "samples": [
+        [
+          "§7Gain §3+1☯ Mining Wisdom §7and a §a0.25%",
+          "§7chance to drop an enchanted item.",
+          "§8100 blocks to tier up!"
+        ]
+      ],
+      "segments": [
+        {
+          "color": "§7",
+          "text": "Gain ",
+          "zh": "获得 "
+        },
+        {
+          "color": "§3",
+          "text": "%1$s☯ Mining Wisdom ",
+          "zh": "%1$s☯ 挖掘智慧"
+        },
+        {
+          "color": "§7",
+          "text": "and a ",
+          "zh": "，并有 "
+        },
+        {
+          "color": "§a",
+          "text": "%2$s ",
+          "zh": "%2$s "
+        },
+        {
+          "color": "§7",
+          "text": "chance to drop an enchanted item. ",
+          "zh": "的概率掉落附魔物品。"
+        },
+        {
+          "color": "§8",
+          "text": "%3$s blocks to tier up!",
+          "zh": "再挖掘 %3$s 格方块即可升级!"
+        }
+      ]
+    },
+    {
+      "id": "dec_capture_ec102705d882",
+      "context": "服务器物品 Lore 完整说明；Enchant Item；Prismatic",
+      "raw": "§7Grants §5%s  Pristine§7, which increases the chance to improve the quality of dropped §dGemstones§7.",
+      "text": "Grants %s  Pristine, which increases the chance to improve the quality of dropped Gemstones.",
+      "placeholders": [
+        {
+          "token": "%s",
+          "type": "number",
+          "example": "+0.5",
+          "desc": "服务器实时数值或时长"
+        }
+      ],
+      "translate": true,
+      "zh": "获得 %s  纯净，提高掉落宝石品质提升的概率。",
+      "samples": [
+        [
+          "§7Grants §5+0.5  Pristine§7, which",
+          "§7increases the chance to improve the",
+          "§7quality of dropped §dGemstones§7."
+        ]
+      ],
+      "segments": [
+        {
+          "color": "§7",
+          "text": "Grants ",
+          "zh": "获得 "
+        },
+        {
+          "color": "§5",
+          "text": "%s  Pristine",
+          "zh": "%s  纯净"
+        },
+        {
+          "color": "§7",
+          "text": ", which increases the chance to improve the quality of dropped ",
+          "zh": "，提高掉落"
+        },
+        {
+          "color": "§d",
+          "text": "Gemstones",
+          "zh": "宝石"
+        },
+        {
+          "color": "§7",
+          "text": ".",
+          "zh": "品质提升的概率。"
+        }
+      ]
+    },
+    {
+      "id": "dec_capture_663ea2eb1e9c",
+      "context": "服务器物品 Lore 完整说明；Pets；[Lvl 100] Enderman",
+      "raw": "§7Grants §3%s☯ Combat Wisdom §7towards §5Endermen§7.",
+      "text": "Grants %s☯ Combat Wisdom towards Endermen.",
+      "placeholders": [
+        {
+          "token": "%s",
+          "type": "number",
+          "example": "+50",
+          "desc": "服务器实时数值或时长"
+        }
+      ],
+      "translate": true,
+      "zh": "击杀末影人时，获得 %s☯ 战斗智慧。",
+      "samples": [
+        [
+          "§7Grants §3+50☯ Combat Wisdom §7towards",
+          "§5Endermen§7."
+        ]
+      ],
+      "segments": [
+        {
+          "color": "§7",
+          "text": "Grants ",
+          "zh": "时，获得 ",
+          "order": 2
+        },
+        {
+          "color": "§3",
+          "text": "%s☯ Combat Wisdom ",
+          "zh": "%s☯ 战斗智慧",
+          "order": 3
+        },
+        {
+          "color": "§7",
+          "text": "towards ",
+          "zh": "击杀",
+          "order": 0
+        },
+        {
+          "color": "§5",
+          "text": "Endermen",
+          "zh": "末影人",
+          "order": 1
+        },
+        {
+          "color": "§7",
+          "text": ".",
+          "zh": "。",
+          "order": 4
+        }
+      ],
+      "mob_refs": [
+        {
+          "text": "Endermen",
+          "zh": "末影人"
+        }
+      ]
+    },
+    {
+      "id": "dec_capture_7df22d8978e4",
+      "context": "服务器物品 Lore 完整说明；Pets；[Lvl 100] Bal",
+      "raw": "§7Grants §5%s Pristine §7while in the  §cMagma Fields§7.",
+      "text": "Grants %s Pristine while in the  Magma Fields.",
+      "placeholders": [
+        {
+          "token": "%s",
+          "type": "number",
+          "example": "+3",
+          "desc": "服务器实时数值或时长"
+        }
+      ],
+      "translate": true,
+      "zh": "获得 %s 纯净，生效地点为  岩浆原野。",
+      "samples": [
+        [
+          "§7Grants §5+3 Pristine §7while in the ",
+          "§cMagma Fields§7."
+        ]
+      ],
+      "segments": [
+        {
+          "color": "§7",
+          "text": "Grants ",
+          "zh": "获得 "
+        },
+        {
+          "color": "§5",
+          "text": "%s Pristine ",
+          "zh": "%s 纯净"
+        },
+        {
+          "color": "§7",
+          "text": "while in the  ",
+          "zh": "，生效地点为  "
+        },
+        {
+          "color": "§c",
+          "text": "Magma Fields",
+          "zh": "岩浆原野"
+        },
+        {
+          "color": "§7",
+          "text": ".",
+          "zh": "。"
+        }
+      ],
+      "map_refs": [
+        {
+          "text": "Magma Fields",
+          "zh": "岩浆原野"
+        }
+      ]
+    },
+    {
+      "id": "dec_capture_147ff92d3011",
+      "context": "服务器物品 Lore 完整说明；Pets；[Lvl 100] Bal",
+      "raw": "§7While in the  §5Crystal Hollows§7, killing a mob reduces your §c Heat §7by §a%s§7.",
+      "text": "While in the  Crystal Hollows, killing a mob reduces your  Heat by %s.",
+      "placeholders": [
+        {
+          "token": "%s",
+          "type": "number",
+          "example": "4",
+          "desc": "服务器实时数值或时长"
+        }
+      ],
+      "translate": true,
+      "zh": "在  水晶残核中，击杀生物使你的 炎热值降低 %s。",
+      "samples": [
+        [
+          "§7While in the  §5Crystal Hollows§7, killing",
+          "§7a mob reduces your §c Heat §7by §a4§7."
+        ]
+      ],
+      "segments": [
+        {
+          "color": "§7",
+          "text": "While in the  ",
+          "zh": "在  "
+        },
+        {
+          "color": "§5",
+          "text": "Crystal Hollows",
+          "zh": "水晶残核"
+        },
+        {
+          "color": "§7",
+          "text": ", killing a mob reduces your ",
+          "zh": "中，击杀生物使你的"
+        },
+        {
+          "color": "§c",
+          "text": " Heat ",
+          "zh": " 炎热值"
+        },
+        {
+          "color": "§7",
+          "text": "by ",
+          "zh": "降低 "
+        },
+        {
+          "color": "§a",
+          "text": "%s",
+          "zh": "%s"
+        },
+        {
+          "color": "§7",
+          "text": ".",
+          "zh": "。"
+        }
+      ],
+      "map_refs": [
+        {
+          "text": "Crystal Hollows",
+          "zh": "水晶残核"
+        }
+      ]
+    },
+    {
+      "id": "dec_capture_2150d1488567",
+      "context": "服务器物品 Lore 完整说明；Pets；[Lvl 95] Mithril Golem",
+      "raw": "§7Grants §f%s Speed §7during §bMining Events§7.",
+      "text": "Grants %s Speed during Mining Events.",
+      "placeholders": [
+        {
+          "token": "%s",
+          "type": "number",
+          "example": "+95",
+          "desc": "服务器实时数值或时长"
+        }
+      ],
+      "translate": true,
+      "zh": "获得 %s 速度，在挖矿活动期间生效。",
+      "samples": [
+        [
+          "§7Grants §f+95 Speed §7during §bMining",
+          "§bEvents§7."
+        ]
+      ],
+      "segments": [
+        {
+          "color": "§7",
+          "text": "Grants ",
+          "zh": "获得 "
+        },
+        {
+          "color": "§f",
+          "text": "%s Speed ",
+          "zh": "%s 速度"
+        },
+        {
+          "color": "§7",
+          "text": "during ",
+          "zh": "，在"
+        },
+        {
+          "color": "§b",
+          "text": "Mining Events",
+          "zh": "挖矿活动"
+        },
+        {
+          "color": "§7",
+          "text": ".",
+          "zh": "期间生效。"
+        }
+      ]
+    },
+    {
+      "id": "dec_capture_62ecf3f57ccf",
+      "context": "服务器物品 Lore 完整说明；Pets；[Lvl 87] Squid",
+      "raw": "§7Grants §3%s☯ Fishing Wisdom§7.",
+      "text": "Grants %s☯ Fishing Wisdom.",
+      "placeholders": [
+        {
+          "token": "%s",
+          "type": "number",
+          "example": "+26.1",
+          "desc": "服务器实时数值或时长"
+        }
+      ],
+      "translate": true,
+      "zh": "获得 %s☯ 钓鱼智慧。",
+      "samples": [
+        [
+          "§7Grants §3+26.1☯ Fishing Wisdom§7."
+        ]
+      ],
+      "segments": [
+        {
+          "color": "§7",
+          "text": "Grants ",
+          "zh": "获得 "
+        },
+        {
+          "color": "§3",
+          "text": "%s☯ Fishing Wisdom",
+          "zh": "%s☯ 钓鱼智慧"
+        },
+        {
+          "color": "§7",
+          "text": ".",
+          "zh": "。"
+        }
+      ]
+    },
+    {
+      "id": "dec_capture_1a7cadb3b34e",
+      "context": "服务器物品 Lore 完整说明；Personal Vault；Suspicious Scrap",
+      "raw": "§7Found within the deepest depths of the  §bGlacite Tunnels§7. Place in the §6Fossil Excavator §7to begin excavating!",
+      "text": "Found within the deepest depths of the  Glacite Tunnels. Place in the Fossil Excavator to begin excavating!",
+      "placeholders": [],
+      "translate": true,
+      "zh": "发现于  极冰隧道的最深处。放入化石挖掘机即可开始挖掘!",
+      "samples": [
+        [
+          "§7Found within the deepest depths of",
+          "§7the  §bGlacite Tunnels§7. Place in the",
+          "§6Fossil Excavator §7to begin excavating!"
+        ]
+      ],
+      "segments": [
+        {
+          "color": "§7",
+          "text": "Found within the deepest depths of the  ",
+          "zh": "发现于  "
+        },
+        {
+          "color": "§b",
+          "text": "Glacite Tunnels",
+          "zh": "极冰隧道"
+        },
+        {
+          "color": "§7",
+          "text": ". Place in the ",
+          "zh": "的最深处。放入"
+        },
+        {
+          "color": "§6",
+          "text": "Fossil Excavator ",
+          "zh": "化石挖掘机"
+        },
+        {
+          "color": "§7",
+          "text": "to begin excavating!",
+          "zh": "即可开始挖掘!"
+        }
+      ],
+      "map_refs": [
+        {
+          "text": "Glacite Tunnels",
+          "zh": "极冰隧道"
+        }
+      ]
+    },
+    {
+      "id": "dec_capture_8439c788c846",
+      "context": "服务器物品 Lore 完整说明；Stats & Equipment；Royal Titanium Necklace",
+      "raw": "§7Grants §6%1$s Mining Speed §7and §6%2$s Mining Fortune §7while in the  §2Dwarven Mines§7.",
+      "text": "Grants %1$s Mining Speed and %2$s Mining Fortune while in the  Dwarven Mines.",
+      "placeholders": [
+        {
+          "token": "%1$s",
+          "type": "number",
+          "example": "+50",
+          "desc": "服务器实时数值或时长"
+        },
+        {
+          "token": "%2$s",
+          "type": "number",
+          "example": "+40",
+          "desc": "服务器实时数值或时长"
+        }
+      ],
+      "translate": true,
+      "zh": "在  矮人矿山中获得 %1$s 挖掘速度和%2$s 挖掘时运。",
+      "samples": [
+        [
+          "§7Grants §6+50 Mining Speed §7and §6+40",
+          "§6Mining Fortune §7while in the ",
+          "§2Dwarven Mines§7."
+        ]
+      ],
+      "segments": [
+        {
+          "color": "§7",
+          "text": "Grants ",
+          "zh": "中获得 ",
+          "order": 2
+        },
+        {
+          "color": "§6",
+          "text": "%1$s Mining Speed ",
+          "zh": "%1$s 挖掘速度",
+          "order": 3
+        },
+        {
+          "color": "§7",
+          "text": "and ",
+          "zh": "和",
+          "order": 4
+        },
+        {
+          "color": "§6",
+          "text": "%2$s Mining Fortune ",
+          "zh": "%2$s 挖掘时运",
+          "order": 5
+        },
+        {
+          "color": "§7",
+          "text": "while in the  ",
+          "zh": "在  ",
+          "order": 0
+        },
+        {
+          "color": "§2",
+          "text": "Dwarven Mines",
+          "zh": "矮人矿山",
+          "order": 1
+        },
+        {
+          "color": "§7",
+          "text": ".",
+          "zh": "。",
+          "order": 6
+        }
+      ],
+      "map_refs": [
+        {
+          "text": "Dwarven Mines",
+          "zh": "矮人矿山"
+        }
+      ]
+    },
+    {
+      "id": "dec_capture_ee917ec15425",
+      "context": "服务器物品 Lore 完整说明；Enchant Item；Paleontologist",
+      "raw": "§7Increases chances of finding a §9Suspicious Scrap §7when mining in  §bGlacite Mineshafts §7by §a%s§7.",
+      "text": "Increases chances of finding a Suspicious Scrap when mining in  Glacite Mineshafts by %s.",
+      "placeholders": [
+        {
+          "token": "%s",
+          "type": "number",
+          "example": "2.5%",
+          "desc": "服务器实时数值或时长"
+        }
+      ],
+      "translate": true,
+      "zh": "在  极冰矿井中挖矿时，发现可疑残料的概率提高 %s。",
+      "samples": [
+        [
+          "§7Increases chances of finding a",
+          "§9Suspicious Scrap §7when mining in ",
+          "§bGlacite Mineshafts §7by §a2.5%§7."
+        ]
+      ],
+      "segments": [
+        {
+          "color": "§7",
+          "text": "Increases chances of finding a ",
+          "zh": "中挖矿时，发现",
+          "order": 2
+        },
+        {
+          "color": "§9",
+          "text": "Suspicious Scrap ",
+          "zh": "可疑残料",
+          "order": 3
+        },
+        {
+          "color": "§7",
+          "text": "when mining in  ",
+          "zh": "在  ",
+          "order": 0
+        },
+        {
+          "color": "§b",
+          "text": "Glacite Mineshafts ",
+          "zh": "极冰矿井",
+          "order": 1
+        },
+        {
+          "color": "§7",
+          "text": "by ",
+          "zh": "的概率提高 ",
+          "order": 4
+        },
+        {
+          "color": "§a",
+          "text": "%s",
+          "zh": "%s",
+          "order": 5
+        },
+        {
+          "color": "§7",
+          "text": ".",
+          "zh": "。",
+          "order": 6
+        }
+      ],
+      "map_refs": [
+        {
+          "text": "Glacite Mineshafts",
+          "zh": "极冰矿井"
+        }
+      ],
+      "item_refs": [
+        {
+          "text": "Suspicious Scrap",
+          "zh": "可疑残料"
+        }
+      ]
+    },
+    {
+      "id": "dec_capture_9f34b85d154f",
+      "context": "服务器物品 Lore 完整说明；Walter；Superboom TNT",
+      "raw": "§7Blows up cracked brick walls and crypts, which are typically found in §cDungeons §7and the  §5Crystal Hollows§7.",
+      "text": "Blows up cracked brick walls and crypts, which are typically found in Dungeons and the  Crystal Hollows.",
+      "placeholders": [],
+      "translate": true,
+      "zh": "炸开裂纹砖墙与墓穴，它们通常位于地牢和  水晶残核。",
+      "samples": [
+        [
+          "§7Blows up cracked brick walls and",
+          "§7crypts, which are typically found in",
+          "§cDungeons §7and the  §5Crystal Hollows§7."
+        ]
+      ],
+      "segments": [
+        {
+          "color": "§7",
+          "text": "Blows up cracked brick walls and crypts, which are typically found in ",
+          "zh": "炸开裂纹砖墙与墓穴，它们通常位于"
+        },
+        {
+          "color": "§c",
+          "text": "Dungeons ",
+          "zh": "地牢"
+        },
+        {
+          "color": "§7",
+          "text": "and the  ",
+          "zh": "和  "
+        },
+        {
+          "color": "§5",
+          "text": "Crystal Hollows",
+          "zh": "水晶残核"
+        },
+        {
+          "color": "§7",
+          "text": ".",
+          "zh": "。"
+        }
+      ],
+      "map_refs": [
+        {
+          "text": "Crystal Hollows",
+          "zh": "水晶残核"
+        }
+      ]
+    },
+    {
+      "id": "dec_capture_a887ccc6893c",
+      "context": "服务器物品 Lore 完整说明；Stats & Equipment；Royal Titanium Necklace",
+      "raw": "§7Earn §2%s ᠅ Mithril Powder §7from §bMining Events §7in the  §2Dwarven Mines§7.",
+      "text": "Earn %s ᠅ Mithril Powder from Mining Events in the  Dwarven Mines.",
+      "placeholders": [
+        {
+          "token": "%s",
+          "type": "number",
+          "example": "+15%",
+          "desc": "服务器实时数值或时长"
+        }
+      ],
+      "translate": true,
+      "zh": "获得 %s ᠅ 秘银粉末，来源为挖矿活动，地点为  矮人矿山。",
+      "samples": [
+        [
+          "§7Earn §2+15% ᠅ Mithril Powder §7from",
+          "§bMining Events §7in the  §2Dwarven Mines§7."
+        ]
+      ],
+      "segments": [
+        {
+          "color": "§7",
+          "text": "Earn ",
+          "zh": "获得 "
+        },
+        {
+          "color": "§2",
+          "text": "%s ᠅ Mithril Powder ",
+          "zh": "%s ᠅ 秘银粉末"
+        },
+        {
+          "color": "§7",
+          "text": "from ",
+          "zh": "，来源为"
+        },
+        {
+          "color": "§b",
+          "text": "Mining Events ",
+          "zh": "挖矿活动"
+        },
+        {
+          "color": "§7",
+          "text": "in the  ",
+          "zh": "，地点为  "
+        },
+        {
+          "color": "§2",
+          "text": "Dwarven Mines",
+          "zh": "矮人矿山"
+        },
+        {
+          "color": "§7",
+          "text": ".",
+          "zh": "。"
+        }
+      ],
+      "map_refs": [
+        {
+          "text": "Dwarven Mines",
+          "zh": "矮人矿山"
+        }
+      ],
+      "currency_refs": [
+        {
+          "text": "Mithril Powder",
+          "zh": "秘银粉末"
+        }
+      ]
+    },
+    {
+      "id": "dec_capture_2407659a7dd3",
+      "context": "服务器物品 Lore 完整说明；Golemforge；Golemheart Lantern",
+      "raw": "§8Only one deployable buff applies.",
+      "text": "Only one deployable buff applies.",
+      "placeholders": [],
+      "translate": true,
+      "zh": "同一时间只生效一种部署物增益。",
+      "samples": [
+        [
+          "§8Only one deployable buff applies."
+        ]
+      ]
+    },
+    {
+      "id": "dec_capture_805013438327",
+      "context": "服务器物品 Lore 完整说明；Personal Vault；Ascension Rope",
+      "raw": "§7Hoist yourself back from where you came.",
+      "text": "Hoist yourself back from where you came.",
+      "placeholders": [],
+      "translate": true,
+      "zh": "把你拉回出发之处。",
+      "samples": [
+        [
+          "§7Hoist yourself back from where you",
+          "§7came."
+        ]
+      ]
+    },
+    {
+      "id": "dec_capture_3d8aff283a62",
+      "context": "服务器物品 Lore 完整说明；Personal Vault；Ascension Rope",
+      "raw": "§8• §7In the  §5Crystal Hollows§7: the §aentrance §7you spawned in.",
+      "text": "• In the  Crystal Hollows: the entrance you spawned in.",
+      "placeholders": [],
+      "translate": true,
+      "zh": "• 在  水晶残核中：返回你进入时的入口。",
+      "samples": [
+        [
+          "§8• §7In the  §5Crystal Hollows§7: the",
+          "§aentrance §7you spawned in."
+        ]
+      ],
+      "segments": [
+        {
+          "color": "§8",
+          "text": "• ",
+          "zh": "• "
+        },
+        {
+          "color": "§7",
+          "text": "In the  ",
+          "zh": "在  "
+        },
+        {
+          "color": "§5",
+          "text": "Crystal Hollows",
+          "zh": "水晶残核"
+        },
+        {
+          "color": "§7",
+          "text": ": the ",
+          "zh": "中：返回你进入时的"
+        },
+        {
+          "color": "§a",
+          "text": "entrance ",
+          "zh": "入口"
+        },
+        {
+          "color": "§7",
+          "text": "you spawned in.",
+          "zh": "。"
+        }
+      ],
+      "map_refs": [
+        {
+          "text": "Crystal Hollows",
+          "zh": "水晶残核"
+        }
+      ]
+    },
+    {
+      "id": "dec_capture_3f8bd3fce0e9",
+      "context": "服务器物品 Lore 完整说明；Personal Vault；Ascension Rope",
+      "raw": "§8• §7In the  §bGlacite Tunnels §7or  §bGlacite Mineshafts§7: the  §6Dwarven Base Camp§7.",
+      "text": "• In the  Glacite Tunnels or  Glacite Mineshafts: the  Dwarven Base Camp.",
+      "placeholders": [],
+      "translate": true,
+      "zh": "• 在  极冰隧道或  极冰矿井中：返回  矮人营地。",
+      "samples": [
+        [
+          "§8• §7In the  §bGlacite Tunnels §7or ",
+          "§bGlacite Mineshafts§7: the  §6Dwarven",
+          "§6Base Camp§7."
+        ]
+      ],
+      "segments": [
+        {
+          "color": "§8",
+          "text": "• ",
+          "zh": "• "
+        },
+        {
+          "color": "§7",
+          "text": "In the  ",
+          "zh": "在  "
+        },
+        {
+          "color": "§b",
+          "text": "Glacite Tunnels ",
+          "zh": "极冰隧道"
+        },
+        {
+          "color": "§7",
+          "text": "or  ",
+          "zh": "或  "
+        },
+        {
+          "color": "§b",
+          "text": "Glacite Mineshafts",
+          "zh": "极冰矿井"
+        },
+        {
+          "color": "§7",
+          "text": ": the  ",
+          "zh": "中：返回  "
+        },
+        {
+          "color": "§6",
+          "text": "Dwarven Base Camp",
+          "zh": "矮人营地"
+        },
+        {
+          "color": "§7",
+          "text": ".",
+          "zh": "。"
+        }
+      ],
+      "map_refs": [
+        {
+          "text": "Glacite Tunnels",
+          "zh": "极冰隧道"
+        },
+        {
+          "text": "Glacite Mineshafts",
+          "zh": "极冰矿井"
+        },
+        {
+          "text": "Dwarven Base Camp",
+          "zh": "矮人营地"
+        }
+      ]
+    },
+    {
+      "id": "dec_capture_d09b64d7e7c5",
+      "context": "服务器物品 Lore 完整说明；Fast Travel；Deep Caverns - Spawn",
+      "raw": "§7An island that gets progressively deeper and contains %s layers of dangerous mobs and new resources.",
+      "text": "An island that gets progressively deeper and contains %s layers of dangerous mobs and new resources.",
+      "placeholders": [
+        {
+          "token": "%s",
+          "type": "number",
+          "example": "4",
+          "desc": "服务器实时数值或时长"
+        }
+      ],
+      "translate": true,
+      "zh": "这座岛屿层层深入，共有 %s 层，每层都有危险的生物和全新的资源。",
+      "samples": [
+        [
+          "§7An island that gets progressively",
+          "§7deeper and contains 4 layers of",
+          "§7dangerous mobs and new resources."
+        ]
+      ]
+    },
+    {
+      "id": "dec_capture_c7b4afbdeec0",
+      "context": "服务器物品 Lore 完整说明；Ender Chest (2/5)；Glacial Talisman",
+      "raw": "§7Grants §3%s☯ Mining Wisdom §7on  §cJerry's Workshop§7.",
+      "text": "Grants %s☯ Mining Wisdom on  Jerry's Workshop.",
+      "placeholders": [
+        {
+          "token": "%s",
+          "type": "number",
+          "example": "+5",
+          "desc": "服务器实时数值或时长"
+        }
+      ],
+      "translate": true,
+      "zh": "获得 %s☯ 挖掘智慧，生效地点为  Jerry 的工坊。",
+      "samples": [
+        [
+          "§7Grants §3+5☯ Mining Wisdom §7on ",
+          "§cJerry's Workshop§7."
+        ]
+      ],
+      "segments": [
+        {
+          "color": "§7",
+          "text": "Grants ",
+          "zh": "获得 "
+        },
+        {
+          "color": "§3",
+          "text": "%s☯ Mining Wisdom ",
+          "zh": "%s☯ 挖掘智慧"
+        },
+        {
+          "color": "§7",
+          "text": "on  ",
+          "zh": "，生效地点为  "
+        },
+        {
+          "color": "§c",
+          "text": "Jerry's Workshop",
+          "zh": "Jerry 的工坊"
+        },
+        {
+          "color": "§7",
+          "text": ".",
+          "zh": "。"
+        }
+      ],
+      "map_refs": [
+        {
+          "text": "Jerry's Workshop",
+          "zh": "Jerry 的工坊"
+        }
+      ]
+    },
+    {
+      "id": "dec_capture_07ba047611e5",
+      "context": "服务器物品 Lore 完整说明；Ender Chest (2/5)；Recall Potion",
+      "raw": "§7A mystical and glowing elixir imbued with special abilities from another dimension.",
+      "text": "A mystical and glowing elixir imbued with special abilities from another dimension.",
+      "placeholders": [],
+      "translate": true,
+      "zh": "一瓶神秘而闪耀的灵药，蕴含来自另一维度的特殊力量。",
+      "samples": [
+        [
+          "§7A mystical and glowing elixir imbued",
+          "§7with special abilities from another",
+          "§7dimension."
+        ]
+      ]
+    },
+    {
+      "id": "dec_capture_91ae1f8fbff5",
+      "context": "服务器物品 Lore 完整说明；Ender Chest (2/5)；Recall Potion",
+      "raw": "§7When in the  §5Crystal Hollows §7allows you to save and §dwarp §7back to a §bsaved location§7.",
+      "text": "When in the  Crystal Hollows allows you to save and warp back to a saved location.",
+      "placeholders": [],
+      "translate": true,
+      "zh": "在  水晶残核中，可以保存位置并传送回已保存的位置。",
+      "samples": [
+        [
+          "§7When in the  §5Crystal Hollows §7allows you to",
+          "§7save and §dwarp §7back to a §bsaved location§7."
+        ]
+      ],
+      "segments": [
+        {
+          "color": "§7",
+          "text": "When in the  ",
+          "zh": "在  "
+        },
+        {
+          "color": "§5",
+          "text": "Crystal Hollows ",
+          "zh": "水晶残核"
+        },
+        {
+          "color": "§7",
+          "text": "allows you to save and ",
+          "zh": "中，可以保存位置并"
+        },
+        {
+          "color": "§d",
+          "text": "warp ",
+          "zh": "传送"
+        },
+        {
+          "color": "§7",
+          "text": "back to a ",
+          "zh": "回"
+        },
+        {
+          "color": "§b",
+          "text": "saved location",
+          "zh": "已保存的位置"
+        },
+        {
+          "color": "§7",
+          "text": ".",
+          "zh": "。"
+        }
+      ],
+      "map_refs": [
+        {
+          "text": "Crystal Hollows",
+          "zh": "水晶残核"
+        }
+      ]
+    },
+    {
+      "id": "dec_capture_7fb414ee8d85",
+      "context": "服务器物品 Lore 完整说明；Heart of the Mountain；Tier 4",
+      "raw": "§7You have unlocked this tier. All perks and abilities on this tier are available for unlocking with §5Token of the Mountain§7.",
+      "text": "You have unlocked this tier. All perks and abilities on this tier are available for unlocking with Token of the Mountain.",
+      "placeholders": [],
+      "translate": true,
+      "zh": "你已解锁此层级。此层级的所有天赋和技能均可使用山心代币解锁。",
+      "samples": [
+        [
+          "§7You have unlocked this tier. All",
+          "§7perks and abilities on this tier are",
+          "§7available for unlocking with §5Token of",
+          "§5the Mountain§7."
+        ]
+      ],
+      "segments": [
+        {
+          "color": "§7",
+          "text": "You have unlocked this tier. All perks and abilities on this tier are available for unlocking with ",
+          "zh": "你已解锁此层级。此层级的所有天赋和技能均可使用"
+        },
+        {
+          "color": "§5",
+          "text": "Token of the Mountain",
+          "zh": "山心代币"
+        },
+        {
+          "color": "§7",
+          "text": ".",
+          "zh": "解锁。"
+        }
+      ],
+      "currency_refs": [
+        {
+          "text": "Token of the Mountain",
+          "zh": "山心代币"
+        }
+      ]
+    },
+    {
+      "id": "dec_capture_1744904a604b",
+      "context": "服务器物品 Lore 完整说明；(4/6) Featured Update Items；Hardened Diamond Helmet",
+      "raw": "§8Tiered Bonus: Basic Mineralworks (%1$s/%2$s)",
+      "text": "Tiered Bonus: Basic Mineralworks (%1$s/%2$s)",
+      "placeholders": [
+        {
+          "token": "%1$s",
+          "type": "number",
+          "example": "0",
+          "desc": "服务器实时数值或时长"
+        },
+        {
+          "token": "%2$s",
+          "type": "number",
+          "example": "4",
+          "desc": "服务器实时数值或时长"
+        }
+      ],
+      "translate": true,
+      "zh": "阶段加成: 基础矿物工坊 (%1$s/%2$s)",
+      "samples": [
+        [
+          "§8Tiered Bonus: Basic Mineralworks (0/4)"
+        ]
+      ]
+    }
+  ]
+}
