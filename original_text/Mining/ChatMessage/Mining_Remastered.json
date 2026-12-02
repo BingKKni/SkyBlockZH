@@ -463,37 +463,43 @@
       "text": "Talk to the Lift Operator in the  Deep Caverns to unlock these Chapters!",
       "raw": "§cTalk to the §bLift Operator §cin the §7 §6Deep Caverns §cto unlock these Chapters!",
       "translate": true,
-      "zh": "请与升降梯管理员交谈以解锁这些章节! 所在地:  深层洞穴。",
+      "zh": "请前往 ⏣ 深层洞穴与升降梯管理员交谈，解锁这些章节!",
       "segments": [
         {
           "color": "§c",
           "text": "Talk to the ",
-          "zh": "请与"
+          "zh": "请前往 ",
+          "order": 0
         },
         {
           "color": "§b",
           "text": "Lift Operator ",
-          "zh": "升降梯管理员"
+          "zh": "升降梯管理员",
+          "order": 4
         },
         {
           "color": "§c",
           "text": "in the ",
-          "zh": "交谈以解锁这些章节! 所在地: "
+          "zh": "与",
+          "order": 3
         },
         {
           "color": "§7",
           "text": " ",
-          "zh": " "
+          "zh": "⏣ ",
+          "order": 1
         },
         {
           "color": "§6",
           "text": "Deep Caverns ",
-          "zh": "深层洞穴"
+          "zh": "深层洞穴",
+          "order": 2
         },
         {
           "color": "§c",
           "text": "to unlock these Chapters!",
-          "zh": "。"
+          "zh": "交谈，解锁这些章节!",
+          "order": 5
         }
       ],
       "layout": "chat_source_alignment",
@@ -571,7 +577,7 @@
       "text": "Advent task complete! You earned %sk daily Skill Exp!",
       "raw": "§eAdvent task complete!§7 You earned %sk daily Skill Exp!",
       "translate": true,
-      "zh": "降临历任务完成! 你获得了 %s 千点每日技能经验!",
+      "zh": "降临节日历任务完成! 你获得了 %s 千点每日技能经验!",
       "placeholders": [
         {
           "token": "%s",
@@ -584,7 +590,7 @@
         {
           "color": "§e",
           "text": "Advent task complete!",
-          "zh": "降临历任务完成!"
+          "zh": "降临节日历任务完成!"
         },
         {
           "color": "§7",
@@ -618,32 +624,43 @@
       "text": "Talk to Fisherman Gerald in the Fishing Outpost to unlock these Chapters!",
       "raw": "§cTalk to §bFisherman Gerald §cin the §bFishing Outpost §cto unlock these Chapters!",
       "translate": true,
-      "zh": "请与渔夫 Gerald交谈以解锁这些章节! 所在地: 钓鱼哨站。",
+      "zh": "请前往钓鱼前哨与渔夫 Gerald 交谈，解锁这些章节!",
       "segments": [
         {
           "color": "§c",
           "text": "Talk to ",
-          "zh": "请与"
+          "zh": "请前往",
+          "order": 0
         },
         {
           "color": "§b",
           "text": "Fisherman Gerald ",
-          "zh": "渔夫 Gerald"
+          "zh": "渔夫 Gerald ",
+          "order": 3
         },
         {
           "color": "§c",
           "text": "in the ",
-          "zh": "交谈以解锁这些章节! 所在地: "
+          "zh": "与",
+          "order": 2
         },
         {
           "color": "§b",
           "text": "Fishing Outpost ",
-          "zh": "钓鱼哨站"
+          "zh": "钓鱼前哨",
+          "order": 1
         },
         {
           "color": "§c",
           "text": "to unlock these Chapters!",
-          "zh": "。"
+          "zh": "交谈，解锁这些章节!",
+          "order": 4
+        }
+      ],
+      "map_refs": [
+        {
+          "text": "Fishing Outpost",
+          "zh": "钓鱼前哨"
         }
       ],
       "layout": "chat_source_alignment"
@@ -714,7 +731,7 @@
       "text": "You must complete Golemforge Chapter %s to do this! Talk to Golemsmith Gabriel to view your Chapters.",
       "raw": "§cYou must complete §6Golemforge Chapter %s §cto do this! Talk to §6Golemsmith Gabriel §cto view your Chapters.",
       "translate": true,
-      "zh": "需要完成傀儡锻炉第 %s 章才能执行此操作! 与傀儡匠 Gabriel交谈可查看章节。",
+      "zh": "需要完成傀儡锻炉第 %s 章才能执行此操作! 与傀儡匠 Gabriel 交谈可查看章节。",
       "placeholders": [
         {
           "token": "%s",
@@ -742,7 +759,7 @@
         {
           "color": "§6",
           "text": "Golemsmith Gabriel ",
-          "zh": "傀儡匠 Gabriel"
+          "zh": "傀儡匠 Gabriel "
         },
         {
           "color": "§c",
@@ -822,12 +839,12 @@
       "text": "Maybe you can buy another from Rusty?",
       "raw": "§cMaybe you can buy another from §eRusty§c?",
       "translate": true,
-      "zh": "要不找Rusty再买一辆?",
+      "zh": "要不找 Rusty 再买一辆?",
       "segments": [
         {
           "color": "§c",
           "text": "Maybe you can buy another from ",
-          "zh": "要不找"
+          "zh": "要不找 "
         },
         {
           "color": "§e",
@@ -837,7 +854,7 @@
         {
           "color": "§c",
           "text": "?",
-          "zh": "再买一辆?"
+          "zh": " 再买一辆?"
         }
       ],
       "layout": "chat_source_alignment"

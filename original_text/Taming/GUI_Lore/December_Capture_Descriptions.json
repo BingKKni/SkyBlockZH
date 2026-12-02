@@ -131,7 +131,7 @@
         }
       ],
       "translate": true,
-      "zh": "进入此前 %1$s 未到访过的  区域时，获得 %2$s 挖掘速度和%3$s 挖掘时运，持续 %4$s。",
+      "zh": "进入此前 %1$s未到访过的  区域时，获得 %2$s 挖掘速度和 %3$s 挖掘时运，持续 %4$s。",
       "samples": [
         [
           "§7Entering an  Area you haven't",
@@ -149,7 +149,7 @@
         {
           "color": "§a",
           "text": "%1$s ",
-          "zh": "%1$s "
+          "zh": "%1$s"
         },
         {
           "color": "§7",
@@ -164,7 +164,7 @@
         {
           "color": "§7",
           "text": "and ",
-          "zh": "和"
+          "zh": "和 "
         },
         {
           "color": "§6",
@@ -438,7 +438,7 @@
         }
       ],
       "translate": true,
-      "zh": "获得 %s 挖掘时运，适用于铜矿石、铁矿石和金矿石。",
+      "zh": "挖掘铜矿石、铁矿石和金矿石时，获得 %s☘ 挖掘时运。",
       "samples": [
         [
           "§7Grants §6+14.5 Mining Fortune",
@@ -449,47 +449,56 @@
         {
           "color": "§7",
           "text": "Grants ",
-          "zh": "获得 "
+          "zh": "挖掘",
+          "order": 0
         },
         {
           "color": "§6",
           "text": "%s Mining Fortune ",
-          "zh": "%s 挖掘时运"
+          "zh": "%s☘ 挖掘时运",
+          "order": 7
         },
         {
           "color": "§7",
           "text": "towards ",
-          "zh": "，适用于"
+          "zh": "时，获得 ",
+          "order": 6
         },
         {
           "color": "§6",
           "text": "Copper",
-          "zh": "铜矿石"
+          "zh": "铜矿石",
+          "order": 1
         },
         {
           "color": "§7",
           "text": ", ",
-          "zh": "、"
+          "zh": "、",
+          "order": 2
         },
         {
           "color": "§6",
           "text": "Iron",
-          "zh": "铁矿石"
+          "zh": "铁矿石",
+          "order": 3
         },
         {
           "color": "§7",
           "text": ", and ",
-          "zh": "和"
+          "zh": "和",
+          "order": 4
         },
         {
           "color": "§6",
           "text": "Gold Ore",
-          "zh": "金矿石"
+          "zh": "金矿石",
+          "order": 5
         },
         {
           "color": "§7",
           "text": ".",
-          "zh": "。"
+          "zh": "。",
+          "order": 8
         }
       ],
       "item_refs": [
@@ -711,7 +720,7 @@
         }
       ],
       "translate": true,
-      "zh": "拾荒物品的出现频率提高 %s，生效地点为  Divan 矿场。",
+      "zh": "在 ⏣ Divan 矿场中，提高 %s 拾荒物品的出现频率。",
       "samples": [
         [
           "§cScavenged Items §7appear §a25% §7more",
@@ -722,32 +731,38 @@
         {
           "color": "§c",
           "text": "Scavenged Items ",
-          "zh": "拾荒物品"
+          "zh": "拾荒物品",
+          "order": 4
         },
         {
           "color": "§7",
           "text": "appear ",
-          "zh": "的出现频率提高 "
+          "zh": "中，提高 ",
+          "order": 2
         },
         {
           "color": "§a",
           "text": "%s ",
-          "zh": "%s"
+          "zh": "%s ",
+          "order": 3
         },
         {
           "color": "§7",
           "text": "more often while in the  ",
-          "zh": "，生效地点为  "
+          "zh": "在 ⏣ ",
+          "order": 0
         },
         {
           "color": "§2",
           "text": "Mines of Divan",
-          "zh": "Divan 矿场"
+          "zh": "Divan 矿场",
+          "order": 1
         },
         {
           "color": "§7",
           "text": ".",
-          "zh": "。"
+          "zh": "的出现频率。",
+          "order": 5
         }
       ],
       "map_refs": [
@@ -777,7 +792,7 @@
         }
       ],
       "translate": true,
-      "zh": "在  Jerry 的工坊中获得 %1$s 钓鱼速度和%2$s 宝藏概率。",
+      "zh": "在  Jerry 的工坊中获得 %1$s 钓鱼速度和 %2$s 宝藏几率。",
       "samples": [
         [
           "§7Gives §b+69 Fishing Speed §7and §6+5",
@@ -801,13 +816,13 @@
         {
           "color": "§7",
           "text": "and ",
-          "zh": "和",
+          "zh": "和 ",
           "order": 4
         },
         {
           "color": "§6",
           "text": "%2$s Treasure Chance ",
-          "zh": "%2$s 宝藏概率",
+          "zh": "%2$s 宝藏几率",
           "order": 5
         },
         {
@@ -1150,7 +1165,7 @@
         }
       ],
       "translate": true,
-      "zh": "获得 %1$s 宠物成长，来源为%2$s。",
+      "zh": "从%2$s获得 %1$s♣ 宠物成长。",
       "samples": [
         [
           "§7Grants §d+30 Pet Growth§7 from §6Mining§7."
@@ -1160,27 +1175,32 @@
         {
           "color": "§7",
           "text": "Grants ",
-          "zh": "获得 "
+          "zh": "从",
+          "order": 0
         },
         {
           "color": "§d",
           "text": "%1$s Pet Growth",
-          "zh": "%1$s 宠物成长"
+          "zh": "%1$s♣ 宠物成长",
+          "order": 3
         },
         {
           "color": "§7",
           "text": " from ",
-          "zh": "，来源为"
+          "zh": "获得 ",
+          "order": 2
         },
         {
           "color": "§6",
           "text": "%2$s",
-          "zh": "%2$s"
+          "zh": "%2$s",
+          "order": 1
         },
         {
           "color": "§7",
           "text": ".",
-          "zh": "。"
+          "zh": "。",
+          "order": 4
         }
       ]
     },
@@ -1251,6 +1271,66 @@
       "samples": [
         [
           "§6Wisdomforged"
+        ]
+      ]
+    },
+    {
+      "id": "dec_review_ghoul_combat_wisdom_zombies",
+      "context": "Ghoul 宠物 Undead Slayer 技能说明。",
+      "raw": "§7Grants §3%1$s☯ Combat Wisdom §7towards §2Zombies§7.",
+      "text": "Grants %1$s☯ Combat Wisdom towards Zombies.",
+      "placeholders": [
+        {
+          "token": "%1$s",
+          "type": "number",
+          "example": "+50",
+          "desc": "对僵尸的战斗智慧加成"
+        }
+      ],
+      "mob_refs": [
+        {
+          "text": "Zombies",
+          "zh": "僵尸"
+        }
+      ],
+      "translate": true,
+      "zh": "击杀僵尸时，获得 %1$s☯ 战斗智慧。",
+      "segments": [
+        {
+          "color": "§7",
+          "text": "Grants ",
+          "zh": "击杀",
+          "order": 0
+        },
+        {
+          "color": "§3",
+          "text": "%1$s☯ Combat Wisdom ",
+          "zh": "%1$s☯ 战斗智慧",
+          "order": 3
+        },
+        {
+          "color": "§7",
+          "text": "towards ",
+          "zh": "时，获得 ",
+          "order": 2
+        },
+        {
+          "color": "§2",
+          "text": "Zombies",
+          "zh": "僵尸",
+          "order": 1
+        },
+        {
+          "color": "§7",
+          "text": ".",
+          "zh": "。",
+          "order": 4
+        }
+      ],
+      "samples": [
+        [
+          "§7Grants §3+50☯ Combat Wisdom §7towards",
+          "§2Zombies§7."
         ]
       ]
     }

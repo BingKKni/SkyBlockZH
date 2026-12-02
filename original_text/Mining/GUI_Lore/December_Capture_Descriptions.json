@@ -11,22 +11,100 @@
       "text": "+Access to the  %s",
       "translate": true,
       "zh": "+解锁 %s",
-      "placeholders": [{"token":"%s","type":"location_name","example":"Iron Mine"}],
-      "segments": [
-        {"color":"§8","text":"+","zh":"+"},
-        {"color":"§a","text":"Access to the ","zh":"解锁"},
-        {"color":"§7","text":" ","zh":" "},
-        {"color":"§f","text":"%s","zh":"%s"}
+      "placeholders": [
+        {
+          "token": "%s",
+          "type": "location_name",
+          "example": "Iron Mine"
+        }
       ],
-      "samples": [["  §8+§aAccess to the §7 §fIron Mine"], ["  §8+§aAccess to the §7 §6Gold Mine"]]
+      "segments": [
+        {
+          "color": "§8",
+          "text": "+",
+          "zh": "+"
+        },
+        {
+          "color": "§a",
+          "text": "Access to the ",
+          "zh": "解锁"
+        },
+        {
+          "color": "§7",
+          "text": " ",
+          "zh": " "
+        },
+        {
+          "color": "§f",
+          "text": "%s",
+          "zh": "%s"
+        }
+      ],
+      "samples": [
+        [
+          "  §8+§aAccess to the §7 §fIron Mine"
+        ],
+        [
+          "  §8+§aAccess to the §7 §6Gold Mine"
+        ]
+      ]
     },
-    {"id":"capture_reforge_bonus_knowledgeable","context":"实测重铸加成标题；精确匹配，避免宽泛 Bonus 模板误吞未知文本。","raw":"§9Knowledgeable Bonus","text":"Knowledgeable Bonus","translate":true,"zh":"博识加成"},
-    {"id":"capture_reforge_bonus_tangled","context":"实测重铸加成标题；精确匹配，避免宽泛 Bonus 模板误吞未知文本。","raw":"§9Tangled Bonus","text":"Tangled Bonus","translate":true,"zh":"缠绕加成"},
-    {"id":"capture_reforge_bonus_slippery","context":"实测重铸加成标题；精确匹配，避免宽泛 Bonus 模板误吞未知文本。","raw":"§9Slippery Bonus","text":"Slippery Bonus","translate":true,"zh":"滑溜加成"},
-    {"id":"capture_reforge_bonus_polished","context":"实测重铸加成标题；精确匹配，避免宽泛 Bonus 模板误吞未知文本。","raw":"§9Polished Bonus","text":"Polished Bonus","translate":true,"zh":"抛光加成"},
-    {"id":"capture_reforge_bonus_lively","context":"实测重铸加成标题；精确匹配，避免宽泛 Bonus 模板误吞未知文本。","raw":"§9Lively Bonus","text":"Lively Bonus","translate":true,"zh":"活力加成"},
-    {"id":"capture_reforge_bonus_slimy","context":"实测重铸加成标题；精确匹配，避免宽泛 Bonus 模板误吞未知文本。","raw":"§9Slimy Bonus","text":"Slimy Bonus","translate":true,"zh":"黏滑加成"},
-    {"id":"capture_reforge_bonus_oxidizing","context":"实测重铸加成标题；精确匹配，避免宽泛 Bonus 模板误吞未知文本。","raw":"§9Oxidizing Bonus","text":"Oxidizing Bonus","translate":true,"zh":"氧化加成"},
+    {
+      "id": "capture_reforge_bonus_knowledgeable",
+      "context": "实测重铸加成标题；精确匹配，避免宽泛 Bonus 模板误吞未知文本。",
+      "raw": "§9Knowledgeable Bonus",
+      "text": "Knowledgeable Bonus",
+      "translate": true,
+      "zh": "博识加成"
+    },
+    {
+      "id": "capture_reforge_bonus_tangled",
+      "context": "实测重铸加成标题；精确匹配，避免宽泛 Bonus 模板误吞未知文本。",
+      "raw": "§9Tangled Bonus",
+      "text": "Tangled Bonus",
+      "translate": true,
+      "zh": "缠绕加成"
+    },
+    {
+      "id": "capture_reforge_bonus_slippery",
+      "context": "实测重铸加成标题；精确匹配，避免宽泛 Bonus 模板误吞未知文本。",
+      "raw": "§9Slippery Bonus",
+      "text": "Slippery Bonus",
+      "translate": true,
+      "zh": "滑溜加成"
+    },
+    {
+      "id": "capture_reforge_bonus_polished",
+      "context": "实测重铸加成标题；精确匹配，避免宽泛 Bonus 模板误吞未知文本。",
+      "raw": "§9Polished Bonus",
+      "text": "Polished Bonus",
+      "translate": true,
+      "zh": "抛光加成"
+    },
+    {
+      "id": "capture_reforge_bonus_lively",
+      "context": "实测重铸加成标题；精确匹配，避免宽泛 Bonus 模板误吞未知文本。",
+      "raw": "§9Lively Bonus",
+      "text": "Lively Bonus",
+      "translate": true,
+      "zh": "活力加成"
+    },
+    {
+      "id": "capture_reforge_bonus_slimy",
+      "context": "实测重铸加成标题；精确匹配，避免宽泛 Bonus 模板误吞未知文本。",
+      "raw": "§9Slimy Bonus",
+      "text": "Slimy Bonus",
+      "translate": true,
+      "zh": "黏滑加成"
+    },
+    {
+      "id": "capture_reforge_bonus_oxidizing",
+      "context": "实测重铸加成标题；精确匹配，避免宽泛 Bonus 模板误吞未知文本。",
+      "raw": "§9Oxidizing Bonus",
+      "text": "Oxidizing Bonus",
+      "translate": true,
+      "zh": "氧化加成"
+    },
     {
       "id": "mining_chapter_access",
       "context": "本轮实测菜单及章节奖励；数值与颜色以服务器采集为准。",
@@ -159,13 +237,12 @@
       "raw": "§fOrb Buff: Golemheart Lantern",
       "text": "Orb Buff: Golemheart Lantern",
       "translate": true,
-      "zh": "部署物增益: 傀儡之心灯笼",
+      "zh": "光球增益: 傀儡之心提灯",
       "placeholders": [],
-      "segments": [
+      "item_refs": [
         {
-          "color": "§f",
-          "text": "Orb Buff: Golemheart Lantern",
-          "zh": "部署物增益: 傀儡之心灯笼"
+          "text": "Golemheart Lantern",
+          "zh": "傀儡之心提灯"
         }
       ]
     },
@@ -410,7 +487,7 @@
       "text": "Ores you break regenerate twice as quickly.",
       "placeholders": [],
       "translate": true,
-      "zh": "矿石的再生速度提升 1 倍。",
+      "zh": "矿石被你破坏后，再生速度翻倍。",
       "samples": [
         [
           "§6Ores §7you break regenerate §atwice as",
@@ -426,12 +503,12 @@
         {
           "color": "§7",
           "text": "you break regenerate ",
-          "zh": "的再生速度"
+          "zh": "被你破坏后，再生速度"
         },
         {
           "color": "§a",
           "text": "twice as quickly",
-          "zh": "提升 1 倍"
+          "zh": "翻倍"
         },
         {
           "color": "§7",
@@ -1533,7 +1610,7 @@
       "text": "Learn how to enchant your items by talking to Elder Paige.",
       "placeholders": [],
       "translate": true,
-      "zh": "与Paige 长老 交谈，学习如何为物品附魔。",
+      "zh": "与 Paige 长老交谈，学习如何为物品附魔。",
       "samples": [
         [
           "§7Learn how to enchant your items by",
@@ -1544,12 +1621,12 @@
         {
           "color": "§7",
           "text": "Learn how to enchant your items by talking to ",
-          "zh": "与"
+          "zh": "与 "
         },
         {
           "color": "§d",
           "text": "Elder Paige",
-          "zh": "Paige 长老 "
+          "zh": "Paige 长老"
         },
         {
           "color": "§7",
@@ -1742,7 +1819,7 @@
       "text": "He's all reforges and no words. And no Coins. He only accepts Trade Tokens from the Emerald Collection.",
       "placeholders": [],
       "translate": true,
-      "zh": "他只管重铸，不说话，也不收硬币。他只收交易代币，来自绿宝石收藏品。",
+      "zh": "他只管重铸，不说话，也不收硬币。他只收来自绿宝石收藏品的交易代币。",
       "samples": [
         [
           "§7He's all reforges and no words. And",
@@ -1754,37 +1831,44 @@
         {
           "color": "§7",
           "text": "He's all reforges and no words. And no ",
-          "zh": "他只管重铸，不说话，也不收"
+          "zh": "他只管重铸，不说话，也不收",
+          "order": 0
         },
         {
           "color": "§6",
           "text": "Coins",
-          "zh": "硬币"
+          "zh": "硬币",
+          "order": 1
         },
         {
           "color": "§7",
           "text": ". He only accepts ",
-          "zh": "。他只收"
+          "zh": "。他只收来自",
+          "order": 2
         },
         {
           "color": "§a",
           "text": "Trade Tokens ",
-          "zh": "交易代币"
+          "zh": "交易代币",
+          "order": 5
         },
         {
           "color": "§7",
           "text": "from the ",
-          "zh": "，来自"
+          "zh": "的",
+          "order": 4
         },
         {
           "color": "§6",
           "text": "Emerald Collection",
-          "zh": "绿宝石收藏品"
+          "zh": "绿宝石收藏品",
+          "order": 3
         },
         {
           "color": "§7",
           "text": ".",
-          "zh": "。"
+          "zh": "。",
+          "order": 6
         }
       ],
       "item_refs": [
@@ -3011,7 +3095,7 @@
         }
       ],
       "translate": true,
-      "zh": "与猎手 Boss 战斗时，此装备所有属性提高 %s!",
+      "zh": "与猎手首领战斗时，此装备所有属性提高 %s!",
       "samples": [
         [
           "§7All stats on this piece of equipment",
@@ -3041,7 +3125,7 @@
         {
           "color": "§4",
           "text": "Slayer Boss",
-          "zh": "猎手 Boss ",
+          "zh": "猎手首领",
           "order": 1
         },
         {
@@ -3122,7 +3206,7 @@
         }
       ],
       "translate": true,
-      "zh": "获得 %s☯ 钓鱼智慧，适用于非 海洋生物渔获。",
+      "zh": "钓获非 α 海洋生物时，获得 %s☯ 钓鱼智慧。",
       "samples": [
         [
           "§7Grants §3+10☯ Fishing Wisdom §7towards",
@@ -3133,27 +3217,32 @@
         {
           "color": "§7",
           "text": "Grants ",
-          "zh": "获得 "
+          "zh": "钓获非 ",
+          "order": 0
         },
         {
           "color": "§3",
           "text": "%s☯ Fishing Wisdom ",
-          "zh": "%s☯ 钓鱼智慧"
+          "zh": "%s☯ 钓鱼智慧",
+          "order": 3
         },
         {
           "color": "§7",
           "text": "towards non ",
-          "zh": "，适用于非"
+          "zh": "时，获得 ",
+          "order": 2
         },
         {
           "color": "§3",
           "text": " Sea Creature ",
-          "zh": " 海洋生物"
+          "zh": "α 海洋生物",
+          "order": 1
         },
         {
           "color": "§7",
           "text": "catches.",
-          "zh": "渔获。"
+          "zh": "。",
+          "order": 4
         }
       ]
     },
@@ -3661,7 +3750,7 @@
         }
       ],
       "translate": true,
-      "zh": "获得 %1$s 生命值、%2$s 力量和%3$s 暴击伤害，生效地点为  绯红岛。",
+      "zh": "在 ⏣ 绯红岛上时，获得 %1$s❤ 生命值、%2$s❁ 力量和 %3$s☠ 暴击伤害。",
       "samples": [
         [
           "§7Grants §c+50 Health§7, §c+20 Strength§7,",
@@ -3673,47 +3762,56 @@
         {
           "color": "§7",
           "text": "Grants ",
-          "zh": "获得 "
+          "zh": "上时，获得 ",
+          "order": 2
         },
         {
           "color": "§c",
           "text": "%1$s Health",
-          "zh": "%1$s 生命值"
+          "zh": "%1$s❤ 生命值",
+          "order": 3
         },
         {
           "color": "§7",
           "text": ", ",
-          "zh": "、"
+          "zh": "、",
+          "order": 4
         },
         {
           "color": "§c",
           "text": "%2$s Strength",
-          "zh": "%2$s 力量"
+          "zh": "%2$s❁ 力量",
+          "order": 5
         },
         {
           "color": "§7",
           "text": ", and ",
-          "zh": "和"
+          "zh": "和 ",
+          "order": 6
         },
         {
           "color": "§9",
           "text": "%3$s Crit Damage ",
-          "zh": "%3$s 暴击伤害"
+          "zh": "%3$s☠ 暴击伤害",
+          "order": 7
         },
         {
           "color": "§7",
           "text": "while on the  ",
-          "zh": "，生效地点为  "
+          "zh": "在 ⏣ ",
+          "order": 0
         },
         {
           "color": "§c",
           "text": "Crimson Isle",
-          "zh": "绯红岛"
+          "zh": "绯红岛",
+          "order": 1
         },
         {
           "color": "§7",
           "text": ".",
-          "zh": "。"
+          "zh": "。",
+          "order": 8
         }
       ],
       "map_refs": [
@@ -3743,7 +3841,7 @@
         }
       ],
       "translate": true,
-      "zh": "获得 %1$s 宝石时运和%2$s 挖掘速度，在挖掘宝石时生效。",
+      "zh": "挖掘宝石时，获得 %1$s☘ 宝石时运和 %2$s⸕ 挖掘速度。",
       "samples": [
         [
           "§7Grants §6+10 Gemstone Fortune §7and",
@@ -3755,27 +3853,27 @@
         {
           "color": "§7",
           "text": "Grants ",
-          "zh": "获得 "
+          "zh": "挖掘宝石时，获得 "
         },
         {
           "color": "§6",
           "text": "%1$s Gemstone Fortune ",
-          "zh": "%1$s 宝石时运"
+          "zh": "%1$s☘ 宝石时运"
         },
         {
           "color": "§7",
           "text": "and ",
-          "zh": "和"
+          "zh": "和 "
         },
         {
           "color": "§6",
           "text": "%2$s Mining Speed ",
-          "zh": "%2$s 挖掘速度"
+          "zh": "%2$s⸕ 挖掘速度"
         },
         {
           "color": "§7",
           "text": "while mining Gemstones.",
-          "zh": "，在挖掘宝石时生效。"
+          "zh": "。"
         }
       ]
     },
@@ -3970,7 +4068,7 @@
         }
       ],
       "translate": true,
-      "zh": "获得 %s 纯净，生效地点为  岩浆原野。",
+      "zh": "在 ⏣ 岩浆原野中获得 %s✧ 纯净。",
       "samples": [
         [
           "§7Grants §5+3 Pristine §7while in the ",
@@ -3981,27 +4079,32 @@
         {
           "color": "§7",
           "text": "Grants ",
-          "zh": "获得 "
+          "zh": "中获得 ",
+          "order": 2
         },
         {
           "color": "§5",
           "text": "%s Pristine ",
-          "zh": "%s 纯净"
+          "zh": "%s✧ 纯净",
+          "order": 3
         },
         {
           "color": "§7",
           "text": "while in the  ",
-          "zh": "，生效地点为  "
+          "zh": "在 ⏣ ",
+          "order": 0
         },
         {
           "color": "§c",
           "text": "Magma Fields",
-          "zh": "岩浆原野"
+          "zh": "岩浆原野",
+          "order": 1
         },
         {
           "color": "§7",
           "text": ".",
-          "zh": "。"
+          "zh": "。",
+          "order": 4
         }
       ],
       "map_refs": [
@@ -4090,7 +4193,7 @@
         }
       ],
       "translate": true,
-      "zh": "获得 %s 速度，在挖矿活动期间生效。",
+      "zh": "在挖矿活动期间，获得 %s✦ 速度。",
       "samples": [
         [
           "§7Grants §f+95 Speed §7during §bMining",
@@ -4101,27 +4204,32 @@
         {
           "color": "§7",
           "text": "Grants ",
-          "zh": "获得 "
+          "zh": "在",
+          "order": 0
         },
         {
           "color": "§f",
           "text": "%s Speed ",
-          "zh": "%s 速度"
+          "zh": "%s✦ 速度",
+          "order": 3
         },
         {
           "color": "§7",
           "text": "during ",
-          "zh": "，在"
+          "zh": "期间，获得 ",
+          "order": 2
         },
         {
           "color": "§b",
           "text": "Mining Events",
-          "zh": "挖矿活动"
+          "zh": "挖矿活动",
+          "order": 1
         },
         {
           "color": "§7",
           "text": ".",
-          "zh": "期间生效。"
+          "zh": "。",
+          "order": 4
         }
       ]
     },
@@ -4232,7 +4340,7 @@
         }
       ],
       "translate": true,
-      "zh": "在  矮人矿山中获得 %1$s 挖掘速度和%2$s 挖掘时运。",
+      "zh": "在  矮人矿山中获得 %1$s 挖掘速度和 %2$s 挖掘时运。",
       "samples": [
         [
           "§7Grants §6+50 Mining Speed §7and §6+40",
@@ -4256,7 +4364,7 @@
         {
           "color": "§7",
           "text": "and ",
-          "zh": "和",
+          "zh": "和 ",
           "order": 4
         },
         {
@@ -4433,7 +4541,7 @@
         }
       ],
       "translate": true,
-      "zh": "获得 %s ᠅ 秘银粉末，来源为挖矿活动，地点为  矮人矿山。",
+      "zh": "在 ⏣ 矮人矿山的挖矿活动中获得 %s ᠅ 秘银粉末。",
       "samples": [
         [
           "§7Earn §2+15% ᠅ Mithril Powder §7from",
@@ -4444,37 +4552,44 @@
         {
           "color": "§7",
           "text": "Earn ",
-          "zh": "获得 "
+          "zh": "在 ⏣ ",
+          "order": 0
         },
         {
           "color": "§2",
           "text": "%s ᠅ Mithril Powder ",
-          "zh": "%s ᠅ 秘银粉末"
+          "zh": "%s ᠅ 秘银粉末",
+          "order": 5
         },
         {
           "color": "§7",
           "text": "from ",
-          "zh": "，来源为"
+          "zh": "的",
+          "order": 2
         },
         {
           "color": "§b",
           "text": "Mining Events ",
-          "zh": "挖矿活动"
+          "zh": "挖矿活动",
+          "order": 3
         },
         {
           "color": "§7",
           "text": "in the  ",
-          "zh": "，地点为  "
+          "zh": "中获得 ",
+          "order": 4
         },
         {
           "color": "§2",
           "text": "Dwarven Mines",
-          "zh": "矮人矿山"
+          "zh": "矮人矿山",
+          "order": 1
         },
         {
           "color": "§7",
           "text": ".",
-          "zh": "。"
+          "zh": "。",
+          "order": 6
         }
       ],
       "map_refs": [
@@ -4681,7 +4796,7 @@
         }
       ],
       "translate": true,
-      "zh": "获得 %s☯ 挖掘智慧，生效地点为  Jerry 的工坊。",
+      "zh": "在 ⏣ Jerry 的工坊中获得 %s☯ 挖掘智慧。",
       "samples": [
         [
           "§7Grants §3+5☯ Mining Wisdom §7on ",
@@ -4692,27 +4807,32 @@
         {
           "color": "§7",
           "text": "Grants ",
-          "zh": "获得 "
+          "zh": "中获得 ",
+          "order": 2
         },
         {
           "color": "§3",
           "text": "%s☯ Mining Wisdom ",
-          "zh": "%s☯ 挖掘智慧"
+          "zh": "%s☯ 挖掘智慧",
+          "order": 3
         },
         {
           "color": "§7",
           "text": "on  ",
-          "zh": "，生效地点为  "
+          "zh": "在 ⏣ ",
+          "order": 0
         },
         {
           "color": "§c",
           "text": "Jerry's Workshop",
-          "zh": "Jerry 的工坊"
+          "zh": "Jerry 的工坊",
+          "order": 1
         },
         {
           "color": "§7",
           "text": ".",
-          "zh": "。"
+          "zh": "。",
+          "order": 4
         }
       ],
       "map_refs": [
@@ -4860,6 +4980,203 @@
       "samples": [
         [
           "§8Tiered Bonus: Basic Mineralworks (0/4)"
+        ]
+      ]
+    },
+    {
+      "id": "dec_review_mining_speed_boost_desc",
+      "context": "镐/钻头 Mining Speed Boost 技能完整说明（修复第二行 20s./15s. 漏译）。",
+      "raw": "§7Grants §6+%1$s%  Mining Speed §7for §a%2$s§7.",
+      "text": "Grants +%1$s% ⸕ Mining Speed for %2$s.",
+      "placeholders": [
+        {
+          "token": "%1$s",
+          "type": "number",
+          "example": "300",
+          "desc": "挖掘速度加成百分比"
+        },
+        {
+          "token": "%2$s",
+          "type": "time",
+          "example": "20s",
+          "desc": "持续时长"
+        }
+      ],
+      "translate": true,
+      "zh": "获得 +%1$s% ⸕ 挖掘速度，持续 %2$s。",
+      "segments": [
+        {
+          "color": "§7",
+          "text": "Grants ",
+          "zh": "获得 "
+        },
+        {
+          "color": "§6",
+          "text": "+%1$s% ⸕ Mining Speed ",
+          "zh": "+%1$s% ⸕ 挖掘速度"
+        },
+        {
+          "color": "§7",
+          "text": "for ",
+          "zh": "，持续 "
+        },
+        {
+          "color": "§a",
+          "text": "%2$s",
+          "zh": "%2$s"
+        },
+        {
+          "color": "§7",
+          "text": ".",
+          "zh": "。"
+        }
+      ],
+      "samples": [
+        [
+          "§7Grants §6+300%  Mining Speed §7for",
+          "§a20s§7."
+        ],
+        [
+          "§7Grants §6+250%  Mining Speed §7for",
+          "§a15s§7."
+        ]
+      ]
+    },
+    {
+      "id": "dec_review_talk_professor_wynd_weather",
+      "context": "袖珍避雷针系列说明：前往大厅找 Wynd 教授了解岛屿天气。",
+      "raw": "§7Talk to §eProfessor Wynd §7in the §bHub §7to learn more about island §bWeather§7.",
+      "text": "Talk to Professor Wynd in the Hub to learn more about island Weather.",
+      "placeholders": [],
+      "map_refs": [
+        {
+          "text": "Hub",
+          "zh": "大厅"
+        }
+      ],
+      "translate": true,
+      "zh": "前往大厅与 Wynd 教授交谈，了解更多关于岛屿天气的内容。",
+      "segments": [
+        {
+          "color": "§7",
+          "text": "Talk to ",
+          "zh": "前往",
+          "order": 0
+        },
+        {
+          "color": "§e",
+          "text": "Professor Wynd ",
+          "zh": "Wynd 教授",
+          "order": 3
+        },
+        {
+          "color": "§7",
+          "text": "in the ",
+          "zh": "与 ",
+          "order": 2
+        },
+        {
+          "color": "§b",
+          "text": "Hub ",
+          "zh": "大厅",
+          "order": 1
+        },
+        {
+          "color": "§7",
+          "text": "to learn more about island ",
+          "zh": "交谈，了解更多关于岛屿",
+          "order": 4
+        },
+        {
+          "color": "§b",
+          "text": "Weather",
+          "zh": "天气",
+          "order": 5
+        },
+        {
+          "color": "§7",
+          "text": ".",
+          "zh": "的内容。",
+          "order": 6
+        }
+      ],
+      "samples": [
+        [
+          "§7Talk to §eProfessor Wynd §7in the §bHub §7to",
+          "§7learn more about island §bWeather§7."
+        ]
+      ]
+    },
+    {
+      "id": "dec_review_commission_mine_ore_glyph",
+      "context": "委托菜单按区域开采矿石要求（含新版 ⏣ 区域图标，兼容单行与双行折行）。",
+      "raw": "§7Mine §a%1$s §7%2$s Ore in  §b%3$s§7.",
+      "text": "Mine %1$s %2$s Ore in ⏣ %3$s.",
+      "placeholders": [
+        {
+          "token": "%1$s",
+          "type": "number",
+          "example": "250",
+          "desc": "需开采的矿石数量"
+        },
+        {
+          "token": "%2$s",
+          "type": "category_name",
+          "example": "Mithril",
+          "desc": "矿石材料名"
+        },
+        {
+          "token": "%3$s",
+          "type": "location_name",
+          "example": "Cliffside Veins",
+          "desc": "委托指定区域"
+        }
+      ],
+      "translate": true,
+      "zh": "在 ⏣ %3$s开采 %1$s 个%2$s矿石。",
+      "segments": [
+        {
+          "color": "§7",
+          "text": "Mine ",
+          "zh": "在 ⏣ ",
+          "order": 0
+        },
+        {
+          "color": "§a",
+          "text": "%1$s ",
+          "zh": "%1$s ",
+          "order": 3
+        },
+        {
+          "color": "§7",
+          "text": "%2$s Ore in ⏣ ",
+          "zh": "个%2$s矿石。",
+          "order": 4
+        },
+        {
+          "color": "§b",
+          "text": "%3$s",
+          "zh": "%3$s",
+          "order": 1
+        },
+        {
+          "color": "§7",
+          "text": ".",
+          "zh": "开采 ",
+          "order": 2
+        }
+      ],
+      "samples": [
+        [
+          "§7Mine §a250 §7Mithril Ore in  §bCliffside",
+          "§bVeins§7."
+        ],
+        [
+          "§7Mine §a10 §7Titanium Ore in  §bRoyal Mines§7."
+        ],
+        [
+          "§7Mine §a250 §7Mithril Ore in  §bLava",
+          "§bSprings§7."
         ]
       ]
     }

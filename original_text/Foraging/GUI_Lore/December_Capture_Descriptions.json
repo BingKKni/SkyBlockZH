@@ -347,7 +347,7 @@
         }
       ],
       "translate": true,
-      "zh": "获得 %s 伐木时运，生效地点为  公园。",
+      "zh": "在 ⏣ 公园中获得 %s☘ 伐木时运。",
       "samples": [
         [
           "§7Gain §6+100 Foraging Fortune §7while in  §aThe",
@@ -358,27 +358,32 @@
         {
           "color": "§7",
           "text": "Gain ",
-          "zh": "获得 "
+          "zh": "中获得 ",
+          "order": 2
         },
         {
           "color": "§6",
           "text": "%s Foraging Fortune ",
-          "zh": "%s 伐木时运"
+          "zh": "%s☘ 伐木时运",
+          "order": 3
         },
         {
           "color": "§7",
           "text": "while in  ",
-          "zh": "，生效地点为  "
+          "zh": "在 ⏣ ",
+          "order": 0
         },
         {
           "color": "§a",
           "text": "The Park",
-          "zh": "公园"
+          "zh": "公园",
+          "order": 1
         },
         {
           "color": "§7",
           "text": ".",
-          "zh": "。"
+          "zh": "。",
+          "order": 4
         }
       ],
       "map_refs": [
@@ -386,6 +391,90 @@
           "text": "The Park",
           "zh": "公园"
         }
+      ]
+    },
+    {
+      "id": "dec_review_fig_hew_sweep_glyph",
+      "context": "Fig Hew 斧横扫累加说明（含新版 ⏣ 区域图标）。",
+      "raw": "§7Gains §2%1$s Sweep §7every §a%2$s Logs §7cut on  §2Galatea§7. §8(max %3$s)",
+      "text": "Gains %1$s Sweep every %2$s Logs cut on  Galatea. (max %3$s)",
+      "placeholders": [
+        {
+          "token": "%1$s",
+          "type": "number",
+          "example": "1",
+          "desc": "每次获得的横扫值"
+        },
+        {
+          "token": "%2$s",
+          "type": "number",
+          "example": "2,000",
+          "desc": "所需砍伐的原木数量"
+        },
+        {
+          "token": "%3$s",
+          "type": "number",
+          "example": "20",
+          "desc": "横扫上限"
+        }
+      ],
+      "translate": true,
+      "zh": "在 ⏣ Galatea 每砍伐 %2$s 块原木，获得 %1$s 横扫。(上限 %3$s)",
+      "segments": [
+        {
+          "color": "§7",
+          "text": "Gains ",
+          "zh": "在 ⏣ ",
+          "order": 0
+        },
+        {
+          "color": "§2",
+          "text": "%1$s Sweep ",
+          "zh": "%1$s 横扫",
+          "order": 5
+        },
+        {
+          "color": "§7",
+          "text": "every ",
+          "zh": "每砍伐 ",
+          "order": 2
+        },
+        {
+          "color": "§a",
+          "text": "%2$s Logs ",
+          "zh": "%2$s 块原木",
+          "order": 3
+        },
+        {
+          "color": "§7",
+          "text": "cut on  ",
+          "zh": "，获得 ",
+          "order": 4
+        },
+        {
+          "color": "§2",
+          "text": "Galatea",
+          "zh": "Galatea ",
+          "order": 1
+        },
+        {
+          "color": "§7",
+          "text": ". ",
+          "zh": "。",
+          "order": 6
+        },
+        {
+          "color": "§8",
+          "text": "(max %3$s)",
+          "zh": "(上限 %3$s)",
+          "order": 7
+        }
+      ],
+      "samples": [
+        [
+          "§7Gains §21 Sweep §7every §a2,000 Logs",
+          "§7cut on  §2Galatea§7. §8(max 20)"
+        ]
       ]
     }
   ]

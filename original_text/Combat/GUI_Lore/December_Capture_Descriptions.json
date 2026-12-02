@@ -6,8 +6,8 @@
     {
       "id": "dec_capture_38f79ea4bbae",
       "context": "服务器物品 Lore 完整说明；(1/6) Featured Update Items；High Class Archfiend Helmet",
-      "raw": "§7While worn, items obtained from the following sources have a §a%1$s §7chance to be §a§lDOUBLED§7, and a §a%2$s §7chance to be §c§lDELETED§7: §8• §cDungeon Chests §8• §cD§6y§ee§as §8• §dExperimentation Table §8• §bFrozen Corpses §8• §cKuudra Chests §8• §cMob Drops",
-      "text": "While worn, items obtained from the following sources have a %1$s chance to be DOUBLED, and a %2$s chance to be DELETED: • Dungeon Chests • Dyes • Experimentation Table • Frozen Corpses • Kuudra Chests • Mob Drops",
+      "raw": "§7While worn, items obtained from the following sources have a §a%1$s §7chance to be §a§lDOUBLED§7, and a §a%2$s §7chance to be §c§lDELETED§7:",
+      "text": "While worn, items obtained from the following sources have a %1$s chance to be DOUBLED, and a %2$s chance to be DELETED:",
       "placeholders": [
         {
           "token": "%1$s",
@@ -23,19 +23,13 @@
         }
       ],
       "translate": true,
-      "zh": "穿戴时，从以下来源获得的物品有 %1$s 的概率翻倍，还有 %2$s 的概率被删除：• 地牢宝箱 • 各色染料 • 实验台 • 冰封尸体 • Kuudra 宝箱 • 生物掉落物",
+      "zh": "穿戴时，从以下来源获得的物品有 %1$s 的概率翻倍，还有 %2$s 的概率被删除:",
       "samples": [
         [
           "§7While worn, items obtained from the",
           "§7following sources have a §a50%",
           "§7chance to be §a§lDOUBLED§7, and a §a50%",
-          "§7chance to be §c§lDELETED§7:",
-          "§8• §cDungeon Chests",
-          "§8• §cD§6y§ee§as",
-          "§8• §dExperimentation Table",
-          "§8• §bFrozen Corpses",
-          "§8• §cKuudra Chests",
-          "§8• §cMob Drops"
+          "§7chance to be §c§lDELETED§7:"
         ]
       ],
       "segments": [
@@ -81,9 +75,52 @@
         },
         {
           "color": "§7",
-          "text": ": ",
-          "zh": "："
+          "text": ":",
+          "zh": ":"
+        }
+      ]
+    },
+    {
+      "id": "dec_capture_ba53d0c8d1ca",
+      "context": "服务器物品 Lore 完整说明；(5/6) Accessory Bag；Slayen't Ring",
+      "raw": "§7Dropped from the §cSven Packmaster Tier III§7 and higher.",
+      "text": "Dropped from the Sven Packmaster Tier III and higher.",
+      "placeholders": [],
+      "translate": true,
+      "zh": "由 Sven Packmaster III 阶及以上掉落。",
+      "samples": [
+        [
+          "§7Dropped from the §cSven Packmaster",
+          "§cTier III§7 and higher."
+        ]
+      ],
+      "segments": [
+        {
+          "color": "§7",
+          "text": "Dropped from the ",
+          "zh": "由 "
         },
+        {
+          "color": "§c",
+          "text": "Sven Packmaster Tier III",
+          "zh": "Sven Packmaster III 阶"
+        },
+        {
+          "color": "§7",
+          "text": " and higher.",
+          "zh": "及以上掉落。"
+        }
+      ]
+    },
+    {
+      "id": "dec_review_bullet_dungeon_chests",
+      "context": "High Class Archfiend Helmet 来源列表条目，保持逐行列表排版。",
+      "raw": "§8• §cDungeon Chests",
+      "text": "• Dungeon Chests",
+      "placeholders": [],
+      "translate": true,
+      "zh": "• 地牢宝箱",
+      "segments": [
         {
           "color": "§8",
           "text": "• ",
@@ -91,9 +128,25 @@
         },
         {
           "color": "§c",
-          "text": "Dungeon Chests ",
-          "zh": "地牢宝箱 "
-        },
+          "text": "Dungeon Chests",
+          "zh": "地牢宝箱"
+        }
+      ],
+      "samples": [
+        [
+          "§8• §cDungeon Chests"
+        ]
+      ]
+    },
+    {
+      "id": "dec_review_bullet_dyes",
+      "context": "High Class Archfiend Helmet 来源列表条目，保持逐行列表排版。",
+      "raw": "§8• §cD§6y§ee§as",
+      "text": "• Dyes",
+      "placeholders": [],
+      "translate": true,
+      "zh": "• 各色染料",
+      "segments": [
         {
           "color": "§8",
           "text": "• ",
@@ -116,9 +169,25 @@
         },
         {
           "color": "§a",
-          "text": "s ",
-          "zh": "料 "
-        },
+          "text": "s",
+          "zh": "料"
+        }
+      ],
+      "samples": [
+        [
+          "§8• §cD§6y§ee§as"
+        ]
+      ]
+    },
+    {
+      "id": "dec_review_bullet_experimentation_table",
+      "context": "High Class Archfiend Helmet 来源列表条目，保持逐行列表排版。",
+      "raw": "§8• §dExperimentation Table",
+      "text": "• Experimentation Table",
+      "placeholders": [],
+      "translate": true,
+      "zh": "• 实验台",
+      "segments": [
         {
           "color": "§8",
           "text": "• ",
@@ -126,9 +195,25 @@
         },
         {
           "color": "§d",
-          "text": "Experimentation Table ",
-          "zh": "实验台 "
-        },
+          "text": "Experimentation Table",
+          "zh": "实验台"
+        }
+      ],
+      "samples": [
+        [
+          "§8• §dExperimentation Table"
+        ]
+      ]
+    },
+    {
+      "id": "dec_review_bullet_frozen_corpses",
+      "context": "High Class Archfiend Helmet 来源列表条目，保持逐行列表排版。",
+      "raw": "§8• §bFrozen Corpses",
+      "text": "• Frozen Corpses",
+      "placeholders": [],
+      "translate": true,
+      "zh": "• 冰封尸体",
+      "segments": [
         {
           "color": "§8",
           "text": "• ",
@@ -136,9 +221,25 @@
         },
         {
           "color": "§b",
-          "text": "Frozen Corpses ",
-          "zh": "冰封尸体 "
-        },
+          "text": "Frozen Corpses",
+          "zh": "冰封尸体"
+        }
+      ],
+      "samples": [
+        [
+          "§8• §bFrozen Corpses"
+        ]
+      ]
+    },
+    {
+      "id": "dec_review_bullet_kuudra_chests",
+      "context": "High Class Archfiend Helmet 来源列表条目，保持逐行列表排版。",
+      "raw": "§8• §cKuudra Chests",
+      "text": "• Kuudra Chests",
+      "placeholders": [],
+      "translate": true,
+      "zh": "• Kuudra 宝箱",
+      "segments": [
         {
           "color": "§8",
           "text": "• ",
@@ -146,9 +247,25 @@
         },
         {
           "color": "§c",
-          "text": "Kuudra Chests ",
-          "zh": "Kuudra 宝箱 "
-        },
+          "text": "Kuudra Chests",
+          "zh": "Kuudra 宝箱"
+        }
+      ],
+      "samples": [
+        [
+          "§8• §cKuudra Chests"
+        ]
+      ]
+    },
+    {
+      "id": "dec_review_bullet_mob_drops",
+      "context": "High Class Archfiend Helmet 来源列表条目，保持逐行列表排版。",
+      "raw": "§8• §cMob Drops",
+      "text": "• Mob Drops",
+      "placeholders": [],
+      "translate": true,
+      "zh": "• 生物掉落物",
+      "segments": [
         {
           "color": "§8",
           "text": "• ",
@@ -159,38 +276,169 @@
           "text": "Mob Drops",
           "zh": "生物掉落物"
         }
+      ],
+      "samples": [
+        [
+          "§8• §cMob Drops"
+        ]
       ]
     },
     {
-      "id": "dec_capture_ba53d0c8d1ca",
-      "context": "服务器物品 Lore 完整说明；(5/6) Accessory Bag；Slayen't Ring",
-      "raw": "§7Dropped from the §cSven Packmaster Tier III§7 and higher.",
-      "text": "Dropped from the Sven Packmaster Tier III and higher.",
-      "placeholders": [],
-      "translate": true,
-      "zh": "由 Sven Packmaster III 阶及更高阶的 Boss 掉落。",
-      "samples": [
-        [
-          "§7Dropped from the §cSven Packmaster",
-          "§cTier III§7 and higher."
-        ]
+      "id": "dec_review_wolf_bonk_bloodfrenzy",
+      "context": "狼猎手武器（Edible Mace / Shaman Sword / Pooch Sword）技能说明，含新版  嗜血图标。",
+      "raw": "§7Bonk a §fWolf Slayer Boss§7, removing half of its §4 Bloodfrenzy §7and interrupting its §cHowl §7ability. Deals §c%1$s §7damage increased by §c%2$s% §7per §4 Bloodfrenzy §7stack removed.",
+      "text": "Bonk a Wolf Slayer Boss, removing half of its  Bloodfrenzy and interrupting its Howl ability. Deals %1$s damage increased by %2$s% per  Bloodfrenzy stack removed.",
+      "placeholders": [
+        {
+          "token": "%1$s",
+          "type": "number",
+          "example": "63,000",
+          "desc": "基础伤害值"
+        },
+        {
+          "token": "%2$s",
+          "type": "number",
+          "example": "10",
+          "desc": "每层移除嗜血的伤害增幅"
+        }
       ],
+      "translate": true,
+      "zh": "敲击狼猎手首领，移除其一半的  嗜血层数，并打断其嚎叫。造成 %1$s 点伤害，每移除 1 层  嗜血，伤害提高 %2$s%。",
       "segments": [
         {
           "color": "§7",
-          "text": "Dropped from the ",
-          "zh": "由 "
+          "text": "Bonk a ",
+          "zh": "敲击",
+          "order": 0
         },
         {
-          "color": "§c",
-          "text": "Sven Packmaster Tier III",
-          "zh": "Sven Packmaster III 阶"
+          "color": "§f",
+          "text": "Wolf Slayer Boss",
+          "zh": "狼猎手首领",
+          "order": 1
         },
         {
           "color": "§7",
-          "text": " and higher.",
-          "zh": "及更高阶的 Boss 掉落。"
+          "text": ", removing half of its ",
+          "zh": "，移除其一半的 ",
+          "order": 2
+        },
+        {
+          "color": "§4",
+          "text": " Bloodfrenzy ",
+          "zh": " 嗜血",
+          "order": 3
+        },
+        {
+          "color": "§7",
+          "text": "and interrupting its ",
+          "zh": "层数，并打断其",
+          "order": 4
+        },
+        {
+          "color": "§c",
+          "text": "Howl ",
+          "zh": "嚎叫",
+          "order": 5
+        },
+        {
+          "color": "§7",
+          "text": "ability. Deals ",
+          "zh": "。造成 ",
+          "order": 6
+        },
+        {
+          "color": "§c",
+          "text": "%1$s ",
+          "zh": "%1$s ",
+          "order": 7
+        },
+        {
+          "color": "§7",
+          "text": "damage increased by ",
+          "zh": "点伤害，每移除 1 层 ",
+          "order": 8
+        },
+        {
+          "color": "§c",
+          "text": "%2$s% ",
+          "zh": "%2$s%",
+          "order": 11
+        },
+        {
+          "color": "§7",
+          "text": "per ",
+          "zh": "，伤害提高 ",
+          "order": 10
+        },
+        {
+          "color": "§4",
+          "text": " Bloodfrenzy ",
+          "zh": " 嗜血",
+          "order": 9
+        },
+        {
+          "color": "§7",
+          "text": "stack removed.",
+          "zh": "。",
+          "order": 12
         }
+      ],
+      "samples": [
+        [
+          "§7Bonk a §fWolf Slayer Boss§7, removing half of its",
+          "§4 Bloodfrenzy §7and interrupting its §cHowl",
+          "§7ability. Deals §c63,000 §7damage increased by §c10%",
+          "§7per §4 Bloodfrenzy §7stack removed."
+        ]
+      ]
+    },
+    {
+      "id": "dec_review_wolf_bonk_cooldown",
+      "context": "狼猎手武器按嗜血层数计算的冷却时间行。",
+      "raw": "§8Cooldown: §a%s §8(per §4 Bloodfrenzy§8)",
+      "text": "Cooldown: %s (per  Bloodfrenzy)",
+      "placeholders": [
+        {
+          "token": "%s",
+          "type": "time",
+          "example": "2s",
+          "desc": "每层嗜血增加的冷却时间"
+        }
+      ],
+      "translate": true,
+      "zh": "冷却时间: %s (每层  嗜血)",
+      "segments": [
+        {
+          "color": "§8",
+          "text": "Cooldown: ",
+          "zh": "冷却时间: "
+        },
+        {
+          "color": "§a",
+          "text": "%s ",
+          "zh": "%s "
+        },
+        {
+          "color": "§8",
+          "text": "(per ",
+          "zh": "(每层 "
+        },
+        {
+          "color": "§4",
+          "text": " Bloodfrenzy",
+          "zh": " 嗜血"
+        },
+        {
+          "color": "§8",
+          "text": ")",
+          "zh": ")"
+        }
+      ],
+      "samples": [
+        [
+          "§8Cooldown: §a2s §8(per §4 Bloodfrenzy§8)"
+        ]
       ]
     }
   ]

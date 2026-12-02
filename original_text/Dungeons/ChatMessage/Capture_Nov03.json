@@ -245,6 +245,53 @@
       ]
     },
     {
+      "id": "live_nov03_dungeon_level_up_catacombs",
+      "map_refs": [{"text": "The Catacombs", "zh": "地下墓穴"}],
+      "context": "地牢升级横幅中 The Catacombs 专用条目，避免渲染成「地牢升级 地牢」。",
+      "text": "DUNGEON LEVEL UP The Catacombs %1$s➜%2$s",
+      "raw": "§b§lDUNGEON LEVEL UP §cThe Catacombs §8%1$s➜§3%2$s",
+      "placeholders": [
+        {
+          "token": "%1$s",
+          "type": "tier",
+          "example": "XXXI",
+          "desc": "升级前等级"
+        },
+        {
+          "token": "%2$s",
+          "type": "tier",
+          "example": "XXXII",
+          "desc": "升级后等级"
+        }
+      ],
+      "gloss": "用户拍板：Catacombs 通常译为地牢；本条为避免「地牢升级 地牢」重复，保留地下墓穴。",
+      "translate": true,
+      "zh": "地牢升级 地下墓穴 %1$s➜%2$s",
+      "layout": "chat_source_alignment",
+      "segments": [
+        {
+          "text": "DUNGEON LEVEL UP ",
+          "zh": "地牢升级 ",
+          "color": "§b§l"
+        },
+        {
+          "text": "The Catacombs ",
+          "zh": "地下墓穴 ",
+          "color": "§c"
+        },
+        {
+          "text": "%1$s➜",
+          "zh": "%1$s➜",
+          "color": "§8"
+        },
+        {
+          "text": "%2$s",
+          "zh": "%2$s",
+          "color": "§3"
+        }
+      ]
+    },
+    {
       "id": "live_nov03_2ad8a8e43f",
       "context": "本轮服务器采集；地牢、等级任务或档案界面，颜色以实测为准。",
       "text": "DUNGEON LEVEL UP %1$s %2$s➜%3$s",
