@@ -49,6 +49,7 @@ public final class ClientSettingsHarness {
 		inputMethods();
 		config();
 		packs();
+		legacyFont();
 		welcome();
 		about();
 		updates();
@@ -255,6 +256,44 @@ public final class ClientSettingsHarness {
 	private static void write(Path file) throws IOException {
 		if (file.getParent() != null) Files.createDirectories(file.getParent());
 		Files.writeString(file, file.getFileName().toString());
+	}
+
+	private static void legacyFont() throws Exception {
+		var resource = ClientSettingsHarness.class.getResource("/skyzh_legacy_font/assets/minecraft/font/include/unifont.json");
+		check("内置旧版字体清单存在", resource != null, true);
+		Path root = Path.of(resource.toURI()).getParent().getParent().getParent().getParent().getParent();
+		PackResources pack = ClientPacks.pack("skyzh/legacy_font", root);
+		try (var resources = new net.minecraft.server.packs.resources.MultiPackResourceManager(PackType.CLIENT_RESOURCES, List.of(pack))) {
+			var unifont = resources.getResource(Identifier.parse("minecraft:font/include/unifont.json")).orElseThrow();
+			JsonObject json;
+			try (var reader = unifont.openAsReader()) {
+				json = JsonParser.parseReader(reader).getAsJsonObject();
+			}
+			var providers = json.getAsJsonArray("providers");
+			check("旧版字体清单非空", providers.size() > 0, true);
+			com.mojang.blaze3d.font.GlyphProvider commaProvider = null;
+			com.mojang.blaze3d.font.GlyphProvider hyphenProvider = null;
+			for (var element : providers) {
+				var definition = net.minecraft.client.gui.font.providers.GlyphProviderDefinition.MAP_CODEC.codec()
+					.parse(com.mojang.serialization.JsonOps.INSTANCE, element).getOrThrow();
+				String hexFile = element.getAsJsonObject().get("hex_file").getAsString();
+				if (hexFile.endsWith("/03_04.zip")) {
+					commaProvider = definition.unpack().left().orElseThrow().load(resources);
+				} else if (hexFile.endsWith("/02_14.zip")) {
+					hyphenProvider = definition.unpack().left().orElseThrow().load(resources);
+				}
+			}
+			check("加载 03_04 字体提供器", commaProvider != null, true);
+			check("加载 02_14 字体提供器", hyphenProvider != null, true);
+			try (var commas = commaProvider; var hyphens = hyphenProvider) {
+				check("旧版中文逗号实际显示范围多一个空格（2px + 4px）", commas.getGlyph('\uff0c').info().getAdvance(), 6.0F);
+				check("旧版英文逗号保持原宽度", commas.getGlyph(',').info().getAdvance(), 2.0F);
+				check("旧版全角句点保持原宽度", commas.getGlyph('\uff0e').info().getAdvance(), 2.0F);
+				check("旧版半角中点保持原宽度", commas.getGlyph('\uff65').info().getAdvance(), 2.0F);
+				check("03_04 不误收全角连字符", commas.getGlyph('\uff0d'), null);
+				check("全角连字符仍由原提供器渲染", hyphens.getGlyph('\uff0d') != null, true);
+			}
+		}
 	}
 
 	private static void welcome() {
