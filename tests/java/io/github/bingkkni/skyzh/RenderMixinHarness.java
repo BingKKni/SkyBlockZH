@@ -23,6 +23,8 @@ public final class RenderMixinHarness {
 			check(loader, "net.minecraft.client.Minecraft", "io/github/bingkkni/skyzh/hook/PriorityText", "withFrame");
 			check(loader, "net.minecraft.client.gui.Font", "io/github/bingkkni/skyzh/hook/PriorityText", "mayResolve");
 			check(loader, "net.minecraft.client.gui.GuiGraphicsExtractor", "io/github/bingkkni/skyzh/hook/PriorityText", "mayResolve");
+			check(loader, "net.minecraft.client.gui.screens.Screen", "io/github/bingkkni/skyzh/hook/PriorityTooltip",
+				"captureRaw", "finish");
 			check(loader, "net.minecraft.client.renderer.blockentity.AbstractSignRenderer",
 				"io/github/bingkkni/skyzh/text/SignDisplayCache$Owner", "skyzh$displayCache");
 			check(loader, "net.minecraft.client.renderer.entity.EntityRenderer",

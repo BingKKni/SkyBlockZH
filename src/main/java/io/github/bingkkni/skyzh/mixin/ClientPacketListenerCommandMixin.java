@@ -34,7 +34,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
  * method costs the command, or costs its highlighting, and never costs a boot — and the two are
  * independent, so losing the cosmetic half leaves a command that still works.
  */
-@Mixin(ClientPacketListener.class)
+@Mixin(value = ClientPacketListener.class, priority = 2000)
 public abstract class ClientPacketListenerCommandMixin {
 	/**
 	 * Ours or the server's, decided before anything is sent.
@@ -43,6 +43,7 @@ public abstract class ClientPacketListenerCommandMixin {
 	 */
 	@Inject(method = "sendCommand", at = @At("HEAD"), cancellable = true, require = 0)
 	private void skyzh$runOwnCommand(String command, CallbackInfo info) {
+		io.github.bingkkni.skyzh.compat.ChatCompatibility.observeCommand(command);
 		if (SkyZHCommand.run(command)) {
 			info.cancel();
 		}
@@ -51,6 +52,7 @@ public abstract class ClientPacketListenerCommandMixin {
 	// ClickEvent.RunCommand bypasses sendCommand and would otherwise go straight to the server.
 	@Inject(method = "sendUnattendedCommand", at = @At("HEAD"), cancellable = true, require = 0)
 	private void skyzh$runOwnClickedCommand(String command, Screen screen, CallbackInfo info) {
+		io.github.bingkkni.skyzh.compat.ChatCompatibility.observeCommand(command);
 		if (SkyZHCommand.run(command)) {
 			info.cancel();
 		}

@@ -4,13 +4,16 @@ import io.github.bingkkni.skyzh.HypixelServer;
 import io.github.bingkkni.skyzh.HoldOriginal;
 import io.github.bingkkni.skyzh.OriginalTips;
 import io.github.bingkkni.skyzh.SkyZHConfig;
+import io.github.bingkkni.skyzh.hook.PriorityText;
 import io.github.bingkkni.skyzh.platform.ClientGui;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+import java.util.Set;
 import java.util.regex.Pattern;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
@@ -18,6 +21,8 @@ import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
+import net.minecraft.network.chat.contents.PlainTextContents;
+import net.minecraft.network.chat.contents.TranslatableContents;
 
 /**
  * Item name and lore, translated as a block rather than line by line.
@@ -52,7 +57,20 @@ public final class TooltipTranslator {
 	 */
 	private static final int MIN_WRAP_WIDTH = 96;
 
-	private record CacheKey(List<StyledText> lines, String hintKey, boolean terminalNames, boolean original,
+	/**
+	 * Custom {@link net.minecraft.network.chat.ComponentContents} (e.g. SkyBlocker's GridComponent)
+	 * may visit as empty text while carrying distinct rendered payloads; include them in cache keys.
+	 */
+	private record LineKey(StyledText text, Object customContents) {
+		static LineKey of(Component line) {
+			var contents = line.getContents();
+			Object custom = contents instanceof PlainTextContents || contents instanceof TranslatableContents
+				? null : contents;
+			return new LineKey(StyledText.of(line), custom);
+		}
+	}
+
+	private record CacheKey(List<LineKey> lines, String hintKey, boolean terminalNames, boolean original,
 		boolean skyBlockName, Font font, TranslationIndex index) {}
 
 	private static final Map<CacheKey, List<Component>> CACHE = new LinkedHashMap<>(64, 0.75f, true) {
@@ -87,6 +105,8 @@ public final class TooltipTranslator {
 
 	private static int cachedGeneration = -1;
 	private static long cachedNames;
+	private static List<Component> lastProtected;
+	private static int lastProtectedGeneration = -1;
 
 	private TooltipTranslator() {
 	}
@@ -248,6 +268,31 @@ public final class TooltipTranslator {
 		return present(font, lines, terminalNames, hintKey, HoldOriginal.active());
 	}
 
+	/** High/Force tooltip entry: translate and remember changed lines so late font hooks protect them. */
+	public static List<Component> translateAndProtect(Font font, List<Component> lines) {
+		List<Component> translated = translate(font, lines);
+		if (translated != lines && PriorityText.active()) {
+			int generation = PriorityText.outputGeneration();
+			if (translated == lastProtected && generation == lastProtectedGeneration) {
+				return translated;
+			}
+			Set<String> unchanged = new HashSet<>(lines.size() * 2);
+			for (Component source : lines) {
+				String plain = StyledText.of(source).plain().strip();
+				if (!plain.isEmpty()) unchanged.add(plain);
+			}
+			for (Component line : translated) {
+				String plain = StyledText.of(line).plain().strip();
+				if (!plain.isEmpty() && !unchanged.contains(plain)) {
+					PriorityText.remember(line, plain);
+				}
+			}
+			lastProtected = translated;
+			lastProtectedGeneration = generation;
+		}
+		return translated;
+	}
+
 	/** Layout after the runtime boundary; kept separate for original-mode regression checks. */
 	private static List<Component> present(Font font, List<Component> lines, boolean terminalNames,
 		String hintKey, boolean original) {
@@ -272,7 +317,7 @@ public final class TooltipTranslator {
 		}
 
 		// Complete style equality prevents hash collisions and colour-only updates from reusing pixels.
-		CacheKey cacheKey = new CacheKey(lines.stream().map(StyledText::of).toList(), hintKey,
+		CacheKey cacheKey = new CacheKey(lines.stream().map(LineKey::of).toList(), hintKey,
 			terminalNames, original, skyBlockName, font, index);
 
 		synchronized (CACHE) {

@@ -2,6 +2,7 @@ package io.github.bingkkni.skyzh.mixin;
 
 import io.github.bingkkni.skyzh.DisplayPriority;
 import io.github.bingkkni.skyzh.SkyZHConfig;
+import io.github.bingkkni.skyzh.hook.PriorityTooltip;
 import io.github.bingkkni.skyzh.platform.ClientTooltip;
 import io.github.bingkkni.skyzh.text.TooltipTranslator;
 import java.util.List;
@@ -20,7 +21,9 @@ public abstract class PriorityTooltipMixin {
 		at = @At("HEAD"), argsOnly = true, index = 2, require = 0
 	)
 	private List<Component> skyzh$lateTooltip(List<Component> lines) {
-		return SkyZHConfig.get().displayPriority == DisplayPriority.DEFAULT ? lines
-			: TooltipTranslator.translate(Minecraft.getInstance().font, lines);
+		DisplayPriority priority = SkyZHConfig.get().displayPriority;
+		if (priority == DisplayPriority.DEFAULT) return lines;
+		List<Component> input = priority == DisplayPriority.HIGH ? PriorityTooltip.reconcile(lines) : lines;
+		return TooltipTranslator.translateAndProtect(Minecraft.getInstance().font, input);
 	}
 }

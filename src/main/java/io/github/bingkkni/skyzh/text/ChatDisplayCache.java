@@ -1,5 +1,6 @@
 package io.github.bingkkni.skyzh.text;
 
+import io.github.bingkkni.skyzh.DisplayPriority;
 import java.util.ArrayDeque;
 import java.util.IdentityHashMap;
 import java.util.List;
@@ -20,10 +21,12 @@ public final class ChatDisplayCache {
 	private int width = -1;
 	private boolean skyBlockName;
 	private long names;
+	private DisplayPriority priority = DisplayPriority.DEFAULT;
 	private boolean displayedTranslation;
 	private boolean displayedName;
 	private long displayedNames;
 	private Object displayedCorpus;
+	private DisplayPriority displayedPriority = DisplayPriority.DEFAULT;
 	private boolean policyInvalidated;
 
 	private static final class Lines {
@@ -46,21 +49,32 @@ public final class ChatDisplayCache {
 
 	/** Effective render policy, not config-save generation: a hint/capture switch needs no rewrap. */
 	public boolean needsRefresh(boolean translated, boolean name, Object index) {
+		return needsRefresh(translated, name, index, DisplayPriority.DEFAULT);
+	}
+
+	public boolean needsRefresh(boolean translated, boolean name, Object index, DisplayPriority priority) {
 		long names = ItemNamePolicy.state();
 		boolean changed = this.policyInvalidated || this.displayedTranslation != translated
-			|| translated && (this.displayedName != name || this.displayedNames != names || this.displayedCorpus != index);
+			|| translated && (this.displayedName != name || this.displayedNames != names
+				|| this.displayedCorpus != index || this.displayedPriority != priority);
 		this.policyInvalidated = false;
 		this.displayedTranslation = translated;
 		this.displayedName = name;
 		this.displayedNames = names;
 		this.displayedCorpus = index;
+		this.displayedPriority = priority;
 		return changed;
 	}
 
 	/** Cache our translation, never a custom splitter's stateful layout/renderer registration. */
 	public Component text(GuiMessage message, Object font, int width, boolean name, Object index,
 		Supplier<Component> translate) {
-		Lines lines = entry(message, font, width, name, index);
+		return text(message, font, width, name, index, DisplayPriority.DEFAULT, translate);
+	}
+
+	public Component text(GuiMessage message, Object font, int width, boolean name, Object index,
+		DisplayPriority priority, Supplier<Component> translate) {
+		Lines lines = entry(message, font, width, name, index, priority);
 		if (lines.text == null) lines.text = StyledText.copyComponent(translate.get());
 		// Isolate nodes and mutable hover payloads from both the supplier and downstream splitters.
 		return StyledText.copyComponent(lines.text);
@@ -68,7 +82,7 @@ public final class ChatDisplayCache {
 
 	public List<FormattedCharSequence> get(GuiMessage message, Object font, int width, boolean translated,
 		boolean name, Object index, Supplier<List<FormattedCharSequence>> split) {
-		Lines lines = entry(message, font, width, name, index);
+		Lines lines = entry(message, font, width, name, index, DisplayPriority.DEFAULT);
 		List<FormattedCharSequence> cached = translated ? lines.translated : lines.original;
 		if (cached != null) return cached;
 		List<FormattedCharSequence> result = List.copyOf(split.get());
@@ -77,15 +91,17 @@ public final class ChatDisplayCache {
 		return result;
 	}
 
-	private Lines entry(GuiMessage message, Object font, int width, boolean name, Object index) {
+	private Lines entry(GuiMessage message, Object font, int width, boolean name, Object index, DisplayPriority priority) {
 		long names = ItemNamePolicy.state();
-		if (this.font != font || this.width != width || this.corpus != index || this.skyBlockName != name || this.names != names) {
+		if (this.font != font || this.width != width || this.corpus != index || this.skyBlockName != name
+			|| this.names != names || this.priority != priority) {
 			clear();
 			this.font = font;
 			this.width = width;
 			this.corpus = index;
 			this.skyBlockName = name;
 			this.names = names;
+			this.priority = priority;
 		}
 		Lines lines = this.messages.get(message);
 		if (lines == null) {

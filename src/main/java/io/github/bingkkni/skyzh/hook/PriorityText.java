@@ -32,6 +32,7 @@ public final class PriorityText {
 	private static final PrefixProbe PREFIX_PROBE = new PrefixProbe();
 	private static Object level;
 	private static int generation = -1;
+	private static int outputGeneration;
 	private static boolean resolving;
 	private static boolean inFrame, frameVerified;
 	private static boolean customSidebar;
@@ -66,7 +67,11 @@ public final class PriorityText {
 		inFrame = true;
 		frameVerified = verified;
 		try { render.run(); }
-		finally { inFrame = previousFrame; frameVerified = previousVerified; }
+		finally {
+			if (!previousFrame) PriorityTooltip.clear();
+			inFrame = previousFrame;
+			frameVerified = previousVerified;
+		}
 	}
 
 	public static boolean force() {
@@ -144,6 +149,7 @@ public final class PriorityText {
 			HUD.clear();
 			SOURCE_PREFIXES.clear();
 			OUTPUT.clear();
+			outputGeneration++;
 			tick = 0;
 			sidebarDirty = false;
 			level = currentLevel;
@@ -151,6 +157,7 @@ public final class PriorityText {
 		if (generation != SkyZHConfig.generation()) {
 			generation = SkyZHConfig.generation();
 			OUTPUT.clear();
+			outputGeneration++;
 		}
 	}
 
@@ -158,9 +165,14 @@ public final class PriorityText {
 	public static void translationsChanged() {
 		generation = SkyZHConfig.generation();
 		OUTPUT.clear();
+		outputGeneration++;
 		SOURCE_PREFIXES.clear();
 		HUD.keySet().forEach(PriorityText::indexPrefix);
 		PACKETS.keySet().forEach(PriorityText::indexPrefix);
+	}
+
+	public static int outputGeneration() {
+		return outputGeneration;
 	}
 
 	private static void advanceHud() {
@@ -183,6 +195,7 @@ public final class PriorityText {
 			HUD.clear();
 			SOURCE_PREFIXES.clear();
 			OUTPUT.clear();
+			outputGeneration++;
 			sidebarDirty = false;
 			level = minecraft.level;
 		}

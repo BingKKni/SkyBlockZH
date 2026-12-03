@@ -23,6 +23,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 /** Use one source/layout for drawing, hovering, clicking and scrolling; never replace allMessages. */
 @Mixin(value = ChatComponent.class, priority = Integer.MAX_VALUE)
 public abstract class ForceChatMixin {
+	@Shadow @Final private List<GuiMessage> allMessages;
 	@Shadow @Final @Mutable private List<GuiMessage.Line> trimmedMessages;
 	@Shadow private int chatScrollbarPos;
 	@Shadow private boolean newMessageSinceScroll;
@@ -73,8 +74,12 @@ public abstract class ForceChatMixin {
 	@Inject(method = "addMessageToQueue", at = @At("HEAD"), require = 0)
 	private void skyzh$rememberLocal(GuiMessage message, CallbackInfo info) { ForceChat.message(message); }
 
-	@Inject(method = "clearMessages", at = @At("TAIL"), require = 0)
-	private void skyzh$clearSource(boolean history, CallbackInfo info) { ForceChat.clear(); }
+	@WrapMethod(method = "clearMessages", require = 0)
+	private void skyzh$clearSource(boolean history, Operation<Void> original) {
+		original.call(history);
+		// ChatPatches may cancel clearMessages at HEAD after clearing allMessages on F3+D, or skip clearing on world switch.
+		if (this.allMessages.isEmpty() && this.trimmedMessages.isEmpty()) ForceChat.clear();
+	}
 
 	@Inject(method = "storeState", at = @At("HEAD"), require = 0)
 	private void skyzh$storeSource(CallbackInfoReturnable<ChatComponent.State> info) { ForceChat.store(); }

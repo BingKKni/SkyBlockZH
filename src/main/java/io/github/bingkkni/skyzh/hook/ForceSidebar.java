@@ -33,7 +33,9 @@ public final class ForceSidebar {
 
 	public static boolean ownsDisplay() {
 		Minecraft mc = Minecraft.getInstance();
-		return ownsDisplay(ForceChat.ownsDisplay() && mc.level != null && ClientGui.hudVisible(mc)
+		boolean enhanced = SkyZHConfig.get().displayPriority != DisplayPriority.DEFAULT
+			&& SkyZHConfig.get().enabled && HypixelServer.isSkyBlock();
+		return ownsDisplay(enhanced && mc.level != null && ClientGui.hudVisible(mc)
 			&& (ClientGui.screen(mc) == null || ClientGui.screen(mc) instanceof ChatScreen), SidebarCompatibility::hasCustomSidebar);
 	}
 

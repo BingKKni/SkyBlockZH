@@ -77,7 +77,7 @@ public abstract class ForceGraphicsMixin {
 		at = @At("HEAD"), cancellable = true, require = 0)
 	private void skyzh$forceItem(Font font, ItemStack stack, int x, int y, CallbackInfo info) {
 		if (ForceSidebar.suppressCustomDraw()) { info.cancel(); return; }
-		if (!PriorityText.active()) return;
+		if (!PriorityText.force()) return;
 		Component name = stack.get(DataComponents.CUSTOM_NAME);
 		if (name == null) name = stack.get(DataComponents.ITEM_NAME);
 		var lore = stack.get(DataComponents.LORE);

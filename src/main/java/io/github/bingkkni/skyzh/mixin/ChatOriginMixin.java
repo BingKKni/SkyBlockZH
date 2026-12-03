@@ -27,4 +27,5 @@ public abstract class ChatOriginMixin implements ChatCompatibility.Origin {
 	}
 
 	@Override public Component skyzh$serverOriginal() { return this.skyzh$serverOriginal; }
+	@Override public void skyzh$setServerOriginal(Component original) { this.skyzh$serverOriginal = original; }
 }

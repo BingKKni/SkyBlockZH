@@ -178,7 +178,7 @@ Before drawing, chat observes the effective translation policy, including the ma
 wrapped display lines are rebuilt; `allMessages` stays original and the scroll offset is retained within
 bounds. `ChatDisplayCache` caches translated components by message, font, width, corpus and name settings.
 Default chat still calls the splitter chain on each layout pass so custom per-line renderers are registered;
-the independent High view continues caching wrapped lines. Better Hypixel Chat receives a scoped visual
+the independent Force view continues caching wrapped lines. Better Hypixel Chat receives a scoped visual
 translation of the current message while filters, search, history and line parents keep the original.
 Grey duplicate counters from Compacting, Enhanced Chat and Stfu, including combined suffixes, are preserved
 separately only when the entire body matches its packet snapshot. Snapshots live beside vanilla messages;
@@ -205,13 +205,18 @@ explicit references across surfaces, refreshing existing chat and tooltips when 
   translate complete verified server sidebar rows only within its layout/draw scope. Preserve colours, icons,
   actions, visibility and layout; rebuild cached widget widths once on language/resource changes, without
   scanning draw stacks. Third-party generated or rewritten prose stays unchanged.
-- `high`: inherit the former Force text/font protection, original item-name/lore reconstruction and
-  server chat display view. Read-only public-state probes for CustomScoreboard, SkyHanni and NoammAddons
-  yield to an enabled custom sidebar (also when its API is incompatible), including temporary hiding.
+- `high`: keep the shared vanilla chat display queue and full item tooltips (preserving third-party price
+  lines, custom tooltip components and images, while recovering server item names/lore overwritten by
+  `Screen.getTooltipFromItem` return hooks), with text/font protection and bounded async chat
+  reconciliation (recovering verified game/NPC lines overwritten by auto-translation while keeping player
+  AI translations and explicit manual `[T]` clicks). Read-only public-state probes for CustomScoreboard,
+  SkyHanni and NoammAddons yield to an enabled custom sidebar (also when its API is incompatible),
+  including temporary hiding.
   Only complete known server rows are translated, retaining custom colours, icons, padding and interactions.
   Bounded sidebar sources survive another 20 ticks for cached displays. Without a custom panel, draw the
   server sidebar in the final stratum.
-- `force`: include High's protection and take over the sidebar inside `GameRenderer.extract`.
+- `force`: include High's protection, enable raw item-name/lore tooltip reconstruction and the independent
+  server chat display view, and take over the sidebar inside `GameRenderer.extract`.
   Optional `@Pseudo` wrappers mark only the three verified renderer scopes, including Noamm's separate
   background entry. Vanilla `GuiRenderState.findAppropriateNode` reads the scope counter, rejecting text,
   backgrounds, images and items before drawing the translated server sidebar. It does not mask a screen
@@ -229,14 +234,14 @@ rows, preserving its colours, layout and hiding rules without adding a vanilla p
 bypass vanilla submission, so Force also leaves this panel in place. Default enables neither global font
 translation nor draw-stack scanning for Lunar.
 
-High/Force tooltip reconstruction may hide extra mod text or tooltip images. Provenance remains restricted
+Force tooltip reconstruction may hide extra mod text or tooltip images. Provenance remains restricted
 to server packets and HUD state, with a conservative prefix filter before complete source matching.
 Replacement backgrounds follow vanilla text-background opacity. Unknown renderers, deferred work outside
 verified caller chains and direct GPU rendering are not guaranteed to be intercepted.
 
 While enabled on an identified Hypixel connection, a display history retains at most 100 messages and 128 Ki characters.
 Server system messages are snapshotted at packet dispatch; client notices and signed player messages are
-also retained without translation. High/Force temporarily borrow this view only during vanilla chat drawing,
+also retained without translation. Force temporarily borrows this view only during vanilla chat drawing,
 click hit testing and scrolling, restoring the original display queue and scroll state even on exceptions.
 It never writes `allMessages` or replays chat events. Upstream translations, counters and asynchronous
 line replacement cannot change this source; filtered server messages may reappear. Location JSON replies
@@ -249,7 +254,7 @@ font reloads invalidate layouts only.
 All modes respect the server boundary, master switch and original-text key. `PriorityText` source records
 are bounded and cleared on world/server changes, disabling the mod, changing priority or toggling custom
 sidebar ownership. Default collects bounded sidebar sources only when its adapter is installed, with no enhanced chat or Tab sources. The independent
-chat history continues bounded collection in Default so switching to High/Force retains recent messages.
+chat history continues bounded collection in Default and High so switching to Force retains recent messages.
 Original-text mode retains
 sources, so restoring translations does not require another server packet. Configuration changes clear
 translated-output protection records. Force is not a global Fabric rendering lock: completely replaced

@@ -23,6 +23,8 @@ public final class ChatCompatibilityHarness {
 	public static void main(String[] args) throws Exception {
 		TranslationHarness.installIndex(TranslationLoader.compile(TranslationHarness.readCorpus(Path.of(args[0]))));
 		counters();
+		chatPatchesAndAllinOne();
+		asyncTracker();
 		scopes();
 		cache();
 		locationReplies();
@@ -247,6 +249,209 @@ public final class ChatCompatibilityHarness {
 			Component text = source.copy().append(suffix);
 			require(ChatCompatibility.translate(text, source, true, c -> c) == text, "unknown suffix untouched");
 		}
+	}
+
+	private static Component chatPatchesWrap(Component timestamp, Component body, Component dupe) {
+		return Component.empty().append(timestamp).append(body).append(dupe);
+	}
+
+	private static Component chatPatchesTimestamp(String text, long millis) {
+		return Component.literal(text).withStyle(style -> style.withColor(ChatFormatting.LIGHT_PURPLE)
+			.withInsertion(Long.toString(millis))
+			.withHoverEvent(new HoverEvent.ShowText(Component.literal("12/03/2026")))
+			.withClickEvent(new ClickEvent.SuggestCommand("12/03/2026")));
+	}
+
+	private static Component allinOneWrap(Component inner, String uuid, String action) {
+		Style toggleStyle = Style.EMPTY.withColor(ChatFormatting.GRAY)
+			.withClickEvent(new ClickEvent.RunCommand("/translate_allinone translatechatline " + uuid + " " + action))
+			.withHoverEvent(new HoverEvent.ShowText(Component.literal("toggle-" + action)));
+		return Component.empty().append(inner).append(Component.literal(" [T]").setStyle(toggleStyle));
+	}
+
+	private static void chatPatchesAndAllinOne() {
+		ChatCompatibility.clearManualOverrides();
+		Component source = Component.literal("§e[NPC] §r§bSalesman§r§f: §rThank you for supporting the server and allowing us to maintain SkyBlock!");
+		Component banner = Component.literal("SKYBLOCK LEVEL UP").withStyle(ChatFormatting.AQUA, ChatFormatting.BOLD);
+		Component playerChat = Component.literal("§b[MVP+] Bob§f: anyone doing f7?");
+		java.util.function.ToIntFunction<Component> measure = c -> StyledText.of(c).length() * 6;
+		java.util.function.BiFunction<Component, Integer, Component> translate = (text, w) ->
+			Translator.translateChatBlock(text, w, measure);
+		String expectedSalesman = translate.apply(source, 320).getString();
+		String expectedBanner = translate.apply(banner, 320).getString();
+		require(!expectedSalesman.equals(source.getString()), "Salesman corpus fixture translates");
+		require(!expectedBanner.equals(banner.getString()), "Banner corpus fixture translates");
+
+		// 1. ChatPatches timestamp + dupe counter (default and custom formats) in DEFAULT priority.
+		Component ts = chatPatchesTimestamp("[12:34:56] ", 1764752520000L);
+		Component dupe = Component.literal(" (x2)").withStyle(ChatFormatting.YELLOW);
+		Component cpOnly = chatPatchesWrap(ts, source.copy(), dupe);
+		var cpMods = new ChatCompatibility.Decorators(false, true, false);
+		Component cpTranslated = ChatCompatibility.translate(cpOnly, source, cpMods, true, false,
+			null, java.util.List.of(), 320, measure, translate);
+		require(cpTranslated.getString().equals("[12:34:56] " + expectedSalesman + " (x2)"),
+			"ChatPatches timestamp and dupe preserved in default mode: " + cpTranslated.getString());
+		StyledText cpStyled = StyledText.of(cpTranslated);
+		require(cpStyled.styleAt(0).equals(ts.getStyle()), "ChatPatches timestamp hover/click/insertion preserved");
+		require(cpStyled.styleAt(cpStyled.length() - 1).equals(dupe.getStyle()), "ChatPatches dupe style preserved");
+
+		// Custom timestamp/counter formats work without fragile regexes, and centered banners fit the remaining width.
+		Component customTs = chatPatchesTimestamp("(12:34) | ", 1764752520000L);
+		Component customDupe = Component.literal(" [3x]").withStyle(ChatFormatting.GOLD);
+		Component cpCustom = ChatCompatibility.translate(chatPatchesWrap(customTs, banner.copy(), customDupe),
+			banner, cpMods, true, false, null, java.util.List.of(), 320, measure, translate);
+		String expectedBannerCustom = translate.apply(banner, 320 - measure.applyAsInt(customTs) - measure.applyAsInt(customDupe)).getString();
+		require(cpCustom.getString().equals("(12:34) | " + expectedBannerCustom + " [3x]")
+			&& measure.applyAsInt(cpCustom) <= 320,
+			"ChatPatches custom timestamp/counter preserved and banner stays within width: " + cpCustom.getString());
+
+		// Timestamps disabled (empty timestamp still carries epoch insertion) + dupe counter.
+		Component emptyTs = chatPatchesTimestamp("", 1764752520000L);
+		Component cpNoTs = ChatCompatibility.translate(chatPatchesWrap(emptyTs, banner.copy(), dupe),
+			banner, cpMods, true, false, null, java.util.List.of(), 320, measure, translate);
+		String expectedBannerNoTs = translate.apply(banner, 320 - measure.applyAsInt(dupe)).getString();
+		require(cpNoTs.getString().equals(expectedBannerNoTs + " (x2)"),
+			"ChatPatches disabled timestamp + dupe works: " + cpNoTs.getString());
+
+		// Drained live SYSTEM_SERVER message (server==null, allowVerifiedWithoutPacket=true) vs restored disk SYSTEM_CLIENT (false).
+		Component drained = ChatCompatibility.translate(cpOnly, null, cpMods, true, false,
+			null, java.util.List.of(), 320, measure, translate);
+		require(drained.getString().equals("[12:34:56] " + expectedSalesman + " (x2)"),
+			"ChatPatches drained SYSTEM_SERVER translates");
+		Component restoredDisk = ChatCompatibility.translate(cpOnly, null, cpMods, false, false,
+			null, java.util.List.of(), 320, measure, translate);
+		require(restoredDisk == cpOnly, "ChatPatches disk-restored SYSTEM_CLIENT stays untouched");
+
+		// Server-authored 3-sibling component without ChatPatches insertion is never stripped (even with server != null in HIGH).
+		Component fakeThree = Component.empty().append("[Prefix] ").append(banner.copy()).append(" [Suffix]");
+		Component fakeOut = ChatCompatibility.translate(fakeThree, null, cpMods, true, false,
+			null, java.util.List.of(), 320, measure, translate);
+		require(StyledText.of(fakeOut).equals(StyledText.of(fakeThree)), "non-ChatPatches 3-sibling untouched");
+		Component serverThree = Component.empty().append("").append("SKYBLOCK ").append("LEVEL UP");
+		Component serverThreeHigh = ChatCompatibility.translate(serverThree, serverThree, cpMods, true, true,
+			null, java.util.List.of(), 320, measure, translate);
+		require(serverThreeHigh.getString().equals(expectedBanner),
+			"unmodified 3-sibling server message does not duplicate 3rd sibling in HIGH: " + serverThreeHigh.getString());
+
+		// 2. AllinOne manual [T] toggle alone and nested with ChatPatches in both orders.
+		String uuid = "12345678-1234-1234-1234-123456789abc";
+		var bothMods = new ChatCompatibility.Decorators(false, true, true);
+		Component aioOnly = allinOneWrap(source.copy(), uuid, "translate");
+		Component aioTranslated = ChatCompatibility.translate(aioOnly, source, bothMods, true, false,
+			null, java.util.List.of(), 320, measure, translate);
+		require(aioTranslated.getString().equals(expectedSalesman + " [T]"), "AllinOne [T] preserved");
+		StyledText aioStyled = StyledText.of(aioTranslated);
+		require(aioStyled.styleAt(aioStyled.length() - 1).getClickEvent() instanceof ClickEvent.RunCommand(String cmd)
+			&& cmd.equals("/translate_allinone translatechatline " + uuid + " translate"), "AllinOne [T] click preserved");
+
+		// Order A: ChatPatches (prio 500) -> AllinOne (prio 1000)
+		Component nestedA = allinOneWrap(chatPatchesWrap(ts, source.copy(), dupe), uuid, "translate");
+		Component translatedA = ChatCompatibility.translate(nestedA, source, bothMods, true, false,
+			null, java.util.List.of(), 320, measure, translate);
+		require(translatedA.getString().equals("[12:34:56] " + expectedSalesman + " (x2) [T]"),
+			"AllinOne(ChatPatches) order preserved: " + translatedA.getString());
+
+		// Order B: AllinOne -> ChatPatches
+		Component nestedB = chatPatchesWrap(ts, allinOneWrap(source.copy(), uuid, "translate"), dupe);
+		Component translatedB = ChatCompatibility.translate(nestedB, source, bothMods, true, false,
+			null, java.util.List.of(), 320, measure, translate);
+		require(translatedB.getString().equals("[12:34:56] " + expectedSalesman + " [T] (x2)"),
+			"ChatPatches(AllinOne) order preserved: " + translatedB.getString());
+
+		// Re-emitted SYSTEM_CLIENT packet provenance matches wrapped message.
+		require(ChatCompatibility.matchingServer(nestedA, source, bothMods) == source,
+			"matchingServer recognizes wrapped ChatPatches + AllinOne message");
+
+		// 3. AllinOne AI-translated message (action=restore): DEFAULT respects it; HIGH recovers SkyBlock game text,
+		//    keeps player chat AI translation, keeps untranslated game text AI translation, and respects manual [T] clicks.
+		Component aiGame = allinOneWrap(Component.literal("[NPC] Salesman: AI 机翻文本"), uuid, "restore");
+		Component aiGameDefault = ChatCompatibility.translate(aiGame, source, bothMods, true, false,
+			null, java.util.List.of(), 320, measure, translate);
+		require(aiGameDefault == aiGame, "DEFAULT respects AllinOne AI translation");
+
+		Component aiGameHigh = ChatCompatibility.translate(aiGame, source, bothMods, true, true,
+			null, java.util.List.of(ts), 320, measure, translate);
+		require(aiGameHigh.getString().equals("[12:34:56] " + expectedSalesman + " [T]"),
+			"HIGH recovers SkyBlock game translation and preserves fallback timestamp: " + aiGameHigh.getString());
+
+		// Player chat AI translation is NEVER overwritten in HIGH.
+		String playerUuid = "aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee";
+		Component aiPlayer = allinOneWrap(Component.literal("[MVP+] Bob: 有人打 F7 吗？"), playerUuid, "restore");
+		Component aiPlayerHigh = ChatCompatibility.translate(aiPlayer, playerChat, bothMods, true, true,
+			null, java.util.List.of(), 320, measure, translate);
+		require(aiPlayerHigh == aiPlayer, "HIGH preserves AllinOne player chat AI translation");
+
+		// Untranslated server text (not in SkyZH corpus) keeps AllinOne AI translation in HIGH.
+		Component unknownServer = Component.literal("Some brand new untranslated Hypixel event text 999");
+		Component aiUnknown = allinOneWrap(Component.literal("某些全新的未收录事件文本 999"), playerUuid, "restore");
+		require(ChatCompatibility.translate(aiUnknown, unknownServer, bothMods, true, true,
+			null, java.util.List.of(), 320, measure, translate) == aiUnknown,
+			"HIGH never replaces AI translation with untranslated English");
+
+		// Manual [T] click overrides HIGH recovery; clicking restore removes override and arms restore refresh.
+		ChatCompatibility.observeCommand("translate_allinone translatechatline " + uuid + " translate");
+		require(ChatCompatibility.isManualAiOverride(uuid), "manual [T] translate recorded");
+		require(ChatCompatibility.translate(aiGame, source, bothMods, true, true,
+			null, java.util.List.of(ts), 320, measure, translate) == aiGame,
+			"HIGH yields to explicit manual [T] click");
+		ChatCompatibility.observeCommand("/translate_allinone translatechatline " + uuid + " restore");
+		require(!ChatCompatibility.isManualAiOverride(uuid) && ChatCompatibility.hasPendingRestore(),
+			"manual [T] restore clears override and flags refresh");
+		ChatCompatibility.tickPendingRestore(true);
+		require(!ChatCompatibility.hasPendingRestore(), "resolved restore clears pending flag");
+		ChatCompatibility.clearManualOverrides();
+	}
+
+	private static void asyncTracker() {
+		ChatCompatibility.Tracker tracker = new ChatCompatibility.Tracker();
+		String uuid = "11111111-2222-3333-4444-555555555555";
+		Component ts = chatPatchesTimestamp("[12:34:56] ", 1764752520000L);
+		Component server = Component.literal("SKYBLOCK LEVEL UP");
+		Component initialContent = allinOneWrap(chatPatchesWrap(ts, server.copy(), Component.empty()), uuid, "translate");
+		GuiMessage initial = new GuiMessage(42, initialContent, null, GuiMessageSource.SYSTEM_SERVER, null);
+		tracker.observe(initial, server);
+
+		java.util.List<GuiMessage> allMessages = new java.util.ArrayList<>();
+		allMessages.add(initial);
+		require(tracker.reconcile(allMessages, 1, null).isEmpty(), "steady list produces no refresh");
+
+		// AllinOne replaces initial with loading animation (no [T] button yet) at index 0.
+		GuiMessage animating = new GuiMessage(42, Component.literal("SKYBLOCK LEVEL UP..."), null, GuiMessageSource.SYSTEM_SERVER, null);
+		allMessages.set(0, animating);
+		var step1 = tracker.reconcile(allMessages, 1, null);
+		require(step1.size() == 1 && step1.getFirst() == animating, "tracker detects in-place animation replacement");
+		require(uuid.equals(tracker.uuidOf(animating)), "tracker carries AllinOne UUID across animation");
+		require(tracker.prefixesOf(animating).size() == 1
+			&& tracker.prefixesOf(animating).getFirst().getString().equals("[12:34:56] "),
+			"tracker carries ChatPatches timestamp across flattened animation");
+
+		// A new message arrives at index 0 while AllinOne finishes translating index 1 into final AI text.
+		GuiMessage newer = new GuiMessage(43, Component.literal("another line"), null, GuiMessageSource.SYSTEM_SERVER, null);
+		GuiMessage finalAi = new GuiMessage(42, allinOneWrap(Component.literal("AI 升级"), uuid, "restore"),
+			null, GuiMessageSource.SYSTEM_SERVER, null);
+		allMessages.set(0, finalAi);
+		allMessages.add(0, newer);
+		var step2 = tracker.reconcile(allMessages, 2, null);
+		require(step2.size() == 1 && step2.getFirst() == finalAi,
+			"tracker matches final AI replacement across shifted indices via UUID");
+		require(tracker.prefixesOf(finalAi).size() == 1, "timestamp prefix preserved to final AI line");
+
+		// Ambiguous simultaneous tick replacements without UUIDs must not cross-assign provenance.
+		tracker.clear();
+		GuiMessage m1 = new GuiMessage(99, Component.literal("A"), null, GuiMessageSource.SYSTEM_SERVER, null);
+		GuiMessage m2 = new GuiMessage(99, Component.literal("B"), null, GuiMessageSource.SYSTEM_SERVER, null);
+		tracker.observe(m1, Component.literal("A"));
+		tracker.observe(m2, Component.literal("B"));
+		allMessages.clear();
+		allMessages.add(m1);
+		allMessages.add(m2);
+		tracker.reconcile(allMessages, 2, null);
+		allMessages.clear();
+		allMessages.add(new GuiMessage(100, Component.literal("extra"), null, GuiMessageSource.SYSTEM_SERVER, null));
+		allMessages.add(new GuiMessage(99, Component.literal("A'"), null, GuiMessageSource.SYSTEM_SERVER, null));
+		allMessages.add(new GuiMessage(99, Component.literal("B'"), null, GuiMessageSource.SYSTEM_SERVER, null));
+		require(tracker.reconcile(allMessages, 3, null).isEmpty(),
+			"ambiguous shifted same-tick replacements without UUID are skipped conservatively");
 	}
 
 	private static void scopes() {

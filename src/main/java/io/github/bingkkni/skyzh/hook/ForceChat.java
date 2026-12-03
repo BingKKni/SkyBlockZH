@@ -46,7 +46,7 @@ public final class ForceChat {
 	}
 
 	private static boolean ownsDisplay(boolean verifiedSkyBlock) {
-		return SkyZHConfig.get().displayPriority != DisplayPriority.DEFAULT
+		return SkyZHConfig.get().displayPriority == DisplayPriority.FORCE
 			&& SkyZHConfig.get().enabled && verifiedSkyBlock;
 	}
 

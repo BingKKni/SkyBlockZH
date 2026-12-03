@@ -96,6 +96,7 @@ public final class PriorityHarness {
 		checkSidebarPacketRefresh();
 		checkSidebarPrefixFilter();
 		checkSidebarTakeover();
+		checkHighPriorityTooltipPreservation();
 		PriorityPerformanceChecks.run();
 		System.out.println("显示优先级检查通过 " + checked + " 项");
 	}
@@ -552,13 +553,14 @@ public final class PriorityHarness {
 			check("高档检测并保留玩家计分板", !(boolean) owns.invoke(null, true, installed) && probes[0] == 1);
 			check("高档无自定义计分板时使用原有增强面板",
 				(boolean) owns.invoke(null, true, (java.util.function.BooleanSupplier) () -> false));
-			check("高档继承原强制聊天视图", (boolean) chat.invoke(null, true));
+			check("高档共用正常聊天队列而非独立接管", !(boolean) chat.invoke(null, true));
 			SkyZHConfig.get().displayPriority = DisplayPriority.FORCE;
 			check("强制不因辅助计分板开启而让出", (boolean) owns.invoke(null, true, installed) && probes[0] == 1);
+			check("强制档启用独立聊天视图", (boolean) chat.invoke(null, true));
 			check("不满足HUD或服务器条件时不能接管", !(boolean) owns.invoke(null, false, installed));
 			check("未验证服务器不能接管聊天", !(boolean) chat.invoke(null, false));
 			HoldOriginal.setActive(true);
-			check("原文键只切语言不取消增强视图", (boolean) chat.invoke(null, true));
+			check("原文键只切语言不取消强制聊天视图", (boolean) chat.invoke(null, true));
 			HoldOriginal.setActive(false);
 			SkyZHConfig.get().enabled = false;
 			check("总开关关闭解除增强视图", !(boolean) chat.invoke(null, true));
@@ -592,6 +594,72 @@ public final class PriorityHarness {
 			throw new AssertionError("expected draw failure");
 		} catch (RuntimeException actual) { check("保留原绘制异常", actual == failure); }
 		check("异常不泄漏拦截或补画残留面板", !customDrawBlocked() && !replacement[0]);
+	}
+
+	private record MockGridContents(String group, String price) implements net.minecraft.network.chat.ComponentContents {
+		@Override
+		public com.mojang.serialization.MapCodec<? extends net.minecraft.network.chat.ComponentContents> codec() {
+			throw new UnsupportedOperationException("mock");
+		}
+	}
+
+	@SuppressWarnings("unchecked")
+	private static void checkHighPriorityTooltipPreservation() throws Exception {
+		Component itemName = Component.literal("Aspect of the End").withStyle(ChatFormatting.BLUE);
+		Component loreLine = Component.literal("RARE SWORD").withStyle(ChatFormatting.BLUE, ChatFormatting.BOLD);
+		Component gridPrice1 = net.minecraft.network.chat.MutableComponent.create(new MockGridContents("main", "1.5M"));
+		Component gridPrice2 = net.minecraft.network.chat.MutableComponent.create(new MockGridContents("main", "2.0M"));
+		Component shPrice = Component.literal("Auction Price Comparison: -5%").withStyle(ChatFormatting.GREEN);
+
+		java.util.List<Component> raw = java.util.List.of(itemName, loreLine, gridPrice1, shPrice);
+		java.util.Set<StyledText> serverLines = java.util.Set.of(StyledText.of(itemName), StyledText.of(loreLine));
+
+		var reconcile = io.github.bingkkni.skyzh.hook.PriorityTooltip.class.getDeclaredMethod(
+			"reconcileSnapshot", java.util.List.class, java.util.List.class, java.util.Set.class);
+		reconcile.setAccessible(true);
+
+		// 1. Untouched tooltip with SkyBlocker GridComponent + SkyHanni price stays untouched.
+		check("高档保留 SkyBlocker/SkyHanni 完整物价提示", reconcile.invoke(null, raw, raw, serverLines) == raw);
+
+		// 2. Mod appending an extra line at Screen.getTooltipFromItem RETURN without editing server lines keeps it.
+		java.util.List<Component> appended = java.util.List.of(itemName, loreLine, gridPrice1, shPrice, Component.literal("Extra Mod Line"));
+		check("高档保留 RETURN 阶段追加的第三方行", reconcile.invoke(null, appended, raw, serverLines) == appended);
+
+		// 3. Mod overwriting server lines at RETURN (e.g. AllinOne) recovers server lines while preserving GridComponent + SH price.
+		java.util.List<Component> overwritten = java.util.List.of(
+			Component.literal("AI 末影之剑"), Component.literal("AI 稀有剑"), gridPrice1, shPrice);
+		java.util.List<Component> recovered = (java.util.List<Component>) reconcile.invoke(null, overwritten, raw, serverLines);
+		check("高档恢复被覆盖的服务器物品原文且保留物价组件",
+			recovered == raw && recovered.get(2).getContents().equals(gridPrice1.getContents())
+				&& recovered.get(3).getString().equals(shPrice.getString()));
+
+		// 4. TooltipTranslator cache must distinguish custom ComponentContents (e.g. SkyBlocker GridComponent) even when plain text is empty.
+		var font = new net.minecraft.client.gui.Font(null) {
+			@Override public int width(net.minecraft.network.chat.FormattedText text) { return text.getString().length() * 6; }
+			@Override public int width(FormattedCharSequence text) {
+				int[] w = {0};
+				text.accept((i, s, cp) -> { w[0] += 6; return true; });
+				return w[0];
+			}
+			@Override public net.minecraft.client.StringSplitter getSplitter() {
+				return new net.minecraft.client.StringSplitter((cp, s) -> 6);
+			}
+		};
+		var present = io.github.bingkkni.skyzh.text.TooltipTranslator.class.getDeclaredMethod(
+			"present", net.minecraft.client.gui.Font.class, java.util.List.class,
+			boolean.class, String.class, boolean.class);
+		present.setAccessible(true);
+		java.util.List<Component> out1 = (java.util.List<Component>) present.invoke(null,
+			font, java.util.List.of(itemName, loreLine, gridPrice1, shPrice), false, null, false);
+		java.util.List<Component> out2 = (java.util.List<Component>) present.invoke(null,
+			font, java.util.List.of(itemName, loreLine, gridPrice2, shPrice), false, null, false);
+		check("TooltipTranslator 保留 GridComponent 自定义内容",
+			out1.stream().anyMatch(c -> c.getContents().equals(gridPrice1.getContents())));
+		check("TooltipTranslator 缓存区分不同 GridComponent 物价而不命中陈旧价格",
+			out2.stream().anyMatch(c -> c.getContents().equals(gridPrice2.getContents()))
+				&& out2.stream().noneMatch(c -> c.getContents().equals(gridPrice1.getContents())));
+		check("TooltipTranslator 保留 SkyHanni 追加物价行",
+			out1.stream().anyMatch(c -> c.getString().equals(shPrice.getString())));
 	}
 
 	private static boolean customDrawBlocked() {

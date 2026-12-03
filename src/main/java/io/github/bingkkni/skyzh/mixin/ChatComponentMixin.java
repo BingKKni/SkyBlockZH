@@ -3,20 +3,25 @@ package io.github.bingkkni.skyzh.mixin;
 import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
+import io.github.bingkkni.skyzh.DisplayPriority;
 import io.github.bingkkni.skyzh.HypixelServer;
 import io.github.bingkkni.skyzh.SkyZHConfig;
-import io.github.bingkkni.skyzh.text.ChatDisplayCache;
-import io.github.bingkkni.skyzh.text.Translator;
-import java.util.List;
 import io.github.bingkkni.skyzh.compat.ChatCompatibility;
+import io.github.bingkkni.skyzh.hook.PriorityText;
+import io.github.bingkkni.skyzh.text.ChatDisplayCache;
+import io.github.bingkkni.skyzh.text.StyledText;
+import io.github.bingkkni.skyzh.text.Translator;
+import java.util.ArrayList;
+import java.util.List;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.components.ChatComponent;
 import net.minecraft.client.multiplayer.chat.GuiMessage;
+import net.minecraft.client.multiplayer.chat.GuiMessageSource;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.FormattedCharSequence;
-import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Final;
+import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
@@ -41,10 +46,14 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public abstract class ChatComponentMixin {
 	@Unique private final ChatDisplayCache skyzh$displayCache = new ChatDisplayCache();
 	@Unique private final ChatDisplayCache skyzh$visualCache = new ChatDisplayCache();
+	@Unique private final ChatCompatibility.Tracker skyzh$tracker = new ChatCompatibility.Tracker();
+	@Shadow @Final private List<GuiMessage> allMessages;
 	@Shadow @Final private List<GuiMessage.Line> trimmedMessages;
 	@Shadow private int chatScrollbarPos;
 	@Shadow private boolean newMessageSinceScroll;
 	@Shadow private void refreshTrimmedMessages() { throw new AssertionError("Mixin shadow"); }
+	@Shadow private int getWidth() { throw new AssertionError("Mixin shadow"); }
+	@Shadow private double getScale() { throw new AssertionError("Mixin shadow"); }
 	@Shadow public abstract int getLinesPerPage();
 
 	// Better Hypixel Chat reads the original argument's visual sequence instead of splitLines'
@@ -61,14 +70,27 @@ public abstract class ChatComponentMixin {
 
 	@Unique private Component skyzh$translatedText(GuiMessage message, Font font, int width, boolean visual) {
 		ChatDisplayCache cache = visual ? this.skyzh$visualCache : this.skyzh$displayCache;
+		DisplayPriority priority = SkyZHConfig.get().displayPriority;
+		Component server = (Object) message instanceof ChatCompatibility.Origin origin
+			? origin.skyzh$serverOriginal() : null;
+		if (server != null && (priority == DisplayPriority.HIGH || ChatCompatibility.hasAllinOne())) {
+			this.skyzh$tracker.observe(message, server);
+		}
 		return cache.text(message, font, width,
-			SkyZHConfig.get().translateSkyBlockName, Translator.index(), () -> {
-				Component server = (Object) message instanceof ChatCompatibility.Origin origin
-					? origin.skyzh$serverOriginal() : null;
-				return ChatCompatibility.translate(message.content(), server, ChatCompatibility.hasCounters(),
-					text -> visual ? ChatCompatibility.translateVisual(text, font)
-						: Translator.translateChatBlock(text, font, width));
-			});
+			SkyZHConfig.get().translateSkyBlockName, Translator.index(), priority, () ->
+				ChatCompatibility.translate(
+					message.content(),
+					server,
+					ChatCompatibility.Decorators.installed(),
+					message.source() == GuiMessageSource.SYSTEM_SERVER,
+					priority == DisplayPriority.HIGH,
+					this.skyzh$tracker.uuidOf(message),
+					this.skyzh$tracker.prefixesOf(message),
+					width,
+					component -> PriorityText.originalWidth(font, component),
+					(text, bodyWidth) -> visual ? ChatCompatibility.translateVisual(text, font, bodyWidth)
+						: Translator.translateChatBlock(text, font, bodyWidth)
+				));
 	}
 
 	// Observe the effective policy at the last point before drawing: includes master switch changes
@@ -79,13 +101,62 @@ public abstract class ChatComponentMixin {
 			this.skyzh$displayCache.invalidatePolicy();
 			return;
 		}
-		if (!this.skyzh$displayCache.needsRefresh(HypixelServer.canTranslate(),
-			SkyZHConfig.get().translateSkyBlockName, Translator.index())) return;
-		int scroll = this.chatScrollbarPos;
-		boolean unread = this.newMessageSinceScroll;
-		refreshTrimmedMessages();
-		this.chatScrollbarPos = Math.min(scroll, Math.max(0, this.trimmedMessages.size() - getLinesPerPage()));
-		this.newMessageSinceScroll = unread;
+		DisplayPriority priority = SkyZHConfig.get().displayPriority;
+		boolean canTranslate = HypixelServer.canTranslate();
+		if (this.skyzh$displayCache.needsRefresh(canTranslate,
+			SkyZHConfig.get().translateSkyBlockName, Translator.index(), priority)) {
+			int scroll = this.chatScrollbarPos;
+			boolean unread = this.newMessageSinceScroll;
+			refreshTrimmedMessages();
+			this.chatScrollbarPos = Math.min(scroll, Math.max(0, this.trimmedMessages.size() - getLinesPerPage()));
+			this.newMessageSinceScroll = unread;
+			return;
+		}
+		if (!canTranslate || ChatCompatibility.usesVisualChat()) return;
+		boolean high = priority == DisplayPriority.HIGH;
+		boolean pendingRestore = ChatCompatibility.hasPendingRestore();
+		if (!high && !pendingRestore) return;
+		String restoreUuid = pendingRestore ? ChatCompatibility.pendingRestoreUuid() : null;
+		List<GuiMessage> updated = this.skyzh$tracker.reconcile(this.allMessages, this.trimmedMessages.size(), restoreUuid);
+		boolean resolvedRestore = false;
+		if (!updated.isEmpty()) {
+			Font font = Minecraft.getInstance().font;
+			int chatWidth = Math.max(1, (int) (getWidth() / Math.max(0.01, getScale())));
+			boolean protect = PriorityText.active();
+			for (GuiMessage message : updated) {
+				if (restoreUuid != null && restoreUuid.equals(ChatCompatibility.allinOneUuid(message.content()))
+					&& ChatCompatibility.isAllinOneOriginalToggle(message.content())) {
+					resolvedRestore = true;
+				}
+				if (!ChatDisplayCache.isServerMessage(message)) continue;
+				Component translated = skyzh$translatedText(message, font, chatWidth, false);
+				if (StyledText.of(translated).equals(StyledText.of(message.content()))) continue;
+				skyzh$replaceTrimmed(message, translated, font, chatWidth, protect);
+			}
+			this.chatScrollbarPos = Math.min(this.chatScrollbarPos, Math.max(0, this.trimmedMessages.size() - getLinesPerPage()));
+		}
+		if (pendingRestore) ChatCompatibility.tickPendingRestore(resolvedRestore);
+	}
+
+	@Unique private void skyzh$replaceTrimmed(GuiMessage message, Component translated, Font font, int width, boolean protect) {
+		int first = -1, last = -1;
+		for (int i = 0; i < this.trimmedMessages.size(); i++) {
+			if (this.trimmedMessages.get(i).parent() == message) {
+				if (first < 0) first = i;
+				last = i;
+			} else if (first >= 0) {
+				break;
+			}
+		}
+		if (first < 0) return;
+		List<FormattedCharSequence> split = skyzh$rebuild(message, translated).splitLines(font, width);
+		List<GuiMessage.Line> replacement = new ArrayList<>(split.size());
+		for (int i = split.size() - 1; i >= 0; i--) {
+			FormattedCharSequence line = protect ? new PriorityText.ProtectedText(split.get(i)) : split.get(i);
+			replacement.add(new GuiMessage.Line(message, line, i == split.size() - 1));
+		}
+		this.trimmedMessages.subList(first, last + 1).clear();
+		this.trimmedMessages.addAll(first, replacement);
 	}
 
 	@Inject(method = {"rescaleChat", "clearMessages"}, at = @At("HEAD"), require = 0)
@@ -95,6 +166,15 @@ public abstract class ChatComponentMixin {
 		// Vanilla also rescales on font/resource changes. Other cached layouts must follow suit;
 		// the original-text toggle intentionally never invokes this expensive invalidation path.
 		SkyZHConfig.bumpGeneration();
+	}
+
+	@WrapMethod(method = "clearMessages", require = 0)
+	private void skyzh$clearTracker(boolean history, Operation<Void> original) {
+		original.call(history);
+		if (this.allMessages.isEmpty() && this.trimmedMessages.isEmpty()) {
+			this.skyzh$tracker.clear();
+			ChatCompatibility.clearManualOverrides();
+		}
 	}
 
 	/**
@@ -126,7 +206,11 @@ public abstract class ChatComponentMixin {
 		Component translated = skyzh$translatedText(message, font, width, false);
 		// Invoke the chain on every layout pass: custom splitters register per-line renderers here.
 		// Only the throwaway split receiver changes; vanilla retains the original line parent.
-		return original.call(skyzh$rebuild(message, translated), font, width);
+		List<FormattedCharSequence> lines = original.call(skyzh$rebuild(message, translated), font, width);
+		if (PriorityText.active() && !StyledText.of(translated).equals(StyledText.of(message.content()))) {
+			return lines.stream().map(line -> (FormattedCharSequence) new PriorityText.ProtectedText(line)).toList();
+		}
+		return lines;
 	}
 
 	/** The same message with different text in it, for splitting and nothing else. */
