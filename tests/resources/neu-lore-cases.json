@@ -8765,5 +8765,61 @@
   ],
   "expected": "§7物品: §a附魔冰§7、§a附魔浮冰§7、§a附魔雪块§7、§a冰川碎片§7、§aGreen Gift§7、§a蓝冰碎片§7、§a冰块碎片§7、§a冰§7、§a浮冰§7、§a派对礼物§7、§a雪块§7、§a雪球§7、§a核桃§7、§a白色礼物§7、§a寒冬碎片§7、§c红色礼物§7、§c火山岩",
   "consumed": 5
+},
+{
+  "name": "黄金龙闪耀鳞片0.27.3新版文案与私用区图标保色",
+  "lines": [
+    "§6Shining Scales",
+    "§7Grants §c+15 Strength §7to your pet",
+    "§7for each digit in your §6Gold Collection§7.",
+    "§8(Max 100M collection)"
+  ],
+  "units": [
+    {
+      "start": 0,
+      "consumed": 1,
+      "expected": "§6闪耀鳞片"
+    },
+    {
+      "start": 1,
+      "consumed": 2,
+      "expected": "§6金锭收藏§7数量每有 1 位数，宠物的§c 力量 +15§7。"
+    },
+    {
+      "start": 3,
+      "consumed": 1,
+      "expected": "§8(最多计入 100M 收藏)"
+    }
+  ]
+},
+{
+  "name": "黄金龙闪耀鳞片不同数值与通用符号仍命中模板",
+  "lines": [
+    "§7Grants §c+7.5❁ Strength §7to your pet",
+    "§7for each digit in your §6Gold Collection§7."
+  ],
+  "consumed": 2,
+  "expected": "§6金锭收藏§7数量每有 1 位数，宠物的§c❁ 力量 +7.5§7。"
+},
+{
+  "name": "黄金龙巨龙之贪在清理重复词条后同时覆盖私用区与通用符号",
+  "lines": [
+    "§7Grants §c+0.5% Strength §7per §b5",
+    "§bMagic Find§7. §8(Max +5%)",
+    "§7Grants §c+10%❁ Strength §7per §b5✯",
+    "§bMagic Find§7. §8(Max +10%)"
+  ],
+  "units": [
+    {
+      "start": 0,
+      "consumed": 2,
+      "expected": "§7每有 §b5 魔法寻宝§7，§c 力量 +0.5%§7。§8(最多 +5%)"
+    },
+    {
+      "start": 2,
+      "consumed": 2,
+      "expected": "§7每有 §b5✯ 魔法寻宝§7，§c❁ 力量 +10%§7。§8(最多 +10%)"
+    }
+  ]
 }
 ]

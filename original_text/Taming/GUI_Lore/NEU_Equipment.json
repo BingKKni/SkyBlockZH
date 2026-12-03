@@ -1657,24 +1657,18 @@
     {
       "id": "neu_12247af057e2",
       "context": "物品 Lore 整句；GOLDEN_DRAGON;4",
-      "raw": "§7Grants §c%1$s❁ Strength §7and §b%2$s✯ Magic Find §7to your pet for each digit in your §6Gold Collection§7.",
-      "text": "Grants %1$s❁ Strength and %2$s✯ Magic Find to your pet for each digit in your Gold Collection.",
+      "raw": "§7Grants §c%1$s❁ Strength §7to your pet for each digit in your §6Gold Collection§7.",
+      "text": "Grants %1$s❁ Strength to your pet for each digit in your Gold Collection.",
       "placeholders": [
         {
           "token": "%1$s",
           "type": "number",
           "desc": "服务器显示的数值",
-          "example": "+11.1"
-        },
-        {
-          "token": "%2$s",
-          "type": "number",
-          "desc": "服务器显示的数值",
-          "example": "+2.2"
+          "example": "+15"
         }
       ],
       "translate": true,
-      "zh": "金锭收藏数量每有 1 位数，宠物的❁ 力量 %1$s与 ✯ 魔法寻宝 %2$s。",
+      "zh": "金锭收藏数量每有 1 位数，宠物的❁ 力量 %1$s。",
       "source_items": [
         "GOLDEN_DRAGON;4"
       ],
@@ -1693,18 +1687,6 @@
         },
         {
           "color": "§7",
-          "text": "and ",
-          "zh": "与 ",
-          "order": 4
-        },
-        {
-          "color": "§b",
-          "text": "%2$s✯ Magic Find ",
-          "zh": "✯ 魔法寻宝 %2$s",
-          "order": 5
-        },
-        {
-          "color": "§7",
           "text": "to your pet for each digit in your ",
           "zh": "数量每有 1 位数，",
           "order": 1
@@ -1719,15 +1701,13 @@
           "color": "§7",
           "text": ".",
           "zh": "。",
-          "order": 6
+          "order": 4
         }
       ],
-      "_review": "omit-needs-review",
       "samples": [
         [
-          "§7Grants §c+11.1 Strength §7and §b+2.2",
-          "§bMagic Find §7to your pet for each digit",
-          "§7in your §6Gold Collection§7."
+          "§7Grants §c+15 Strength §7to your pet",
+          "§7for each digit in your §6Gold Collection§7."
         ]
       ]
     },
@@ -13372,82 +13352,6 @@
         }
       ],
       "gloss": "NEU 原始宠物参数样本，非实测数值；完整对象及颜色另经父代理 Goblin Pet 在线 tooltip 核对。"
-    },
-    {
-      "id": "neu_d4327ef552b0",
-      "context": "物品 Lore 整句；GOLDEN_DRAGON;4",
-      "raw": "§7Grants §c%1$s❁ Strength §7per §b%2$s✯ Magic Find§7. §8(Max %3$s)",
-      "text": "Grants %1$s❁ Strength per %2$s✯ Magic Find. (Max %3$s)",
-      "placeholders": [
-        {
-          "token": "%1$s",
-          "type": "number",
-          "desc": "服务器显示的数值",
-          "example": "+10%"
-        },
-        {
-          "token": "%2$s",
-          "type": "number",
-          "desc": "服务器显示的数值",
-          "example": "5"
-        },
-        {
-          "token": "%3$s",
-          "type": "number",
-          "desc": "服务器显示的数值",
-          "example": "+10%"
-        }
-      ],
-      "translate": true,
-      "zh": "每有 %2$s✯ 魔法寻宝，❁ 力量 %1$s。(最多 %3$s)",
-      "source_items": [
-        "GOLDEN_DRAGON;4"
-      ],
-      "_review": "no-matching-segment:%1$s❁ Strength ",
-      "segments": [
-        {
-          "color": "§7",
-          "text": "Grants ",
-          "zh": "，",
-          "order": 2
-        },
-        {
-          "color": "§c",
-          "text": "%1$s❁ Strength ",
-          "zh": "❁ 力量 %1$s",
-          "order": 3
-        },
-        {
-          "color": "§7",
-          "text": "per ",
-          "zh": "每有 ",
-          "order": 0
-        },
-        {
-          "color": "§b",
-          "text": "%2$s✯ Magic Find",
-          "zh": "%2$s✯ 魔法寻宝",
-          "order": 1
-        },
-        {
-          "color": "§7",
-          "text": ". ",
-          "zh": "。",
-          "order": 4
-        },
-        {
-          "color": "§8",
-          "text": "(Max %3$s)",
-          "zh": "(最多 %3$s)",
-          "order": 5
-        }
-      ],
-      "samples": [
-        [
-          "§7Grants §c+10%❁ Strength §7per §b5✯",
-          "§bMagic Find§7. §8(Max +10%)"
-        ]
-      ]
     },
     {
       "id": "neu_e51417416713",
