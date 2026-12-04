@@ -3103,7 +3103,7 @@ public final class TranslationHarness {
 		check("Ubik 实机带句尾空格的台词", ubik + " ", Surface.CHAT, reward + " ");
 		check("Ubik 不带句尾空格的台词", ubik, Surface.CHAT, reward);
 		check("染料广播保留等级和玩家名", "§d§lWOW! §6[MVP§c++§6] Arsech found a §bCeleste Dye§6!", Surface.CHAT,
-			"§d§l哇！§6[MVP§c++§6] Arsech 找到了§b Celeste 染料§6！");
+			"§d§l哇! §6[MVP§c++§6] Arsech 找到了§b Celeste 染料§6！");
 		check("猪猪商店浮空字", "§d§lYEAR OF THE PIG SHOP", Surface.HOLOGRAM, "§d§l猪猪商店");
 
 		List<String> buffs = List.of(
