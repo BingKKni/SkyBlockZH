@@ -172,7 +172,12 @@
     },
     {
       "id": "neu_3bac96a94756",
-      "map_refs": [{"text": "Crystal Hollows", "zh": "水晶残核"}],
+      "map_refs": [
+        {
+          "text": "Crystal Hollows",
+          "zh": "水晶残核"
+        }
+      ],
       "context": "物品 Lore 整句；ARMADILLO;0, ARMADILLO;1, ARMADILLO;2, ARMADILLO;3, ARMADILLO;4",
       "raw": "§7While in the §5Crystal Hollows§7, this Pet breaks all blocks in its path using your held item.",
       "text": "While in the Crystal Hollows, this Pet breaks all blocks in its path using your held item.",
@@ -454,7 +459,12 @@
     },
     {
       "id": "neu_e77909cf2e76",
-      "map_refs": [{"text": "Jerry's Workshop", "zh": "Jerry 的工坊"}],
+      "map_refs": [
+        {
+          "text": "Jerry's Workshop",
+          "zh": "Jerry 的工坊"
+        }
+      ],
       "context": "物品 Lore 整句；BABY_YETI;2, BABY_YETI;3, BABY_YETI;4, BABY_YETI;5",
       "raw": "§7Increases §cCombat Stats §7and §bFishing Stats §7by §a%1$s% §7while on §cJerry's Workshop§7.",
       "text": "Increases Combat Stats and Fishing Stats by %1$s% while on Jerry's Workshop.",
@@ -610,7 +620,12 @@
     },
     {
       "id": "neu_acd0045cb094",
-      "map_refs": [{"text": "Jerry's Workshop", "zh": "Jerry 的工坊"}],
+      "map_refs": [
+        {
+          "text": "Jerry's Workshop",
+          "zh": "Jerry 的工坊"
+        }
+      ],
       "context": "物品 Lore 整句；BABY_YETI;5",
       "raw": "§7Grants §d%1$s Tracking §7while on §cJerry's Workshop§7.",
       "text": "Grants %1$s Tracking while on Jerry's Workshop.",
@@ -667,7 +682,12 @@
     },
     {
       "id": "neu_f0e0d1f9fa41",
-      "map_refs": [{"text": "Magma Fields", "zh": "岩浆原野"}],
+      "map_refs": [
+        {
+          "text": "Magma Fields",
+          "zh": "岩浆原野"
+        }
+      ],
       "context": "物品 Lore 整句；BAL;3, BAL;4",
       "raw": "§7Grants §5+%1$s✧ Pristine §7while in the §cMagma Fields§7.",
       "text": "Grants +%1$s✧ Pristine while in the Magma Fields.",
@@ -729,7 +749,12 @@
     },
     {
       "id": "neu_4e069ca07192",
-      "map_refs": [{"text": "Crystal Hollows", "zh": "水晶残核"}],
+      "map_refs": [
+        {
+          "text": "Crystal Hollows",
+          "zh": "水晶残核"
+        }
+      ],
       "context": "物品 Lore 整句；BAL;3, BAL;4",
       "raw": "§7While in the §5Crystal Hollows§7, killing mobs reduces your §c♨ Heat §7by §c%1$s§7.",
       "text": "While in the Crystal Hollows, killing mobs reduces your ♨ Heat by %1$s.",
@@ -937,41 +962,41 @@
     {
       "id": "neu_b38f35c6bed8",
       "context": "物品 Lore 整句；BLACK_CAT;5",
-      "raw": "§7Gain §c%1$s% §7more collection items from monsters!",
-      "text": "Gain %1$s% more collection items from monsters!",
+      "raw": "§7Mobs drop §a%s §7more collection items.",
+      "text": "Mobs drop %s more collection items.",
       "placeholders": [
         {
-          "token": "%1$s",
+          "token": "%s",
           "type": "number",
-          "example": "10"
+          "example": "15%",
+          "desc": "收藏品额外掉落百分比"
         }
       ],
       "translate": true,
-      "zh": "击杀怪物获得的收藏品掉落量提升 %1$s%!",
+      "zh": "生物掉落的收藏品数量提高 %s。",
       "source_items": [
         "BLACK_CAT;5"
       ],
       "segments": [
         {
-          "text": "Gain ",
-          "zh": "击杀怪物获得的收藏品掉落量提升 ",
-          "color": "§7"
+          "color": "§7",
+          "text": "Mobs drop ",
+          "zh": "生物掉落的收藏品数量提高 "
         },
         {
-          "text": "%1$s% ",
-          "zh": "%1$s%",
-          "color": "§c"
+          "color": "§a",
+          "text": "%s ",
+          "zh": "%s"
         },
         {
-          "text": "more collection items from monsters!",
-          "zh": "!",
-          "color": "§7"
+          "color": "§7",
+          "text": "more collection items.",
+          "zh": "。"
         }
       ],
       "samples": [
         [
-          "§7Gain §c10% §7more collection items from",
-          "§7monsters!"
+          "§7Mobs drop §a15% §7more collection items."
         ]
       ]
     },
@@ -1027,62 +1052,6 @@
       "samples": [
         [
           "§7Deal §a10% §7more damage to §5 Ender",
-          "§7mobs."
-        ]
-      ]
-    },
-    {
-      "id": "neu_a57cecad2cc5",
-      "context": "物品 Lore 整句；ENDER_DRAGON;4",
-      "raw": "§7Deal §a%1$s% §7more damage to §5⊙ Ender §7mobs.",
-      "text": "Deal %1$s% more damage to ⊙ Ender mobs.",
-      "placeholders": [
-        {
-          "token": "%1$s",
-          "type": "number",
-          "example": "10"
-        }
-      ],
-      "translate": true,
-      "zh": "对 ⊙ 末影生物造成的伤害提高 %1$s%。",
-      "source_items": [
-        "ENDER_DRAGON;4"
-      ],
-      "segments": [
-        {
-          "text": "Deal ",
-          "zh": "对 ",
-          "order": 0,
-          "color": "§7"
-        },
-        {
-          "text": "%1$s% ",
-          "zh": "%1$s%",
-          "order": 3,
-          "color": "§a"
-        },
-        {
-          "text": "more damage to ",
-          "zh": "生物造成的伤害提高 ",
-          "order": 2,
-          "color": "§7"
-        },
-        {
-          "text": "⊙ Ender ",
-          "zh": "⊙ 末影",
-          "order": 1,
-          "color": "§5"
-        },
-        {
-          "text": "mobs.",
-          "zh": "。",
-          "order": 4,
-          "color": "§7"
-        }
-      ],
-      "samples": [
-        [
-          "§7Deal §a10% §7more damage to §5⊙ Ender",
           "§7mobs."
         ]
       ]
@@ -1165,196 +1134,53 @@
       ]
     },
     {
-      "id": "neu_ca2e3160dcb6",
-      "context": "物品 Lore 整句；ENDER_DRAGON;4",
-      "raw": "§7Buffs the §6Aspect of the Dragons §7sword by §a%1$s §c❁ Damage §7and §a%2$s §c❁ Strength§7.",
-      "text": "Buffs the Aspect of the Dragons sword by %1$s ❁ Damage and %2$s ❁ Strength.",
-      "placeholders": [
-        {
-          "token": "%1$s",
-          "type": "number",
-          "example": "10"
-        },
-        {
-          "token": "%2$s",
-          "type": "number",
-          "example": "10"
-        }
-      ],
-      "translate": true,
-      "zh": "强化 Aspect of the Dragons 剑，使其提升 %1$s 点 ❁ 伤害与 %2$s 点 ❁ 力量。",
-      "source_items": [
-        "ENDER_DRAGON;4"
-      ],
-      "segments": [
-        {
-          "text": "Buffs the ",
-          "zh": "强化 ",
-          "color": "§7"
-        },
-        {
-          "text": "Aspect of the Dragons ",
-          "zh": "Aspect of the Dragons ",
-          "color": "§6"
-        },
-        {
-          "text": "sword by ",
-          "zh": "剑，使其提升 ",
-          "color": "§7"
-        },
-        {
-          "text": "%1$s ",
-          "zh": "%1$s 点 ",
-          "color": "§a"
-        },
-        {
-          "text": "❁ Damage ",
-          "zh": "❁ 伤害",
-          "color": "§c"
-        },
-        {
-          "text": "and ",
-          "zh": "与 ",
-          "color": "§7"
-        },
-        {
-          "text": "%2$s ",
-          "zh": "%2$s 点 ",
-          "color": "§a"
-        },
-        {
-          "text": "❁ Strength",
-          "zh": "❁ 力量",
-          "color": "§c"
-        },
-        {
-          "text": ".",
-          "zh": "。",
-          "color": "§7"
-        }
-      ],
-      "samples": [
-        [
-          "§7Buffs the §6Aspect of the Dragons",
-          "§7sword by §a10 §c❁ Damage §7and §a10 §c❁",
-          "§cStrength§7."
-        ]
-      ]
-    },
-    {
       "id": "neu_08cbd3a9c209",
       "context": "物品 Lore 整句；ENDER_DRAGON;4",
-      "raw": "§7Increases all §cCombat §7stats and §b✯ Magic Find §7by §a%1$s%§7.",
-      "text": "Increases all Combat stats and ✯ Magic Find by %1$s%.",
+      "raw": "§7Increases all §cCombat §7Stats by §a%s§7.",
+      "text": "Increases all Combat Stats by %s.",
       "placeholders": [
         {
-          "token": "%1$s",
+          "token": "%s",
           "type": "number",
-          "example": "10"
+          "example": "10%",
+          "desc": "战斗属性提升百分比"
         }
       ],
       "translate": true,
-      "zh": "所有战斗属性与 ✯ 魔法寻宝提高 %1$s%。",
+      "zh": "所有战斗属性提高 %s。",
       "source_items": [
         "ENDER_DRAGON;4"
       ],
       "segments": [
         {
+          "color": "§7",
           "text": "Increases all ",
-          "zh": "所有",
-          "color": "§7"
+          "zh": "所有"
         },
         {
+          "color": "§c",
           "text": "Combat ",
-          "zh": "战斗",
-          "color": "§c"
+          "zh": "战斗"
         },
         {
-          "text": "stats and ",
-          "zh": "属性与 ",
-          "color": "§7"
-        },
-        {
-          "text": "✯ Magic Find ",
-          "zh": "✯ 魔法寻宝",
-          "color": "§b"
-        },
-        {
-          "text": "by ",
-          "zh": "提高 ",
-          "color": "§7"
-        },
-        {
-          "text": "%1$s%",
-          "zh": "%1$s%",
-          "color": "§a"
-        },
-        {
-          "text": ".",
-          "zh": "。",
-          "color": "§7"
-        }
-      ],
-      "samples": [
-        [
-          "§7Increases all §cCombat §7stats and §b",
-          "§bMagic Find §7by §a10%§7."
-        ]
-      ]
-    },
-    {
-      "id": "neu_6a2a0a6733ad",
-      "context": "物品 Lore 整句；ENDERMAN;0",
-      "raw": "§7Take §a%1$s% §7less damage from §5⊙ Ender §7mobs",
-      "text": "Take %1$s% less damage from ⊙ Ender mobs",
-      "placeholders": [
-        {
-          "token": "%1$s",
-          "type": "number",
-          "example": "10"
-        }
-      ],
-      "translate": true,
-      "zh": "受到 ⊙ 末影生物造成的伤害降低 %1$s%。",
-      "source_items": [
-        "ENDERMAN;0"
-      ],
-      "segments": [
-        {
-          "text": "Take ",
-          "zh": "受到 ",
           "color": "§7",
-          "order": 0
+          "text": "Stats by ",
+          "zh": "属性提高 "
         },
         {
-          "text": "%1$s% ",
-          "zh": "%1$s%",
           "color": "§a",
-          "order": 3
+          "text": "%s",
+          "zh": "%s"
         },
         {
-          "text": "less damage from ",
-          "zh": "生物造成的伤害降低 ",
           "color": "§7",
-          "order": 2
-        },
-        {
-          "text": "⊙ Ender ",
-          "zh": "⊙ 末影",
-          "color": "§5",
-          "order": 1
-        },
-        {
-          "text": "mobs",
-          "zh": "。",
-          "color": "§7",
-          "order": 4
+          "text": ".",
+          "zh": "。"
         }
       ],
       "samples": [
         [
-          "§7Take §a10% §7less damage from §5⊙ Ender",
-          "§7mobs"
+          "§7Increases all §cCombat §7Stats by §a10%§7."
         ]
       ]
     },
@@ -1485,7 +1311,12 @@
     },
     {
       "id": "neu_a2f91410ed4b",
-      "mob_refs": [{"text": "special Zealot", "zh": "特殊狂热末影人"}],
+      "mob_refs": [
+        {
+          "text": "special Zealot",
+          "zh": "特殊狂热末影人"
+        }
+      ],
       "context": "物品 Lore 整句；ENDERMAN;4, ENDERMAN;5",
       "raw": "§7Increases your odds to find a special Zealot by §a%1$s%§7.",
       "text": "Increases your odds to find a special Zealot by %1$s%.",
@@ -1527,63 +1358,6 @@
         [
           "§7Increases your odds to find a",
           "§7special Zealot by §a10%§7."
-        ]
-      ]
-    },
-    {
-      "id": "neu_a1d3a7f5ade4",
-      "mob_refs": [{"text": "Endermen", "zh": "末影人"}],
-      "context": "物品 Lore 整句；ENDERMAN;5",
-      "raw": "§7Gain §b%1$sx §7Combat XP against §aEndermen§7.",
-      "text": "Gain %1$sx Combat XP against Endermen.",
-      "placeholders": [
-        {
-          "token": "%1$s",
-          "type": "multiplier_increase",
-          "example": "1.5"
-        }
-      ],
-      "translate": true,
-      "zh": "击杀末影人获得的战斗经验提升 %1$s 倍。",
-      "source_items": [
-        "ENDERMAN;5"
-      ],
-      "segments": [
-        {
-          "text": "Gain ",
-          "zh": "获得的战斗经验提升 ",
-          "color": "§7",
-          "order": 2
-        },
-        {
-          "text": "%1$sx ",
-          "zh": "%1$s 倍",
-          "color": "§b",
-          "order": 3
-        },
-        {
-          "text": "Combat XP against ",
-          "zh": "击杀",
-          "color": "§7",
-          "order": 0
-        },
-        {
-          "text": "Endermen",
-          "zh": "末影人",
-          "color": "§a",
-          "order": 1
-        },
-        {
-          "text": ".",
-          "zh": "。",
-          "color": "§7",
-          "order": 4
-        }
-      ],
-      "samples": [
-        [
-          "§7Gain §b10x §7Combat XP against",
-          "§aEndermen§7."
         ]
       ]
     },
@@ -1810,7 +1584,12 @@
     },
     {
       "id": "neu_82f488d1bc25",
-      "currency_refs": [{"text": "coins", "zh": "硬币"}],
+      "currency_refs": [
+        {
+          "text": "coins",
+          "zh": "硬币"
+        }
+      ],
       "context": "物品 Lore 整句；GOLDEN_DRAGON;4",
       "raw": "§7Gain §c%1$s% §7damage for every million §7coins in your bank. §8(Max %2$s%)",
       "text": "Gain %1$s% damage for every million coins in your bank. (Max %2$s%)",
@@ -1872,7 +1651,12 @@
     },
     {
       "id": "neu_98ee4ff8de55",
-      "currency_refs": [{"text": "coins", "zh": "硬币"}],
+      "currency_refs": [
+        {
+          "text": "coins",
+          "zh": "硬币"
+        }
+      ],
       "context": "物品 Lore 整句；GOLDEN_DRAGON;4",
       "raw": "§7If you own a level §a%1$s Golden Dragon§7, gain §6%2$s coins §7per monster kill for every other unique maxed Combat Pet that you own.",
       "text": "If you own a level %1$s Golden Dragon, gain %2$s coins per monster kill for every other unique maxed Combat Pet that you own.",
@@ -2329,7 +2113,12 @@
     },
     {
       "id": "neu_15d90333c607",
-      "currency_refs": [{"text": "Mithril Powder", "zh": "秘银粉末"}],
+      "currency_refs": [
+        {
+          "text": "Mithril Powder",
+          "zh": "秘银粉末"
+        }
+      ],
       "context": "物品 Lore 整句；MITHRIL_GOLEM;4, MITHRIL_GOLEM;5",
       "raw": "§7Grants §2+%1$s% ᠅ Mithril Powder §7from all sources.",
       "text": "Grants +%1$s% ᠅ Mithril Powder from all sources.",
@@ -2371,62 +2160,6 @@
         [
           "§7Grants §2+10% ᠅ Mithril Powder §7from",
           "§7all sources."
-        ]
-      ]
-    },
-    {
-      "id": "neu_0a4d14ed3640",
-      "context": "物品 Lore 整句；MITHRIL_GOLEM;5",
-      "raw": "§7Grants §b+%1$s% ✯ Magic Find §7while on §bMining Islands§7.",
-      "text": "Grants +%1$s% ✯ Magic Find while on Mining Islands.",
-      "placeholders": [
-        {
-          "token": "%1$s",
-          "type": "number",
-          "example": "10"
-        }
-      ],
-      "translate": true,
-      "zh": "身处挖矿岛屿时，✯ 魔法寻宝 +%1$s%。",
-      "source_items": [
-        "MITHRIL_GOLEM;5"
-      ],
-      "segments": [
-        {
-          "text": "Grants ",
-          "zh": "时，",
-          "color": "§7",
-          "order": 2
-        },
-        {
-          "text": "+%1$s% ✯ Magic Find ",
-          "zh": "✯ 魔法寻宝 +%1$s%",
-          "color": "§b",
-          "order": 3
-        },
-        {
-          "text": "while on ",
-          "zh": "身处",
-          "color": "§7",
-          "order": 0
-        },
-        {
-          "text": "Mining Islands",
-          "zh": "挖矿岛屿",
-          "color": "§b",
-          "order": 1
-        },
-        {
-          "text": ".",
-          "zh": "。",
-          "color": "§7",
-          "order": 4
-        }
-      ],
-      "samples": [
-        [
-          "§7Grants §b+10%  Magic Find §7while on",
-          "§bMining Islands§7."
         ]
       ]
     },
@@ -2493,54 +2226,13 @@
       ]
     },
     {
-      "id": "neu_cf0815bb4f5a",
-      "context": "物品 Lore 整句；MOLE;4",
-      "raw": "§9Automatons §7drop their parts §a%1$s% §7more frequently.",
-      "text": "Automatons drop their parts %1$s% more frequently.",
-      "placeholders": [
-        {
-          "token": "%1$s",
-          "type": "number",
-          "example": "10"
-        }
-      ],
-      "translate": true,
-      "zh": "机关傀儡掉落零件的频率提高 %1$s%。",
-      "source_items": [
-        "MOLE;4"
-      ],
-      "segments": [
-        {
-          "text": "Automatons ",
-          "zh": "机关傀儡",
-          "color": "§9"
-        },
-        {
-          "text": "drop their parts ",
-          "zh": "掉落零件的频率提高 ",
-          "color": "§7"
-        },
-        {
-          "text": "%1$s% ",
-          "zh": "%1$s%",
-          "color": "§a"
-        },
-        {
-          "text": "more frequently.",
-          "zh": "。",
-          "color": "§7"
-        }
-      ],
-      "samples": [
-        [
-          "§9Automatons §7drop their parts §a10%",
-          "§7more frequently."
-        ]
-      ]
-    },
-    {
       "id": "neu_2a570e1127b1",
-      "map_refs": [{"text": "Crystal Nucleus", "zh": "水晶核心"}],
+      "map_refs": [
+        {
+          "text": "Crystal Nucleus",
+          "zh": "水晶核心"
+        }
+      ],
       "context": "物品 Lore 整句；MOLE;4",
       "raw": "§7The §5Crystal Nucleus §7has a §a%1$s% §7chance to drop an additional item.",
       "text": "The Crystal Nucleus has a %1$s% chance to drop an additional item.",
@@ -2790,7 +2482,12 @@
     },
     {
       "id": "neu_505985749a11",
-      "currency_refs": [{"text": "coins", "zh": "硬币"}],
+      "currency_refs": [
+        {
+          "text": "coins",
+          "zh": "硬币"
+        }
+      ],
       "context": "物品 Lore 整句；PHOENIX;4",
       "raw": "§7Don't lose coins from death.",
       "text": "Don't lose coins from death.",
@@ -2852,7 +2549,12 @@
     },
     {
       "id": "neu_f30e39357fda",
-      "map_refs": [{"text": "Jerry's Workshop", "zh": "Jerry 的工坊"}],
+      "map_refs": [
+        {
+          "text": "Jerry's Workshop",
+          "zh": "Jerry 的工坊"
+        }
+      ],
       "context": "物品 Lore 整句；REINDEER;4",
       "raw": "§7Gives §b+%1$s☂ Fishing Speed §7and §6%2$s Treasure Chance §7while on §cJerry's Workshop§7.",
       "text": "Gives +%1$s☂ Fishing Speed and %2$s Treasure Chance while on Jerry's Workshop.",
@@ -2983,7 +2685,12 @@
     },
     {
       "id": "neu_c3ef81c50d39",
-      "currency_refs": [{"text": "Ice Essence", "zh": "冰霜精华"}],
+      "currency_refs": [
+        {
+          "text": "Ice Essence",
+          "zh": "冰霜精华"
+        }
+      ],
       "context": "物品 Lore 整句；REINDEER;4",
       "raw": "§7Grants §a+%1$s% §7chance of getting double §bIce Essence§7.",
       "text": "Grants +%1$s% chance of getting double Ice Essence.",
@@ -3148,7 +2855,12 @@
     },
     {
       "id": "neu_842fcd458e9d",
-      "currency_refs": [{"text": "Gemstone Powder", "zh": "宝石粉末"}],
+      "currency_refs": [
+        {
+          "text": "Gemstone Powder",
+          "zh": "宝石粉末"
+        }
+      ],
       "context": "物品 Lore 整句；SCATHA;4",
       "raw": "§7Earn §a+%1$s% §dGemstone Powder §7from all sources.",
       "text": "Earn +%1$s% Gemstone Powder from all sources.",
@@ -3602,7 +3314,12 @@
     },
     {
       "id": "neu_0e5d83333c9a",
-      "mob_refs": [{"text": "wolves", "zh": "狼"}],
+      "mob_refs": [
+        {
+          "text": "wolves",
+          "zh": "狼"
+        }
+      ],
       "context": "物品 Lore 整句；WOLF;0, WOLF;1, WOLF;2, WOLF;3, WOLF;4",
       "raw": "§7Take §a%1$s% §7less damage from wolves",
       "text": "Take %1$s% less damage from wolves",
@@ -3652,56 +3369,17 @@
       ]
     },
     {
-      "id": "neu_7d8bce6f181b",
-      "mob_refs": [{"text": "wolf", "zh": "狼"}],
-      "context": "物品 Lore 整句；WOLF;2",
-      "raw": "§7Gain §a%s §9☠ Crit Damage §7for every nearby wolf monster.",
-      "text": "Gain %s ☠ Crit Damage for every nearby wolf monster.",
-      "placeholders": [
-        {
-          "token": "%s",
-          "type": "number",
-          "desc": "服务器显示的数值",
-          "example": "10"
-        }
-      ],
-      "translate": true,
-      "zh": "周围每有 1 只狼类怪物，获得 %s ☠ 暴击伤害。",
-      "source_items": [
-        "WOLF;2"
-      ],
-      "segments": [
-        {
-          "color": "§7",
-          "text": "Gain ",
-          "zh": "周围每有 1 只狼类怪物，获得 "
-        },
-        {
-          "color": "§a",
-          "text": "%s ",
-          "zh": "%s "
-        },
-        {
-          "color": "§9",
-          "text": "☠ Crit Damage ",
-          "zh": "☠ 暴击伤害"
-        },
-        {
-          "color": "§7",
-          "text": "for every nearby wolf monster.",
-          "zh": "。"
-        }
-      ],
-      "samples": [
-        [
-          "§7Gain §a10 §9☠ Crit Damage §7for every",
-          "§7nearby wolf monster."
-        ]
-      ]
-    },
-    {
       "id": "neu_64f4090f1b3e",
-      "mob_refs": [{"text": "wolf", "zh": "狼"}, {"text": "wolves", "zh": "狼"}],
+      "mob_refs": [
+        {
+          "text": "wolf",
+          "zh": "狼"
+        },
+        {
+          "text": "wolves",
+          "zh": "狼"
+        }
+      ],
       "context": "物品 Lore 整句；WOLF;3, WOLF;4",
       "raw": "§7Gain §a%1$s §9☠ Crit Damage §7for every nearby wolf monster §8Max %2$s wolves",
       "text": "Gain %1$s ☠ Crit Damage for every nearby wolf monster Max %2$s wolves",
@@ -3893,7 +3571,12 @@
     },
     {
       "id": "neu_66b8ea8a5829",
-      "mob_refs": [{"text": "Zealot", "zh": "狂热末影人"}],
+      "mob_refs": [
+        {
+          "text": "Zealot",
+          "zh": "狂热末影人"
+        }
+      ],
       "context": "物品 Lore 整句；",
       "raw": "§6Zealot Madness",
       "text": "Zealot Madness",
@@ -4002,18 +3685,18 @@
     },
     {
       "id": "neu_e5600f0702ef",
-      "context": "物品 Lore 整句；",
-      "raw": "§6Refined Senses",
-      "text": "Refined Senses",
+      "context": "物品 Lore 整句；MITHRIL_GOLEM;5",
+      "raw": "§6Ghost Buster",
+      "text": "Ghost Buster",
       "placeholders": [],
       "translate": true,
-      "zh": "敏锐感知",
+      "zh": "幽灵克星",
       "source_items": [
         "MITHRIL_GOLEM;5"
       ],
       "samples": [
         [
-          "§6Refined Senses"
+          "§6Ghost Buster"
         ]
       ]
     },
@@ -4179,43 +3862,58 @@
     },
     {
       "id": "neu_03c1ca939710",
-      "context": "物品 Lore 整句；",
-      "raw": "§6Lazerbeam",
-      "text": "Lazerbeam",
+      "context": "物品 Lore 整句；GUARDIAN;0",
+      "raw": "§6Laserbeam",
+      "text": "Laserbeam",
       "placeholders": [],
       "translate": true,
       "zh": "激光束",
-      "source_items": []
-    },
-    {
-      "id": "neu_5718a1bdcd04",
-      "context": "物品 Lore 整句；",
-      "raw": "§6One with the Dragons",
-      "text": "One with the Dragons",
-      "placeholders": [],
-      "translate": true,
-      "zh": "与龙合一",
-      "source_items": []
+      "source_items": [
+        "GUARDIAN;0",
+        "GUARDIAN;1",
+        "GUARDIAN;2",
+        "GUARDIAN;3",
+        "GUARDIAN;4"
+      ],
+      "samples": [
+        [
+          "§6Laserbeam"
+        ]
+      ]
     },
     {
       "id": "neu_7ebf082faf56",
-      "context": "物品 Lore 整句；",
-      "raw": "§6Nucleic Explorer",
-      "text": "Nucleic Explorer",
+      "context": "物品 Lore 整句；MOLE;4",
+      "raw": "§6Nucleic Veins",
+      "text": "Nucleic Veins",
       "placeholders": [],
       "translate": true,
-      "zh": "核心探寻",
-      "source_items": []
+      "zh": "核心矿脉",
+      "source_items": [
+        "MOLE;4"
+      ],
+      "samples": [
+        [
+          "§6Nucleic Veins"
+        ]
+      ]
     },
     {
       "id": "neu_ae94d7ec55f3",
-      "context": "物品 Lore 整句；",
-      "raw": "§6Winter Spirit",
-      "text": "Winter Spirit",
+      "context": "物品 Lore 整句；REINDEER;4",
+      "raw": "§6Winter Sprint",
+      "text": "Winter Sprint",
       "placeholders": [],
       "translate": true,
-      "zh": "冬日灵韵",
-      "source_items": []
+      "zh": "冬日疾跑",
+      "source_items": [
+        "REINDEER;4"
+      ],
+      "samples": [
+        [
+          "§6Winter Sprint"
+        ]
+      ]
     },
     {
       "id": "neu_d5d98b07f329",
@@ -4577,7 +4275,12 @@
     },
     {
       "id": "neu_82d451628578",
-      "map_refs": [{"text": "Crystal Hollows", "zh": "水晶残核"}],
+      "map_refs": [
+        {
+          "text": "Crystal Hollows",
+          "zh": "水晶残核"
+        }
+      ],
       "context": "物品 Lore 整句；AMMONITE;4",
       "raw": "§7Grants §9%s Double Hook Chance §7for each §5Heart of the Mountain §7level while in the §5Crystal Hollows§7.",
       "text": "Grants %s Double Hook Chance for each Heart of the Mountain level while in the Crystal Hollows.",
@@ -4649,7 +4352,12 @@
     },
     {
       "id": "neu_d05d0359b6dd",
-      "mob_refs": [{"text": "Ammonite", "zh": "菊石"}],
+      "mob_refs": [
+        {
+          "text": "Ammonite",
+          "zh": "菊石"
+        }
+      ],
       "context": "物品 Lore 整句；AMMONITE;4",
       "raw": "§6Gift of the Ammonite",
       "text": "Gift of the Ammonite",
@@ -5658,7 +5366,12 @@
     },
     {
       "id": "neu_2335518bc9d1",
-      "map_refs": [{"text": "Hub", "zh": "大厅"}],
+      "map_refs": [
+        {
+          "text": "Hub",
+          "zh": "大厅"
+        }
+      ],
       "context": "物品 Lore 整句；ARMADILLO;0",
       "raw": "§8Can be upgraded at Kat in The Hub!",
       "text": "Can be upgraded at Kat in The Hub!",
@@ -6085,7 +5798,12 @@
     },
     {
       "id": "neu_c4f0e5d64917",
-      "map_refs": [{"text": "Jerry's Workshop", "zh": "Jerry 的工坊"}],
+      "map_refs": [
+        {
+          "text": "Jerry's Workshop",
+          "zh": "Jerry 的工坊"
+        }
+      ],
       "context": "物品 Lore 整句；BABY_YETI;2",
       "raw": "§7Increases §cCombat Stats §7and §bFishing Stats §7by §a%s §7while on §cJerry's Workshop§7.",
       "text": "Increases Combat Stats and Fishing Stats by %s while on Jerry's Workshop.",
@@ -6231,7 +5949,12 @@
     },
     {
       "id": "neu_1288d720bdd3",
-      "map_refs": [{"text": "Magma Fields", "zh": "岩浆原野"}],
+      "map_refs": [
+        {
+          "text": "Magma Fields",
+          "zh": "岩浆原野"
+        }
+      ],
       "context": "物品 Lore 整句；BAL;3",
       "raw": "§7Grants §5%s✧ Pristine §7while in the §cMagma Fields§7.",
       "text": "Grants %s✧ Pristine while in the Magma Fields.",
@@ -6463,19 +6186,25 @@
     },
     {
       "id": "neu_ae679e9b8424",
+      "map_refs": [
+        {
+          "text": "Farming Islands",
+          "zh": "农业岛屿"
+        }
+      ],
       "context": "物品 Lore 整句；BAT;0",
-      "raw": "§7Increases drop chance of candies from mobs by §a%s§7.",
-      "text": "Increases drop chance of candies from mobs by %s.",
+      "raw": "§7Increases the base stats of this pet by §a%s§7 while on §aFarming Islands§7.",
+      "text": "Increases the base stats of this pet by %s while on Farming Islands.",
       "placeholders": [
         {
           "token": "%s",
           "type": "number",
-          "desc": "服务器显示的数值",
-          "example": "10%"
+          "example": "10%",
+          "desc": "基础属性提升百分比"
         }
       ],
       "translate": true,
-      "zh": "生物掉落糖果的几率提高 %s。",
+      "zh": "身处农业岛屿时，此宠物的基础属性提高 %s。",
       "source_items": [
         "BAT;0",
         "BAT;1",
@@ -6484,39 +6213,53 @@
         "BAT;4",
         "BAT;5"
       ],
-      "_review": "no-matching-segment:Increases drop chance of candies from mobs by ",
       "segments": [
         {
           "color": "§7",
-          "text": "Increases drop chance of candies from mobs by ",
-          "zh": "生物掉落糖果的几率提高 "
+          "text": "Increases the base stats of this pet by ",
+          "zh": "时，此宠物的基础属性提高 ",
+          "order": 2
         },
         {
           "color": "§a",
           "text": "%s",
-          "zh": "%s"
+          "zh": "%s",
+          "order": 3
+        },
+        {
+          "color": "§7",
+          "text": " while on ",
+          "zh": "身处",
+          "order": 0
+        },
+        {
+          "color": "§a",
+          "text": "Farming Islands",
+          "zh": "农业岛屿",
+          "order": 1
         },
         {
           "color": "§7",
           "text": ".",
-          "zh": "。"
+          "zh": "。",
+          "order": 4
         }
       ],
       "samples": [
         [
-          "§7Increases drop chance of candies",
-          "§7from mobs by §a10%§7."
+          "§7Increases the base stats of this pet",
+          "§7by §a10%§7 while on §aFarming Islands§7."
         ]
       ]
     },
     {
       "id": "neu_3344fe891991",
       "context": "物品 Lore 整句；BAT;2",
-      "raw": "§6Nightmare",
-      "text": "Nightmare",
+      "raw": "§6Candied Claws",
+      "text": "Candied Claws",
       "placeholders": [],
       "translate": true,
-      "zh": "梦魇",
+      "zh": "糖霜利爪",
       "source_items": [
         "BAT;2",
         "BAT;3",
@@ -6525,165 +6268,72 @@
       ],
       "samples": [
         [
-          "§6Nightmare"
+          "§6Candied Claws"
         ]
       ]
     },
     {
       "id": "neu_582d224df70d",
+      "item_refs": [
+        {
+          "text": "Green Candy",
+          "zh": "绿色糖果"
+        }
+      ],
       "context": "物品 Lore 整句；BAT;2",
-      "raw": "§7During night, gain §a%1$s §b✎ Intelligence§7, §a%2$s §f✦ Speed§7, and §aNight Vision§7.",
-      "text": "During night, gain %1$s ✎ Intelligence, %2$s ✦ Speed, and Night Vision.",
+      "raw": "§7Sea Creatures have a §a%s §7chance to drop §aGreen Candy §7during §6Spooky Festivals§7.",
+      "text": "Sea Creatures have a %s chance to drop Green Candy during Spooky Festivals.",
       "placeholders": [
         {
-          "token": "%1$s",
+          "token": "%s",
           "type": "number",
-          "desc": "服务器显示的数值",
-          "example": "10"
-        },
-        {
-          "token": "%2$s",
-          "type": "number",
-          "desc": "服务器显示的数值",
-          "example": "10"
+          "example": "10%",
+          "desc": "掉落绿色糖果概率"
         }
       ],
       "translate": true,
-      "zh": "夜间获得 %1$s ✎ 法力、%2$s ✦ 速度和夜视效果。",
+      "zh": "惊魂节期间，海洋生物有 %s 的概率掉落绿色糖果。",
       "source_items": [
         "BAT;2",
         "BAT;3",
         "BAT;4",
         "BAT;5"
       ],
-      "_review": "no-matching-segment:✎ Intelligence",
       "segments": [
         {
           "color": "§7",
-          "text": "During night, gain ",
-          "zh": "夜间获得 "
-        },
-        {
-          "color": "§a",
-          "text": "%1$s ",
-          "zh": "%1$s "
-        },
-        {
-          "color": "§b",
-          "text": "✎ Intelligence",
-          "zh": "✎ 法力"
-        },
-        {
-          "color": "§7",
-          "text": ", ",
-          "zh": "、"
-        },
-        {
-          "color": "§a",
-          "text": "%2$s ",
-          "zh": "%2$s "
-        },
-        {
-          "color": "§f",
-          "text": "✦ Speed",
-          "zh": "✦ 速度"
-        },
-        {
-          "color": "§7",
-          "text": ", and ",
-          "zh": "和"
-        },
-        {
-          "color": "§a",
-          "text": "Night Vision",
-          "zh": "夜视效果"
-        },
-        {
-          "color": "§7",
-          "text": ".",
-          "zh": "。"
-        }
-      ],
-      "samples": [
-        [
-          "§7During night, gain §a10 §b✎ Intelligence§7,",
-          "§a10 §f✦ Speed§7, and §aNight Vision§7."
-        ]
-      ]
-    },
-    {
-      "id": "neu_b437ece03ef5",
-      "context": "物品 Lore 整句；BAT;4",
-      "raw": "§6Wings of Steel",
-      "text": "Wings of Steel",
-      "placeholders": [],
-      "translate": true,
-      "zh": "钢铁之翼",
-      "source_items": [
-        "BAT;4",
-        "BAT;5"
-      ],
-      "samples": [
-        [
-          "§6Wings of Steel"
-        ]
-      ]
-    },
-    {
-      "id": "neu_59c86bb6a746",
-      "context": "物品 Lore 整句；BAT;4",
-      "raw": "§7Deals §a%s §7damage to §6Spooky §7enemies during the §6Spooky Festival§7.",
-      "text": "Deals %s damage to Spooky enemies during the Spooky Festival.",
-      "placeholders": [
-        {
-          "token": "%s",
-          "type": "number",
-          "desc": "服务器显示的数值",
-          "example": "+10%"
-        }
-      ],
-      "translate": true,
-      "zh": "惊魂节期间，对惊魂敌人造成的伤害 %s。",
-      "source_items": [
-        "BAT;4",
-        "BAT;5"
-      ],
-      "_review": "no-matching-segment:%s ",
-      "segments": [
-        {
-          "color": "§7",
-          "text": "Deals ",
-          "zh": "",
-          "order": 6,
-          "omit": true
+          "text": "Sea Creatures have a ",
+          "zh": "期间，海洋生物有 ",
+          "order": 1
         },
         {
           "color": "§a",
           "text": "%s ",
           "zh": "%s",
-          "order": 4
-        },
-        {
-          "color": "§7",
-          "text": "damage to ",
-          "zh": "敌人造成的伤害 ",
-          "order": 3
-        },
-        {
-          "color": "§6",
-          "text": "Spooky ",
-          "zh": "惊魂",
           "order": 2
         },
         {
           "color": "§7",
-          "text": "enemies during the ",
-          "zh": "期间，对",
-          "order": 1
+          "text": "chance to drop ",
+          "zh": " 的概率掉落",
+          "order": 3
+        },
+        {
+          "color": "§a",
+          "text": "Green Candy ",
+          "zh": "绿色糖果",
+          "order": 4
+        },
+        {
+          "color": "§7",
+          "text": "during ",
+          "zh": "",
+          "order": 6,
+          "omit": true
         },
         {
           "color": "§6",
-          "text": "Spooky Festival",
+          "text": "Spooky Festivals",
           "zh": "惊魂节",
           "order": 0
         },
@@ -6696,8 +6346,95 @@
       ],
       "samples": [
         [
-          "§7Deals §a+10% §7damage to §6Spooky",
-          "§7enemies during the §6Spooky Festival§7."
+          "§7Sea Creatures have a §a10% §7chance",
+          "§7to drop §aGreen Candy §7during §6Spooky",
+          "§6Festivals§7."
+        ]
+      ]
+    },
+    {
+      "id": "neu_b437ece03ef5",
+      "context": "物品 Lore 整句；BAT;0",
+      "raw": "§6Fruity Diet",
+      "text": "Fruity Diet",
+      "placeholders": [],
+      "translate": true,
+      "zh": "果香食谱",
+      "source_items": [
+        "BAT;0",
+        "BAT;1",
+        "BAT;2",
+        "BAT;3",
+        "BAT;4",
+        "BAT;5"
+      ],
+      "samples": [
+        [
+          "§6Fruity Diet"
+        ]
+      ]
+    },
+    {
+      "id": "neu_59c86bb6a746",
+      "context": "物品 Lore 整句；BAT;4",
+      "raw": "§7Find §6Spooky Sea Creatures §a%s §7more often during §6Spooky Festivals§7.",
+      "text": "Find Spooky Sea Creatures %s more often during Spooky Festivals.",
+      "placeholders": [
+        {
+          "token": "%s",
+          "type": "number",
+          "example": "25%",
+          "desc": "惊魂海洋生物出现频率加成"
+        }
+      ],
+      "translate": true,
+      "zh": "惊魂节期间，钓起惊魂海洋生物的频率提高 %s。",
+      "source_items": [
+        "BAT;4",
+        "BAT;5"
+      ],
+      "segments": [
+        {
+          "color": "§7",
+          "text": "Find ",
+          "zh": "期间，钓起",
+          "order": 1
+        },
+        {
+          "color": "§6",
+          "text": "Spooky Sea Creatures ",
+          "zh": "惊魂海洋生物",
+          "order": 2
+        },
+        {
+          "color": "§a",
+          "text": "%s ",
+          "zh": "%s",
+          "order": 4
+        },
+        {
+          "color": "§7",
+          "text": "more often during ",
+          "zh": "的频率提高 ",
+          "order": 3
+        },
+        {
+          "color": "§6",
+          "text": "Spooky Festivals",
+          "zh": "惊魂节",
+          "order": 0
+        },
+        {
+          "color": "§7",
+          "text": ".",
+          "zh": "。",
+          "order": 5
+        }
+      ],
+      "samples": [
+        [
+          "§7Find §6Spooky Sea Creatures §a25%",
+          "§7more often during §6Spooky Festivals§7."
         ]
       ]
     },
@@ -6939,7 +6676,12 @@
     },
     {
       "id": "neu_b46ad0662355",
-      "item_refs": [{"text": "Honey Jar", "zh": "蜂蜜罐"}],
+      "item_refs": [
+        {
+          "text": "Honey Jar",
+          "zh": "蜂蜜罐"
+        }
+      ],
       "context": "物品 Lore 整句；BEE;4",
       "raw": "§7You have a §a%s §7chance to find a §aHoney Jar §7when farming crops.",
       "text": "You have a %s chance to find a Honey Jar when farming crops.",
@@ -7012,7 +6754,12 @@
     },
     {
       "id": "neu_43e23157cdc8",
-      "map_refs": [{"text": "The Garden", "zh": "花园"}],
+      "map_refs": [
+        {
+          "text": "The Garden",
+          "zh": "花园"
+        }
+      ],
       "context": "物品 Lore 整句；BEE;5",
       "raw": "§7Grants §6+%s☘ Sunflower§7, §6Moonflower§7, and §6Wild Rose Fortune §7while in §aThe Garden§7.",
       "text": "Grants +%s☘ Sunflower, Moonflower, and Wild Rose Fortune while in The Garden.",
@@ -7397,7 +7144,12 @@
     },
     {
       "id": "neu_09180ccf7fa0",
-      "currency_refs": [{"text": "coins", "zh": "硬币"}],
+      "currency_refs": [
+        {
+          "text": "coins",
+          "zh": "硬币"
+        }
+      ],
       "context": "物品 Lore 整句；BINGO;3",
       "raw": "§7Gain §c%s §7more coins per monster level on kill",
       "text": "Gain %s more coins per monster level on kill",
@@ -7611,49 +7363,6 @@
       ]
     },
     {
-      "id": "neu_42efdd5e7820",
-      "context": "物品 Lore 整句；BLACK_CAT;5",
-      "raw": "§7Gain §c%s §7more collection items from monsters!",
-      "text": "Gain %s more collection items from monsters!",
-      "placeholders": [
-        {
-          "token": "%s",
-          "type": "number",
-          "desc": "服务器显示的数值",
-          "example": "10%"
-        }
-      ],
-      "translate": true,
-      "zh": "击杀怪物获得的收藏品掉落量提升 %s!",
-      "source_items": [
-        "BLACK_CAT;5"
-      ],
-      "_review": "no-matching-segment:%s ",
-      "segments": [
-        {
-          "color": "§7",
-          "text": "Gain ",
-          "zh": "击杀怪物获得的收藏品掉落量提升 "
-        },
-        {
-          "color": "§c",
-          "text": "%s ",
-          "zh": "%s"
-        },
-        {
-          "color": "§7",
-          "text": "more collection items from monsters!",
-          "zh": "!"
-        }
-      ],
-      "samples": [
-        [
-          "§7Gain §c10% §7more collection items from",
-          "§7monsters!"
-        ]
-      ]
-    },
-    {
       "id": "neu_65900afb7c47",
       "context": "物品 Lore 整句；BLAZE;0",
       "raw": "§6Nether Embodiment",
@@ -7676,20 +7385,25 @@
     },
     {
       "id": "neu_ec4677e9a7a2",
-      "map_refs": [{"text": "Crimson Isle", "zh": "绯红岛"}],
+      "map_refs": [
+        {
+          "text": "Crimson Isle",
+          "zh": "绯红岛"
+        }
+      ],
       "context": "物品 Lore 整句；BLAZE;0",
-      "raw": "§7Increases §cCombat §7and §dMiscellaneous §7stats by §a%s §7while on the §cCrimson Isle§7.",
-      "text": "Increases Combat and Miscellaneous stats by %s while on the Crimson Isle.",
+      "raw": "§7Increases §cCombat §7stats by §a%s §7while on the §cCrimson Isle§7.",
+      "text": "Increases Combat stats by %s while on the Crimson Isle.",
       "placeholders": [
         {
           "token": "%s",
           "type": "number",
-          "desc": "服务器显示的数值",
-          "example": "10%"
+          "example": "10%",
+          "desc": "战斗属性提升百分比"
         }
       ],
       "translate": true,
-      "zh": "身处绯红岛时，战斗与杂项属性提高 %s。",
+      "zh": "身处绯红岛时，战斗属性提高 %s。",
       "source_items": [
         "BLAZE;0",
         "BLAZE;1",
@@ -7697,7 +7411,6 @@
         "BLAZE;3",
         "BLAZE;4"
       ],
-      "_review": "no-matching-segment:%s ",
       "segments": [
         {
           "color": "§7",
@@ -7713,27 +7426,15 @@
         },
         {
           "color": "§7",
-          "text": "and ",
-          "zh": "与",
-          "order": 4
-        },
-        {
-          "color": "§d",
-          "text": "Miscellaneous ",
-          "zh": "杂项",
-          "order": 5
-        },
-        {
-          "color": "§7",
           "text": "stats by ",
           "zh": "属性提高 ",
-          "order": 6
+          "order": 4
         },
         {
           "color": "§a",
           "text": "%s ",
           "zh": "%s",
-          "order": 7
+          "order": 5
         },
         {
           "color": "§7",
@@ -7751,14 +7452,13 @@
           "color": "§7",
           "text": ".",
           "zh": "。",
-          "order": 8
+          "order": 6
         }
       ],
       "samples": [
         [
-          "§7Increases §cCombat §7and §dMiscellaneous",
-          "§7stats by §a10% §7while on the §cCrimson",
-          "§cIsle§7."
+          "§7Increases §cCombat §7stats by §a10% §7while",
+          "§7on the §cCrimson Isle§7."
         ]
       ]
     },
@@ -7856,7 +7556,12 @@
     },
     {
       "id": "neu_34cb5b6aa9d8",
-      "item_refs": [{"text": "hot potato books", "zh": "热土豆书"}],
+      "item_refs": [
+        {
+          "text": "hot potato books",
+          "zh": "热土豆书"
+        }
+      ],
       "context": "物品 Lore 整句；BLAZE;4",
       "raw": "§7Double effects of hot potato books",
       "text": "Double effects of hot potato books",
@@ -8428,7 +8133,12 @@
     },
     {
       "id": "neu_a5de4b69ea54",
-      "item_refs": [{"text": "Egg", "zh": "鸡蛋"}],
+      "item_refs": [
+        {
+          "text": "Egg",
+          "zh": "鸡蛋"
+        }
+      ],
       "context": "物品 Lore 整句；CHICKEN;2",
       "raw": "§7Chickens always drop an §fEgg §7when killed. Grants a §a%s §7chance for animals to drop an additional item.",
       "text": "Chickens always drop an Egg when killed. Grants a %s chance for animals to drop an additional item.",
@@ -9323,7 +9033,12 @@
     },
     {
       "id": "neu_942cdf530859",
-      "mob_refs": [{"text": "Blazes", "zh": "烈焰人"}],
+      "mob_refs": [
+        {
+          "text": "Blazes",
+          "zh": "烈焰人"
+        }
+      ],
       "context": "物品 Lore 整句；DROPLET_WISP;1",
       "raw": "§7Kill Blazes to gain defense against them and demons.",
       "text": "Kill Blazes to gain defense against them and demons.",
@@ -9512,67 +9227,6 @@
       ]
     },
     {
-      "id": "neu_dd6fc7dd28ff",
-      "mob_refs": [{"text": "Blazes", "zh": "烈焰人"}],
-      "context": "物品 Lore 整句；DROPLET_WISP;1",
-      "raw": "§7Gain §b%sx §7Combat XP against §aBlazes§7.",
-      "text": "Gain %sx Combat XP against Blazes.",
-      "placeholders": [
-        {
-          "token": "%s",
-          "type": "multiplier_increase",
-          "desc": "服务器显示的数值",
-          "example": "1.3"
-        }
-      ],
-      "translate": true,
-      "zh": "击杀烈焰人时，获得的战斗经验提升 %s 倍。",
-      "source_items": [
-        "DROPLET_WISP;1",
-        "FROST_WISP;2",
-        "GLACIAL_WISP;3",
-        "SUBZERO_WISP;4"
-      ],
-      "_review": "no-matching-segment:Combat XP against ",
-      "segments": [
-        {
-          "color": "§7",
-          "text": "Gain ",
-          "zh": "击杀",
-          "order": 0
-        },
-        {
-          "color": "§b",
-          "text": "%sx ",
-          "zh": "%s 倍",
-          "order": 3
-        },
-        {
-          "color": "§7",
-          "text": "Combat XP against ",
-          "zh": "时，获得的战斗经验提升 ",
-          "order": 2
-        },
-        {
-          "color": "§a",
-          "text": "Blazes",
-          "zh": "烈焰人",
-          "order": 1
-        },
-        {
-          "color": "§7",
-          "text": ".",
-          "zh": "。",
-          "order": 4
-        }
-      ],
-      "samples": [
-        [
-          "§7Gain §b10x §7Combat XP against §aBlazes§7."
-        ]
-      ]
-    },
-    {
       "id": "neu_c753bb9f5b37",
       "context": "物品 Lore 整句；DWARF_TURTLE_SHELMET",
       "raw": "§7Grants §f%s❂ True Defense §7and §7makes the pet's owner immune to §7knockback.",
@@ -9735,35 +9389,6 @@
       ]
     },
     {
-      "id": "neu_f677e86c92f9",
-      "context": "宠物技能独立标题行（含同一行编号）；EERIE;2",
-      "raw": "§6Fearama §8Edition #???",
-      "text": "Fearama Edition #???",
-      "placeholders": [],
-      "translate": true,
-      "zh": "阴森全景 编号 #???",
-      "source_items": [
-        "EERIE;2"
-      ],
-      "segments": [
-        {
-          "text": "Fearama ",
-          "zh": "阴森全景 ",
-          "color": "§6"
-        },
-        {
-          "text": "Edition #???",
-          "zh": "编号 #???",
-          "color": "§8"
-        }
-      ],
-      "samples": [
-        [
-          "§6Fearama §8Edition #???"
-        ]
-      ]
-    },
-    {
       "id": "neu_31932fd62891",
       "context": "物品 Lore 整句；EERIE;4",
       "raw": "§6Fearama",
@@ -9782,7 +9407,12 @@
     },
     {
       "id": "neu_b8999a839171",
-      "mob_refs": [{"text": "Primal Fears", "zh": "原始恐惧"}],
+      "mob_refs": [
+        {
+          "text": "Primal Fears",
+          "zh": "原始恐惧"
+        }
+      ],
       "context": "宠物技能完整正文；EERIE;2, EERIE;4",
       "raw": "§7Increases §cdamage §7dealt to Primal Fears and Spooky Mobs by §a%s §7for every §5Fear §7you have.",
       "text": "Increases damage dealt to Primal Fears and Spooky Mobs by %s for every Fear you have.",
@@ -9879,7 +9509,12 @@
     },
     {
       "id": "neu_c5a0a147efea",
-      "mob_refs": [{"text": "Primal Fears", "zh": "原始恐惧"}],
+      "mob_refs": [
+        {
+          "text": "Primal Fears",
+          "zh": "原始恐惧"
+        }
+      ],
       "context": "物品 Lore 整句；EERIE;4",
       "raw": "§7Gives §a%1$s §5Fear §7for every §a%2$s §cPrimal Fears §7killed, up to §a%3$s §cPrimal Fears§7.",
       "text": "Gives %1$s Fear for every %2$s Primal Fears killed, up to %3$s Primal Fears.",
@@ -9980,7 +9615,12 @@
     },
     {
       "id": "neu_2127cdf658ab",
-      "mob_refs": [{"text": "Primal Fear", "zh": "原始恐惧"}],
+      "mob_refs": [
+        {
+          "text": "Primal Fear",
+          "zh": "原始恐惧"
+        }
+      ],
       "context": "物品 Lore 整句；EERIE;4",
       "raw": "§cPrimal Fear Kills§7: (§a§k%1$s§7/§a%2$s§7)",
       "text": "Primal Fear Kills: (%1$s/%2$s)",
@@ -10473,7 +10113,12 @@
     },
     {
       "id": "neu_b2dcbf52ab9b",
-      "currency_refs": [{"text": "Sowdust", "zh": "播尘"}],
+      "currency_refs": [
+        {
+          "text": "Sowdust",
+          "zh": "播尘"
+        }
+      ],
       "context": "物品 Lore 整句；ELEPHANT;5",
       "raw": "§7Earn §2%s Sowdust §7while farming.",
       "text": "Earn %s Sowdust while farming.",
@@ -10551,64 +10196,6 @@
       "samples": [
         [
           "§7Crit Damage: §9+{CRIT_DAMAGE}%"
-        ]
-      ]
-    },
-    {
-      "id": "neu_292781d6ceb7",
-      "context": "物品 Lore 整句；ENDERMAN;0",
-      "raw": "§7Take §a%s §7less damage from §5⊙ Ender §7mobs",
-      "text": "Take %s less damage from ⊙ Ender mobs",
-      "placeholders": [
-        {
-          "token": "%s",
-          "type": "number",
-          "desc": "服务器显示的数值",
-          "example": "10%"
-        }
-      ],
-      "translate": true,
-      "zh": "受到 ⊙ 末影生物造成的伤害降低 %s。",
-      "source_items": [
-        "ENDERMAN;0"
-      ],
-      "_review": "no-matching-segment:%s ",
-      "segments": [
-        {
-          "color": "§7",
-          "text": "Take ",
-          "zh": "受到 ",
-          "order": 0
-        },
-        {
-          "color": "§a",
-          "text": "%s ",
-          "zh": "%s",
-          "order": 3
-        },
-        {
-          "color": "§7",
-          "text": "less damage from ",
-          "zh": "生物造成的伤害降低 ",
-          "order": 2
-        },
-        {
-          "color": "§5",
-          "text": "⊙ Ender ",
-          "zh": "⊙ 末影",
-          "order": 1
-        },
-        {
-          "color": "§7",
-          "text": "mobs",
-          "zh": "。",
-          "order": 4
-        }
-      ],
-      "samples": [
-        [
-          "§7Take §a10% §7less damage from §5⊙ Ender",
-          "§7mobs"
         ]
       ]
     },
@@ -11011,64 +10598,6 @@
       ]
     },
     {
-      "id": "neu_6e793b09fe27",
-      "context": "物品 Lore 整句；ENDER_DRAGON;4",
-      "raw": "§7Deal §a%s §7more damage to §5⊙ Ender §7mobs.",
-      "text": "Deal %s more damage to ⊙ Ender mobs.",
-      "placeholders": [
-        {
-          "token": "%s",
-          "type": "number",
-          "desc": "服务器显示的数值",
-          "example": "10%"
-        }
-      ],
-      "translate": true,
-      "zh": "对 ⊙ 末影生物造成的伤害提高 %s。",
-      "source_items": [
-        "ENDER_DRAGON;4"
-      ],
-      "_review": "no-matching-segment:%s ",
-      "segments": [
-        {
-          "color": "§7",
-          "text": "Deal ",
-          "zh": "对 ",
-          "order": 0
-        },
-        {
-          "color": "§a",
-          "text": "%s ",
-          "zh": "%s",
-          "order": 3
-        },
-        {
-          "color": "§7",
-          "text": "more damage to ",
-          "zh": "生物造成的伤害提高 ",
-          "order": 2
-        },
-        {
-          "color": "§5",
-          "text": "⊙ Ender ",
-          "zh": "⊙ 末影",
-          "order": 1
-        },
-        {
-          "color": "§7",
-          "text": "mobs.",
-          "zh": "。",
-          "order": 4
-        }
-      ],
-      "samples": [
-        [
-          "§7Deal §a10% §7more damage to §5⊙ Ender",
-          "§7mobs."
-        ]
-      ]
-    },
-    {
       "id": "neu_c09dc388739b",
       "context": "物品 Lore 整句；FLYING_FISH;4",
       "raw": "§6Deep Sea Diver",
@@ -11427,126 +10956,6 @@
       ]
     },
     {
-      "id": "neu_9a7f2980fad6",
-      "currency_refs": [{"text": "coins", "zh": "硬币"}],
-      "context": "物品 Lore 整句；FOUR_EYED_FISH",
-      "raw": "§7Gain §6%s coins §7when digging up §7any §eGriffin Burrow§7.",
-      "text": "Gain %s coins when digging up any Griffin Burrow.",
-      "placeholders": [
-        {
-          "token": "%s",
-          "type": "number",
-          "example": "10"
-        }
-      ],
-      "translate": true,
-      "zh": "挖开任意狮鹫洞穴时，获得 %s 硬币。",
-      "source_items": [
-        "FOUR_EYED_FISH"
-      ],
-      "segments": [
-        {
-          "text": "Gain ",
-          "zh": "时，获得 ",
-          "color": "§7",
-          "order": 3
-        },
-        {
-          "text": "%s coins ",
-          "zh": "%s 硬币",
-          "color": "§6",
-          "order": 4
-        },
-        {
-          "text": "when digging up ",
-          "zh": "挖开",
-          "color": "§7",
-          "order": 0
-        },
-        {
-          "text": "any ",
-          "zh": "任意",
-          "color": "§7",
-          "order": 1
-        },
-        {
-          "text": "Griffin Burrow",
-          "zh": "狮鹫洞穴",
-          "color": "§e",
-          "order": 2
-        },
-        {
-          "text": ".",
-          "zh": "。",
-          "color": "§7",
-          "order": 5
-        }
-      ],
-      "samples": [
-        [
-          "§7Gain §6+2,000 coins §7when digging up",
-          "§7any §eGriffin Burrow§7."
-        ]
-      ]
-    },
-    {
-      "id": "neu_fee513219256",
-      "context": "物品 Lore 整句；FOUR_EYED_FISH",
-      "raw": "§7Grants §b%1$s✯ Magic Find§7 and §a%2$s❈ §aDefense§7.",
-      "text": "Grants %1$s✯ Magic Find and %2$s❈ Defense.",
-      "placeholders": [
-        {
-          "token": "%1$s",
-          "type": "number",
-          "example": "10"
-        },
-        {
-          "token": "%2$s",
-          "type": "number",
-          "example": "10"
-        }
-      ],
-      "translate": true,
-      "zh": "✯ 魔法寻宝 %1$s 与 ❈ 防御力 %2$s。",
-      "source_items": [
-        "FOUR_EYED_FISH"
-      ],
-      "segments": [
-        {
-          "text": "Grants ",
-          "zh": "",
-          "color": "§7",
-          "omit": true
-        },
-        {
-          "text": "%1$s✯ Magic Find",
-          "zh": "✯ 魔法寻宝 %1$s ",
-          "color": "§b"
-        },
-        {
-          "text": " and ",
-          "zh": "与 ",
-          "color": "§7"
-        },
-        {
-          "text": "%2$s❈ Defense",
-          "zh": "❈ 防御力 %2$s",
-          "color": "§a"
-        },
-        {
-          "text": ".",
-          "zh": "。",
-          "color": "§7"
-        }
-      ],
-      "samples": [
-        [
-          "§7Grants §b+13✯ Magic Find§7 and §a+55❈",
-          "§aDefense§7."
-        ]
-      ]
-    },
-    {
       "id": "neu_73ae27eaa46d",
       "context": "物品 Lore 整句；FRACTURED_MONTEZUMA_SOUL;2",
       "raw": "§8Fractured Soul Pet",
@@ -11793,77 +11202,13 @@
       ]
     },
     {
-      "id": "neu_00ec5e1e603a",
-      "context": "物品 Lore 整句；FROG;0",
-      "raw": "§7Grants §6%1$s☘ Foraging Fortune §7for §e%2$s §7seconds every time you jump.",
-      "text": "Grants %1$s☘ Foraging Fortune for %2$s seconds every time you jump.",
-      "placeholders": [
-        {
-          "token": "%1$s",
-          "type": "number",
-          "desc": "服务器显示的数值",
-          "example": "10"
-        },
-        {
-          "token": "%2$s",
-          "type": "number",
-          "desc": "服务器显示的数值",
-          "example": "20"
-        }
-      ],
-      "translate": true,
-      "zh": "每次跳跃时，☘ 伐木时运 %1$s，持续 %2$s 秒。",
-      "source_items": [
-        "FROG;0",
-        "FROG;1",
-        "FROG;2",
-        "FROG;3",
-        "FROG;4",
-        "FROG;5"
-      ],
-      "_review": "no-matching-segment:for ",
-      "segments": [
-        {
-          "color": "§7",
-          "text": "Grants ",
-          "zh": "每次跳跃时，"
-        },
-        {
-          "color": "§6",
-          "text": "%1$s☘ Foraging Fortune ",
-          "zh": "☘ 伐木时运 %1$s"
-        },
-        {
-          "color": "§7",
-          "text": "for ",
-          "zh": "，持续 "
-        },
-        {
-          "color": "§e",
-          "text": "%2$s ",
-          "zh": "%2$s "
-        },
-        {
-          "color": "§7",
-          "text": "seconds every time you jump.",
-          "zh": "秒。"
-        }
-      ],
-      "samples": [
-        [
-          "§7Grants §610 Foraging Fortune §7for",
-          "§e20 §7seconds every time you jump."
-        ]
-      ]
-    },
-    {
       "id": "neu_9341a2d1c170",
       "context": "物品 Lore 整句；FROG;2",
-      "raw": "§6Happy Tree Friends",
-      "text": "Happy Tree Friends",
+      "raw": "§6Froggy Frenzy",
+      "text": "Froggy Frenzy",
       "placeholders": [],
       "translate": true,
-      "zh": "欢乐树的朋友们",
+      "zh": "蛙群狂欢",
       "source_items": [
         "FROG;2",
         "FROG;3",
@@ -11872,7 +11217,7 @@
       ],
       "samples": [
         [
-          "§6Happy Tree Friends"
+          "§6Froggy Frenzy"
         ]
       ]
     },
@@ -12268,7 +11613,12 @@
     },
     {
       "id": "neu_de2b76c920b1",
-      "map_refs": [{"text": "Crimson Isle", "zh": "绯红岛"}],
+      "map_refs": [
+        {
+          "text": "Crimson Isle",
+          "zh": "绯红岛"
+        }
+      ],
       "context": "物品 Lore 整句；FROST_WISP;2",
       "raw": "§7While in combat on the Crimson Isle, spawn a pool every §a%1$ss§7. Bathing in it heals §c%2$s❤ §7now and §c%3$s❤§7/s for §a%4$ss§7.",
       "text": "While in combat on the Crimson Isle, spawn a pool every %1$ss. Bathing in it heals %2$s❤ now and %3$s❤/s for %4$ss.",
@@ -12359,65 +11709,6 @@
           "§7spawn a pool every §a8s§7.",
           "§7Bathing in it heals §c15%❤ §7now and",
           "§c4%❤§7/s for §a8s§7."
-        ]
-      ]
-    },
-    {
-      "id": "neu_4e110ff843fa",
-      "mob_refs": [{"text": "Zombies", "zh": "僵尸"}],
-      "context": "物品 Lore 整句；GHOUL;3",
-      "raw": "§7Gain §b%sx §7Combat XP against §aZombies§7.",
-      "text": "Gain %sx Combat XP against Zombies.",
-      "placeholders": [
-        {
-          "token": "%s",
-          "type": "multiplier_increase",
-          "desc": "服务器显示的数值",
-          "example": "1.5"
-        }
-      ],
-      "translate": true,
-      "zh": "击杀僵尸时，获得的战斗经验提升 %s 倍。",
-      "source_items": [
-        "GHOUL;3",
-        "GHOUL;4"
-      ],
-      "segments": [
-        {
-          "color": "§7",
-          "text": "Gain ",
-          "zh": "击杀",
-          "order": 0
-        },
-        {
-          "color": "§b",
-          "text": "%sx ",
-          "zh": "%s 倍",
-          "order": 3
-        },
-        {
-          "color": "§7",
-          "text": "Combat XP against ",
-          "zh": "时，获得的战斗经验提升 ",
-          "order": 2
-        },
-        {
-          "color": "§a",
-          "text": "Zombies",
-          "zh": "僵尸",
-          "order": 1
-        },
-        {
-          "color": "§7",
-          "text": ".",
-          "zh": "。",
-          "order": 4
-        }
-      ],
-      "samples": [
-        [
-          "§7Gain §b10x §7Combat XP against",
-          "§aZombies§7."
         ]
       ]
     },
@@ -13311,7 +12602,12 @@
     },
     {
       "id": "neu_b35260dcd547",
-      "item_refs": [{"text": "goblin eggs", "zh": "哥布林蛋"}],
+      "item_refs": [
+        {
+          "text": "goblin eggs",
+          "zh": "哥布林蛋"
+        }
+      ],
       "context": "物品 Lore 整句；GOBLIN;4",
       "raw": "§7Increases the chance of finding rare goblin eggs by §a%s§7.",
       "text": "Increases the chance of finding rare goblin eggs by %s.",
@@ -13722,95 +13018,6 @@
       ]
     },
     {
-      "id": "neu_2ff568eeef41",
-      "context": "物品 Lore 整句；GRANDMAS_KNITTING_NEEDLE",
-      "raw": "§7Can be applied to §fGrandma Wolf §7pets. §7Grants §b%1$s ✯ Magic Find §7when §7getting a combo of §a%2$s §7or above.",
-      "text": "Can be applied to Grandma Wolf pets. Grants %1$s ✯ Magic Find when getting a combo of %2$s or above.",
-      "placeholders": [
-        {
-          "token": "%1$s",
-          "type": "number",
-          "example": "+5%",
-          "desc": "魔法寻宝加成（带 %）"
-        },
-        {
-          "token": "%2$s",
-          "type": "number",
-          "example": "50",
-          "desc": "所需连杀数"
-        }
-      ],
-      "translate": true,
-      "zh": "可用于狼外婆宠物。连杀数达到 %2$s 及以上时，获得 %1$s ✯ 魔法寻宝。",
-      "source_items": [
-        "GRANDMAS_KNITTING_NEEDLE"
-      ],
-      "segments": [
-        {
-          "text": "Can be applied to ",
-          "zh": "可用于",
-          "color": "§7",
-          "order": 0
-        },
-        {
-          "text": "Grandma Wolf ",
-          "zh": "狼外婆",
-          "color": "§f",
-          "order": 1
-        },
-        {
-          "text": "pets. ",
-          "zh": "宠物。连杀数达到 ",
-          "color": "§7",
-          "order": 2
-        },
-        {
-          "text": "Grants ",
-          "zh": "获得 ",
-          "color": "§7",
-          "order": 5
-        },
-        {
-          "text": "%1$s ✯ Magic Find ",
-          "zh": "%1$s ✯ 魔法寻宝",
-          "color": "§b",
-          "order": 6
-        },
-        {
-          "text": "when ",
-          "zh": "。",
-          "color": "§7",
-          "order": 7
-        },
-        {
-          "text": "getting a combo of ",
-          "zh": "",
-          "color": "§7",
-          "order": 8,
-          "omit": true
-        },
-        {
-          "text": "%2$s ",
-          "zh": "%2$s ",
-          "color": "§a",
-          "order": 3
-        },
-        {
-          "text": "or above.",
-          "zh": "及以上时，",
-          "color": "§7",
-          "order": 4
-        }
-      ],
-      "samples": [
-        [
-          "§7Can be applied to §fGrandma Wolf §7pets.",
-          "§7Grants §b+5% ✯ Magic Find §7when",
-          "§7getting a combo of §a50 §7or above."
-        ]
-      ]
-    },
-    {
       "id": "neu_9ac61077815c",
       "context": "物品 Lore 整句；GRANDMA_WOLF;0",
       "raw": "§7Gain buffs for combo kills. Effects stack as you increase your combo.",
@@ -13893,9 +13100,24 @@
         "GRANDMA_WOLF;1"
       ],
       "segments": [
-        {"color": "§8", "text": "+", "zh": "+", "order": 1},
-        {"color": "§3", "text": "%s☯ ", "zh": "%s☯", "order": 2},
-        {"color": "§3", "text": "Combat Wisdom", "zh": "战斗智慧: ", "order": 0}
+        {
+          "color": "§8",
+          "text": "+",
+          "zh": "+",
+          "order": 1
+        },
+        {
+          "color": "§3",
+          "text": "%s☯ ",
+          "zh": "%s☯",
+          "order": 2
+        },
+        {
+          "color": "§3",
+          "text": "Combat Wisdom",
+          "zh": "战斗智慧: ",
+          "order": 0
+        }
       ],
       "samples": [
         [
@@ -13905,7 +13127,12 @@
     },
     {
       "id": "neu_9111b777a052",
-      "mob_refs": [{"text": "Mythological mobs", "zh": "神话生物"}],
+      "mob_refs": [
+        {
+          "text": "Mythological mobs",
+          "zh": "神话生物"
+        }
+      ],
       "context": "物品 Lore 整句；GRIFFIN;0",
       "raw": "§c%s §7types of §2 Mythological §7mobs can §7spawn from §eGriffin Burrows§7. Their §7stats scale with your Griffin’s §7rarity.",
       "text": "%s types of  Mythological mobs can spawn from Griffin Burrows. Their stats scale with your Griffin’s rarity.",
@@ -13996,91 +13223,6 @@
         ],
         [
           "§c12 §7types of §2 Mythological §7mobs can",
-          "§7spawn from §eGriffin Burrows§7. Their",
-          "§7stats scale with your Griffin’s",
-          "§7rarity."
-        ]
-      ]
-    },
-    {
-      "id": "neu_96084bdacd02",
-      "mob_refs": [{"text": "Mythological mobs", "zh": "神话生物"}],
-      "context": "物品 Lore 整句；GRIFFIN;2",
-      "raw": "§c%s §7types of §2✿ Mythological §7mobs can §7spawn from §eGriffin Burrows§7. Their §7stats scale with your Griffin’s §7rarity.",
-      "text": "%s types of ✿ Mythological mobs can spawn from Griffin Burrows. Their stats scale with your Griffin’s rarity.",
-      "placeholders": [
-        {
-          "token": "%s",
-          "type": "number",
-          "example": "12"
-        }
-      ],
-      "translate": true,
-      "zh": "狮鹫洞穴中可出现 %s 种 ✿ 神话生物，其属性随你的狮鹫宠物稀有度提高而增强。",
-      "source_items": [
-        "GRIFFIN;2",
-        "GRIFFIN;3"
-      ],
-      "segments": [
-        {
-          "text": "%s ",
-          "zh": "%s ",
-          "color": "§c",
-          "order": 2
-        },
-        {
-          "text": "types of ",
-          "zh": "种 ",
-          "color": "§7",
-          "order": 3
-        },
-        {
-          "text": "✿ Mythological ",
-          "zh": "✿ 神话生物",
-          "color": "§2",
-          "order": 4
-        },
-        {
-          "text": "mobs can ",
-          "zh": "",
-          "color": "§7",
-          "order": 8,
-          "omit": true
-        },
-        {
-          "text": "spawn from ",
-          "zh": "中可出现 ",
-          "color": "§7",
-          "order": 1
-        },
-        {
-          "text": "Griffin Burrows",
-          "zh": "狮鹫洞穴",
-          "color": "§e",
-          "order": 0
-        },
-        {
-          "text": ". Their ",
-          "zh": "，其属性随你的",
-          "color": "§7",
-          "order": 5
-        },
-        {
-          "text": "stats scale with your Griffin’s ",
-          "zh": "狮鹫宠物",
-          "color": "§7",
-          "order": 6
-        },
-        {
-          "text": "rarity.",
-          "zh": "稀有度提高而增强。",
-          "color": "§7",
-          "order": 7
-        }
-      ],
-      "samples": [
-        [
-          "§c12 §7types of §2✿ Mythological §7mobs can",
           "§7spawn from §eGriffin Burrows§7. Their",
           "§7stats scale with your Griffin’s",
           "§7rarity."
@@ -14452,133 +13594,6 @@
       "samples": [
         [
           "§7Speed: §f+{SPEED}"
-        ]
-      ]
-    },
-    {
-      "id": "neu_8b2ec6244250",
-      "context": "物品 Lore 整句；HEDGEHOG;4",
-      "raw": "§7Deal §a%s§7 more damage to §2 Pests§7.",
-      "text": "Deal %s more damage to  Pests.",
-      "placeholders": [
-        {
-          "token": "%s",
-          "type": "number",
-          "desc": "服务器显示的数值",
-          "example": "10%"
-        }
-      ],
-      "translate": true,
-      "zh": "对  害虫造成的伤害提高 %s。",
-      "source_items": [
-        "HEDGEHOG;4"
-      ],
-      "_review": "no-matching-segment:%s",
-      "segments": [
-        {
-          "color": "§7",
-          "text": "Deal ",
-          "zh": "对 ",
-          "order": 0
-        },
-        {
-          "color": "§a",
-          "text": "%s",
-          "zh": "%s",
-          "order": 3
-        },
-        {
-          "color": "§7",
-          "text": " more damage to ",
-          "zh": "造成的伤害提高 ",
-          "order": 2
-        },
-        {
-          "color": "§2",
-          "text": " Pests",
-          "zh": " 害虫",
-          "order": 1
-        },
-        {
-          "color": "§7",
-          "text": ".",
-          "zh": "。",
-          "order": 4
-        }
-      ],
-      "samples": [
-        [
-          "§7Deal §a10%§7 more damage to §2 Pests§7."
-        ]
-      ]
-    },
-    {
-      "id": "neu_cac0b3bc175b",
-      "context": "物品 Lore 整句；HEDGEHOG;4",
-      "raw": "§7Grants §6%1$s☘ Farming Fortune §7and §e%2$s Overbloom §7on §2 Pests§7.",
-      "text": "Grants %1$s☘ Farming Fortune and %2$s Overbloom on  Pests.",
-      "placeholders": [
-        {
-          "token": "%1$s",
-          "type": "number",
-          "desc": "服务器显示的数值",
-          "example": "+10"
-        },
-        {
-          "token": "%2$s",
-          "type": "number",
-          "desc": "服务器显示的数值",
-          "example": "+10"
-        }
-      ],
-      "translate": true,
-      "zh": "☘ 农业时运 %1$s 与  过度绽放 %2$s，对  害虫生效。",
-      "source_items": [
-        "HEDGEHOG;4"
-      ],
-      "_review": "no-matching-segment:%1$s☘ Farming Fortune ",
-      "segments": [
-        {
-          "color": "§7",
-          "text": "Grants ",
-          "zh": "",
-          "omit": true
-        },
-        {
-          "color": "§6",
-          "text": "%1$s☘ Farming Fortune ",
-          "zh": "☘ 农业时运 %1$s "
-        },
-        {
-          "color": "§7",
-          "text": "and ",
-          "zh": "与 "
-        },
-        {
-          "color": "§e",
-          "text": "%2$s Overbloom ",
-          "zh": " 过度绽放 %2$s"
-        },
-        {
-          "color": "§7",
-          "text": "on ",
-          "zh": "，对 "
-        },
-        {
-          "color": "§2",
-          "text": " Pests",
-          "zh": " 害虫"
-        },
-        {
-          "color": "§7",
-          "text": ".",
-          "zh": "生效。"
-        }
-      ],
-      "samples": [
-        [
-          "§7Grants §6+10 Farming Fortune §7and",
-          "§e+10 Overbloom §7on §2 Pests§7."
         ]
       ]
     },
@@ -15413,7 +14428,12 @@
     },
     {
       "id": "neu_0c745cc0e557",
-      "currency_refs": [{"text": "coins", "zh": "硬币"}],
+      "currency_refs": [
+        {
+          "text": "coins",
+          "zh": "硬币"
+        }
+      ],
       "context": "物品 Lore 整句；HOUND;3",
       "raw": "§7Gain §a%s §7coins per monster kill",
       "text": "Gain %s coins per monster kill",
@@ -15476,44 +14496,58 @@
     {
       "id": "neu_bc9e6ca333bf",
       "context": "物品 Lore 整句；HOUND;3",
-      "raw": "§7Increases the chance for monsters to drop their armor by §a%s§7.",
-      "text": "Increases the chance for monsters to drop their armor by %s.",
+      "raw": "§7Highlights §5Trapper Animals §7within §a%s §7blocks.",
+      "text": "Highlights Trapper Animals within %s blocks.",
       "placeholders": [
         {
           "token": "%s",
           "type": "number",
-          "desc": "服务器显示的数值",
-          "example": "10%"
+          "example": "30",
+          "desc": "高亮探测半径格数"
         }
       ],
       "translate": true,
-      "zh": "怪物掉落其身上护甲的几率提高 %s。",
+      "zh": "高亮显示 %s 格内的捕猎动物。",
       "source_items": [
         "HOUND;3",
         "HOUND;4"
       ],
-      "_review": "no-matching-segment:Increases the chance for monsters to drop their armor by ",
       "segments": [
         {
           "color": "§7",
-          "text": "Increases the chance for monsters to drop their armor by ",
-          "zh": "怪物掉落其身上护甲的几率提高 "
+          "text": "Highlights ",
+          "zh": "高亮显示 ",
+          "order": 0
         },
         {
-          "color": "§a",
-          "text": "%s",
-          "zh": "%s"
+          "color": "§5",
+          "text": "Trapper Animals ",
+          "zh": "捕猎动物",
+          "order": 3
         },
         {
           "color": "§7",
-          "text": ".",
-          "zh": "。"
+          "text": "within ",
+          "zh": "格内的",
+          "order": 2
+        },
+        {
+          "color": "§a",
+          "text": "%s ",
+          "zh": "%s ",
+          "order": 1
+        },
+        {
+          "color": "§7",
+          "text": "blocks.",
+          "zh": "。",
+          "order": 4
         }
       ],
       "samples": [
         [
-          "§7Increases the chance for monsters",
-          "§7to drop their armor by §a10%§7."
+          "§7Highlights §5Trapper Animals §7within §a30",
+          "§7blocks."
         ]
       ]
     },
@@ -15536,7 +14570,12 @@
     },
     {
       "id": "neu_14208a25f53c",
-      "mob_refs": [{"text": "Wolves", "zh": "狼"}],
+      "mob_refs": [
+        {
+          "text": "Wolves",
+          "zh": "狼"
+        }
+      ],
       "context": "物品 Lore 整句；HOUND;4",
       "raw": "§7Gain §b%sx §7Combat XP against §aWolves§7.",
       "text": "Gain %sx Combat XP against Wolves.",
@@ -16398,7 +15437,12 @@
     },
     {
       "id": "neu_dfd02d726b37",
-      "item_refs": [{"text": "Jerry Candies", "zh": "Jerry 糖果"}],
+      "item_refs": [
+        {
+          "text": "Jerry Candies",
+          "zh": "Jerry 糖果"
+        }
+      ],
       "context": "物品 Lore 整句；JERRY;5",
       "raw": "§7Tiny chance to find Jerry Candies when killing mobs",
       "text": "Tiny chance to find Jerry Candies when killing mobs",
@@ -16439,7 +15483,12 @@
     },
     {
       "id": "neu_2eae12304e64",
-      "currency_refs": [{"text": "Crimson Essence", "zh": "绯红精华"}],
+      "currency_refs": [
+        {
+          "text": "Crimson Essence",
+          "zh": "绯红精华"
+        }
+      ],
       "context": "物品 Lore 整句；KUUDRA;0",
       "raw": "§7Grants §a%s §7extra Crimson Essence.",
       "text": "Grants %s extra Crimson Essence.",
@@ -16554,7 +15603,12 @@
     },
     {
       "id": "neu_6f9683754c7c",
-      "map_refs": [{"text": "Crimson Isle", "zh": "绯红岛"}],
+      "map_refs": [
+        {
+          "text": "Crimson Isle",
+          "zh": "绯红岛"
+        }
+      ],
       "context": "物品 Lore 整句；KUUDRA;0",
       "raw": "§8This pet only gains XP on the §cCrimson Isle§8!",
       "text": "This pet only gains XP on the Crimson Isle!",
@@ -16613,7 +15667,12 @@
     },
     {
       "id": "neu_e52c01dd558f",
-      "map_refs": [{"text": "Crimson Isle", "zh": "绯红岛"}],
+      "map_refs": [
+        {
+          "text": "Crimson Isle",
+          "zh": "绯红岛"
+        }
+      ],
       "context": "物品 Lore 整句；KUUDRA;2",
       "raw": "§7Grants §6%s☘ Mining Fortune §7while on the §cCrimson Isle§7.",
       "text": "Grants %s☘ Mining Fortune while on the Crimson Isle.",
@@ -16674,7 +15733,12 @@
     },
     {
       "id": "neu_5db2fd454349",
-      "map_refs": [{"text": "Crimson Isle", "zh": "绯红岛"}],
+      "map_refs": [
+        {
+          "text": "Crimson Isle",
+          "zh": "绯红岛"
+        }
+      ],
       "context": "物品 Lore 整句；KUUDRA;3",
       "raw": "§7Grants §6%s Trophy Chance §7while on the §cCrimson Isle§7.",
       "text": "Grants %s Trophy Chance while on the Crimson Isle.",
@@ -17627,78 +16691,6 @@
       ]
     },
     {
-      "id": "neu_79900652851e",
-      "map_refs": [{"text": "Glacite Mineshafts", "zh": "极冰矿井"}],
-      "context": "物品 Lore 整句；MAMMOTH;4",
-      "raw": "§7Gain a §a%s §7chance for mobs to not inflict §b❄ Cold §7when damaging you in the §bGlacite Mineshafts§7.",
-      "text": "Gain a %s chance for mobs to not inflict ❄ Cold when damaging you in the Glacite Mineshafts.",
-      "placeholders": [
-        {
-          "token": "%s",
-          "type": "number",
-          "desc": "服务器显示的数值",
-          "example": "10%"
-        }
-      ],
-      "translate": true,
-      "zh": "在极冰矿井中受到生物伤害时，有 %s 的几率不会被施加 ❄ 寒冷。",
-      "source_items": [
-        "MAMMOTH;4"
-      ],
-      "_review": "no-matching-segment:%s ",
-      "segments": [
-        {
-          "color": "§7",
-          "text": "Gain a ",
-          "zh": "中受到生物伤害时，有 ",
-          "order": 2
-        },
-        {
-          "color": "§a",
-          "text": "%s ",
-          "zh": "%s",
-          "order": 3
-        },
-        {
-          "color": "§7",
-          "text": "chance for mobs to not inflict ",
-          "zh": " 的几率不会被施加 ",
-          "order": 4
-        },
-        {
-          "color": "§b",
-          "text": "❄ Cold ",
-          "zh": "❄ 寒冷",
-          "order": 5
-        },
-        {
-          "color": "§7",
-          "text": "when damaging you in the ",
-          "zh": "在",
-          "order": 0
-        },
-        {
-          "color": "§b",
-          "text": "Glacite Mineshafts",
-          "zh": "极冰矿井",
-          "order": 1
-        },
-        {
-          "color": "§7",
-          "text": ".",
-          "zh": "。",
-          "order": 6
-        }
-      ],
-      "samples": [
-        [
-          "§7Gain a §a10% §7chance for mobs to not",
-          "§7inflict §b❄ Cold §7when damaging you in",
-          "§7the §bGlacite Mineshafts§7."
-        ]
-      ]
-    },
-    {
       "id": "neu_a7433bdcd720",
       "context": "物品 Lore 整句；MAMMOTH;4",
       "raw": "§6Tusk Luck",
@@ -17716,97 +16708,6 @@
       ]
     },
     {
-      "id": "neu_452c5660d3d6",
-      "map_refs": [{"text": "Glacite Tunnels", "zh": "极冰隧道"}, {"text": "Glacite Mineshafts", "zh": "极冰矿井"}],
-      "context": "物品 Lore 整句；MAMMOTH;4",
-      "raw": "§7Gain §b%1$s✯ Magic Find §7for every %2$s §6☘ Mining Fortune§7, doubled in the §bGlacite Tunnels §7and §bGlacite Mineshafts§7.",
-      "text": "Gain %1$s✯ Magic Find for every %2$s ☘ Mining Fortune, doubled in the Glacite Tunnels and Glacite Mineshafts.",
-      "placeholders": [
-        {
-          "token": "%1$s",
-          "type": "number",
-          "desc": "服务器显示的数值",
-          "example": "+10"
-        },
-        {
-          "token": "%2$s",
-          "type": "number",
-          "desc": "服务器显示的数值",
-          "example": "100"
-        }
-      ],
-      "translate": true,
-      "zh": "每拥有 %2$s ☘ 挖掘时运，获得 %1$s ✯ 魔法寻宝，在极冰隧道和极冰矿井中效果翻倍。",
-      "source_items": [
-        "MAMMOTH;4"
-      ],
-      "_review": "no-matching-segment:%1$s✯ Magic Find ",
-      "segments": [
-        {
-          "color": "§7",
-          "text": "Gain ",
-          "zh": "，获得 ",
-          "order": 2
-        },
-        {
-          "color": "§b",
-          "text": "%1$s✯ Magic Find ",
-          "zh": "%1$s ✯ 魔法寻宝",
-          "order": 3
-        },
-        {
-          "color": "§7",
-          "text": "for every %2$s ",
-          "zh": "每拥有 %2$s ",
-          "order": 0
-        },
-        {
-          "color": "§6",
-          "text": "☘ Mining Fortune",
-          "zh": "☘ 挖掘时运",
-          "order": 1
-        },
-        {
-          "color": "§7",
-          "text": ", doubled in the ",
-          "zh": "，在",
-          "order": 4
-        },
-        {
-          "color": "§b",
-          "text": "Glacite Tunnels ",
-          "zh": "极冰隧道",
-          "order": 5
-        },
-        {
-          "color": "§7",
-          "text": "and ",
-          "zh": "和",
-          "order": 6
-        },
-        {
-          "color": "§b",
-          "text": "Glacite Mineshafts",
-          "zh": "极冰矿井",
-          "order": 7
-        },
-        {
-          "color": "§7",
-          "text": ".",
-          "zh": "中效果翻倍。",
-          "order": 8
-        }
-      ],
-      "samples": [
-        [
-          "§7Gain §b+10✯ Magic Find §7for every",
-          "§7100 §6☘ Mining Fortune§7, doubled in the",
-          "§bGlacite Tunnels §7and §bGlacite",
-          "§bMineshafts§7."
-        ]
-      ]
-    },
-    {
       "id": "neu_3e7bfa99ecf1",
       "context": "物品 Lore 整句；MAMMOTH;4",
       "raw": "§6Corpse Crusher",
@@ -17820,78 +16721,6 @@
       "samples": [
         [
           "§6Corpse Crusher"
-        ]
-      ]
-    },
-    {
-      "id": "neu_02a705ee0f67",
-      "map_refs": [{"text": "Glacite Mineshaft", "zh": "极冰矿井"}],
-      "context": "物品 Lore 整句；MAMMOTH;4",
-      "raw": "§7Gain §6%s☘ Mining Fortune §7for each §bFrozen Corpse §7looted in your current §bGlacite Mineshaft§7.",
-      "text": "Gain %s☘ Mining Fortune for each Frozen Corpse looted in your current Glacite Mineshaft.",
-      "placeholders": [
-        {
-          "token": "%s",
-          "type": "number",
-          "desc": "服务器显示的数值",
-          "example": "+10"
-        }
-      ],
-      "translate": true,
-      "zh": "在当前所处的极冰矿井中，每搜刮一具冰封尸体，获得 %s ☘ 挖掘时运。",
-      "source_items": [
-        "MAMMOTH;4"
-      ],
-      "_review": "no-matching-segment:%s☘ Mining Fortune ",
-      "segments": [
-        {
-          "color": "§7",
-          "text": "Gain ",
-          "zh": "，获得 ",
-          "order": 4
-        },
-        {
-          "color": "§6",
-          "text": "%s☘ Mining Fortune ",
-          "zh": "%s ☘ 挖掘时运",
-          "order": 5
-        },
-        {
-          "color": "§7",
-          "text": "for each ",
-          "zh": "中，每搜刮一具",
-          "order": 2
-        },
-        {
-          "color": "§b",
-          "text": "Frozen Corpse ",
-          "zh": "冰封尸体",
-          "order": 3
-        },
-        {
-          "color": "§7",
-          "text": "looted in your current ",
-          "zh": "在当前所处的",
-          "order": 0
-        },
-        {
-          "color": "§b",
-          "text": "Glacite Mineshaft",
-          "zh": "极冰矿井",
-          "order": 1
-        },
-        {
-          "color": "§7",
-          "text": ".",
-          "zh": "。",
-          "order": 6
-        }
-      ],
-      "samples": [
-        [
-          "§7Gain §6+10☘ Mining Fortune §7for each",
-          "§bFrozen Corpse §7looted in your",
-          "§7current §bGlacite Mineshaft§7."
         ]
       ]
     },
@@ -18299,7 +17128,12 @@
     },
     {
       "id": "neu_3d9db1be00df",
-      "map_refs": [{"text": "Crystal Nucleus", "zh": "水晶核心"}],
+      "map_refs": [
+        {
+          "text": "Crystal Nucleus",
+          "zh": "水晶核心"
+        }
+      ],
       "context": "物品 Lore 整句；MOLE;4",
       "raw": "§7The §5Crystal Nucleus §7has a §a%s §7chance to drop an additional item.",
       "text": "The Crystal Nucleus has a %s chance to drop an additional item.",
@@ -18449,7 +17283,12 @@
     },
     {
       "id": "neu_f140adce2f76",
-      "map_refs": [{"text": "The Park", "zh": "公园"}],
+      "map_refs": [
+        {
+          "text": "The Park",
+          "zh": "公园"
+        }
+      ],
       "context": "物品 Lore 整句；MONKEY;4",
       "raw": "§7Grants §f%s✦ Speed §7while in §aThe Park§7.",
       "text": "Grants %s✦ Speed while in The Park.",
@@ -18524,7 +17363,12 @@
     },
     {
       "id": "neu_8afa0ad3edd6",
-      "map_refs": [{"text": "The Park", "zh": "公园"}],
+      "map_refs": [
+        {
+          "text": "The Park",
+          "zh": "公园"
+        }
+      ],
       "context": "物品 Lore 整句；MONKEY;4",
       "raw": "§7Grants §2%s Sweep §7while in §aThe Park§7.",
       "text": "Grants %s Sweep while in The Park.",
@@ -18603,7 +17447,12 @@
     },
     {
       "id": "neu_b594d649097e",
-      "item_refs": [{"text": "Mushroom", "zh": "蘑菇"}],
+      "item_refs": [
+        {
+          "text": "Mushroom",
+          "zh": "蘑菇"
+        }
+      ],
       "context": "物品 Lore 整句；MOOSHROOM_COW;0",
       "raw": "§7You have a §a%s §7chance to drop a Mushroom when farming crops.",
       "text": "You have a %s chance to drop a Mushroom when farming crops.",
@@ -18753,7 +17602,16 @@
     },
     {
       "id": "neu_681d7fe23b14",
-      "item_refs": [{"text": "Tasty Cheese", "zh": "美味奶酪"}, {"text": "Dung", "zh": "粪便"}],
+      "item_refs": [
+        {
+          "text": "Tasty Cheese",
+          "zh": "美味奶酪"
+        },
+        {
+          "text": "Dung",
+          "zh": "粪便"
+        }
+      ],
       "context": "物品 Lore 整句；MOOSHROOM_COW;4",
       "raw": "§7You have a §a%s §7chance to find §aTasty Cheese §7or §aDung §7when farming crops.",
       "text": "You have a %s chance to find Tasty Cheese or Dung when farming crops.",
@@ -18903,7 +17761,12 @@
     },
     {
       "id": "neu_9ac68fefd174",
-      "map_refs": [{"text": "The Garden", "zh": "花园"}],
+      "map_refs": [
+        {
+          "text": "The Garden",
+          "zh": "花园"
+        }
+      ],
       "context": "物品 Lore 整句；MOSQUITO;2",
       "raw": "§7Gain §6%s☘ Sugar Cane Fortune§7 for every unique visitor you've served in §aThe Garden§7.",
       "text": "Gain %s☘ Sugar Cane Fortune for every unique visitor you've served in The Garden.",
@@ -19006,7 +17869,12 @@
     },
     {
       "id": "neu_8ef61f5727f6",
-      "item_refs": [{"text": "Pest Traps", "zh": "害虫陷阱"}],
+      "item_refs": [
+        {
+          "text": "Pest Traps",
+          "zh": "害虫陷阱"
+        }
+      ],
       "context": "物品 Lore 整句；MOSQUITO;4",
       "raw": "§7When collected, §2Pest Traps §7will catch the next pest §a%s §7faster.",
       "text": "When collected, Pest Traps will catch the next pest %s faster.",
@@ -19411,7 +18279,16 @@
     },
     {
       "id": "neu_ecb085fdcccb",
-      "item_refs": [{"text": "Jelly", "zh": "果冻"}, {"text": "Plant Matter", "zh": "植物残料"}],
+      "item_refs": [
+        {
+          "text": "Jelly",
+          "zh": "果冻"
+        },
+        {
+          "text": "Plant Matter",
+          "zh": "植物残料"
+        }
+      ],
       "context": "物品 Lore 整句；ORCHID_MANTIS;4",
       "raw": "§7You have a §a%s §7chance to find §aJelly §7or §aPlant Matter §7when farming crops.",
       "text": "You have a %s chance to find Jelly or Plant Matter when farming crops.",
@@ -19500,7 +18377,12 @@
     },
     {
       "id": "neu_37a9b1420b28",
-      "currency_refs": [{"text": "coins", "zh": "硬币"}],
+      "currency_refs": [
+        {
+          "text": "coins",
+          "zh": "硬币"
+        }
+      ],
       "context": "物品 Lore 整句；OWL;4",
       "raw": "§7The more coins you spend on Fann's Sessions, the less coins they will cost in the future. §8(Max %s off).",
       "text": "The more coins you spend on Fann's Sessions, the less coins they will cost in the future. (Max %s off).",
@@ -19841,7 +18723,12 @@
     },
     {
       "id": "neu_5e89cbe78a91",
-      "mob_refs": [{"text": "Parrot", "zh": "鹦鹉"}],
+      "mob_refs": [
+        {
+          "text": "Parrot",
+          "zh": "鹦鹉"
+        }
+      ],
       "context": "物品 Lore 整句；PARROT;4",
       "raw": "§6Parrot Feather Infusion",
       "text": "Parrot Feather Infusion",
@@ -19859,7 +18746,12 @@
     },
     {
       "id": "neu_2abfed6a4a73",
-      "item_refs": [{"text": "God Potions", "zh": "神药"}],
+      "item_refs": [
+        {
+          "text": "God Potions",
+          "zh": "神药"
+        }
+      ],
       "context": "物品 Lore 整句；PARROT;4",
       "raw": "§7When summoned or in your Pets menu, boost the duration of consumed §cGod Potions §7and §cMixins §7by §a%s§7.",
       "text": "When summoned or in your Pets menu, boost the duration of consumed God Potions and Mixins by %s.",
@@ -20121,7 +19013,12 @@
     },
     {
       "id": "neu_5aa9b0e58f14",
-      "map_refs": [{"text": "Glacite Tunnels", "zh": "极冰隧道"}],
+      "map_refs": [
+        {
+          "text": "Glacite Tunnels",
+          "zh": "极冰隧道"
+        }
+      ],
       "context": "物品 Lore 整句；PENGUIN;4",
       "raw": "§7Grants §b%s☂ Fishing Speed §7while in the §bGlacite Tunnels§7.",
       "text": "Grants %s☂ Fishing Speed while in the Glacite Tunnels.",
@@ -21177,70 +20074,13 @@
       ]
     },
     {
-      "id": "neu_b5023bbf33ce",
-      "context": "物品 Lore 整句；PET_ITEM_LUCKY_CLOVER",
-      "raw": "§7Grants §b%1$s✯ Magic Find§7 and §e%2$s §eOverbloom§7.",
-      "text": "Grants %1$s✯ Magic Find and %2$s Overbloom.",
-      "placeholders": [
-        {
-          "token": "%1$s",
-          "type": "number",
-          "example": "10"
-        },
-        {
-          "token": "%2$s",
-          "type": "number",
-          "example": "10"
-        }
-      ],
-      "translate": true,
-      "zh": "✯ 魔法寻宝 %1$s 与  过度绽放 %2$s。",
-      "source_items": [
-        "PET_ITEM_LUCKY_CLOVER",
-        "POIGNANT_LUCKY_CLOVER"
-      ],
-      "segments": [
-        {
-          "text": "Grants ",
-          "zh": "",
-          "color": "§7",
-          "omit": true
-        },
-        {
-          "text": "%1$s✯ Magic Find",
-          "zh": "✯ 魔法寻宝 %1$s ",
-          "color": "§b"
-        },
-        {
-          "text": " and ",
-          "zh": "与 ",
-          "color": "§7"
-        },
-        {
-          "text": "%2$s Overbloom",
-          "zh": " 过度绽放 %2$s",
-          "color": "§e"
-        },
-        {
-          "text": ".",
-          "zh": "。",
-          "color": "§7"
-        }
-      ],
-      "samples": [
-        [
-          "§7Grants §b+7✯ Magic Find§7 and §e+7",
-          "§eOverbloom§7."
-        ],
-        [
-          "§7Grants §b+13✯ Magic Find§7 and §e+13",
-          "§eOverbloom§7."
-        ]
-      ]
-    },
-    {
       "id": "neu_373621f00fbc",
-      "item_refs": [{"text": "Lucky Clover", "zh": "幸运四叶草"}],
+      "item_refs": [
+        {
+          "text": "Lucky Clover",
+          "zh": "幸运四叶草"
+        }
+      ],
       "context": "物品 Lore 整句；PET_ITEM_LUCKY_CLOVER_DROP",
       "raw": "§7Used to craft the Lucky Clover pet §7item.",
       "text": "Used to craft the Lucky Clover pet item.",
@@ -22479,7 +21319,12 @@
     },
     {
       "id": "neu_f1b0a89bad07",
-      "mob_refs": [{"text": "ammonites", "zh": "菊石"}],
+      "mob_refs": [
+        {
+          "text": "ammonites",
+          "zh": "菊石"
+        }
+      ],
       "context": "物品 Lore 整句；PET_SKIN_AMMONITE_SHELLED",
       "raw": "§aThis skin will allow you to swap §abetween %s shell themed ammonites!",
       "text": "This skin will allow you to swap between %s shell themed ammonites!",
@@ -24871,7 +23716,12 @@
     },
     {
       "id": "neu_b018e11acdfa",
-      "map_refs": [{"text": "Crimson Isle", "zh": "绯红岛"}],
+      "map_refs": [
+        {
+          "text": "Crimson Isle",
+          "zh": "绯红岛"
+        }
+      ],
       "context": "物品 Lore 整句；PET_SKIN_KUUDRA_LOYALTY",
       "raw": "§5This skin adapts to your Crimson Isle §5Faction!",
       "text": "This skin adapts to your Crimson Isle Faction!",
@@ -27085,8 +25935,19 @@
     },
     {
       "id": "neu_8ef07166a481",
-      "currency_refs": [{"text": "Coin", "zh": "硬币", "currency": "Coins"}],
-      "mob_refs": [{"text": "Shiny Pigs", "zh": "闪亮猪"}],
+      "currency_refs": [
+        {
+          "text": "Coin",
+          "zh": "硬币",
+          "currency": "Coins"
+        }
+      ],
+      "mob_refs": [
+        {
+          "text": "Shiny Pigs",
+          "zh": "闪亮猪"
+        }
+      ],
       "context": "物品 Lore 整句；PIG;0",
       "raw": "§7Increases §6Coin§7 gain from §6Shiny Pigs §7by §a%s§7.",
       "text": "Increases Coin gain from Shiny Pigs by %s.",
@@ -27416,86 +26277,6 @@
       ]
     },
     {
-      "id": "neu_d683f1ff8024",
-      "context": "物品 Lore 整句；PIGMAN;2",
-      "raw": "§7Buffs the §6Pigman Sword §7by §a%1$s §c❁ Damage §7and §a%2$s §c❁ Strength§7.",
-      "text": "Buffs the Pigman Sword by %1$s ❁ Damage and %2$s ❁ Strength.",
-      "placeholders": [
-        {
-          "token": "%1$s",
-          "type": "number",
-          "desc": "服务器显示的数值",
-          "example": "10"
-        },
-        {
-          "token": "%2$s",
-          "type": "number",
-          "desc": "服务器显示的数值",
-          "example": "10"
-        }
-      ],
-      "translate": true,
-      "zh": "猪人剑额外获得 %1$s ❁ 伤害与 %2$s ❁ 力量。",
-      "source_items": [
-        "PIGMAN;2"
-      ],
-      "_review": "no-matching-segment:❁ Damage ",
-      "segments": [
-        {
-          "color": "§7",
-          "text": "Buffs the ",
-          "zh": "",
-          "omit": true
-        },
-        {
-          "color": "§6",
-          "text": "Pigman Sword ",
-          "zh": "猪人剑"
-        },
-        {
-          "color": "§7",
-          "text": "by ",
-          "zh": "额外获得 "
-        },
-        {
-          "color": "§a",
-          "text": "%1$s ",
-          "zh": "%1$s "
-        },
-        {
-          "color": "§c",
-          "text": "❁ Damage ",
-          "zh": "❁ 伤害"
-        },
-        {
-          "color": "§7",
-          "text": "and ",
-          "zh": "与 "
-        },
-        {
-          "color": "§a",
-          "text": "%2$s ",
-          "zh": "%2$s "
-        },
-        {
-          "color": "§c",
-          "text": "❁ Strength",
-          "zh": "❁ 力量"
-        },
-        {
-          "color": "§7",
-          "text": ".",
-          "zh": "。"
-        }
-      ],
-      "samples": [
-        [
-          "§7Buffs the §6Pigman Sword §7by §a10 §c❁",
-          "§cDamage §7and §a10 §c❁ Strength§7."
-        ]
-      ]
-    },
-    {
       "id": "neu_e4b7bcab4fa0",
       "context": "物品 Lore 整句；PIGMAN;3",
       "raw": "§7Buffs the §6Pigman Sword §7by §a%1$s §c Damage §7and §a%2$s §c❁ Strength§7.",
@@ -27694,149 +26475,6 @@
       ]
     },
     {
-      "id": "neu_8b3e04f1cf88",
-      "context": "物品 Lore 整句；PRECURSOR_DRONE;0",
-      "raw": "§7Catching a §3Sea Creature §7has a §a%s §7chance to also give you §6Treasure§7.",
-      "text": "Catching a Sea Creature has a %s chance to also give you Treasure.",
-      "placeholders": [
-        {
-          "token": "%s",
-          "type": "number",
-          "desc": "服务器显示的数值",
-          "example": "10%"
-        }
-      ],
-      "translate": true,
-      "zh": "钓起海洋生物时，有 %s 几率同时获得宝藏。",
-      "source_items": [
-        "PRECURSOR_DRONE;0"
-      ],
-      "segments": [
-        {
-          "color": "§7",
-          "text": "Catching a ",
-          "zh": "钓起"
-        },
-        {
-          "color": "§3",
-          "text": "Sea Creature ",
-          "zh": "海洋生物"
-        },
-        {
-          "color": "§7",
-          "text": "has a ",
-          "zh": "时，有 "
-        },
-        {
-          "color": "§a",
-          "text": "%s ",
-          "zh": "%s "
-        },
-        {
-          "color": "§7",
-          "text": "chance to also give you ",
-          "zh": "几率同时获得"
-        },
-        {
-          "color": "§6",
-          "text": "Treasure",
-          "zh": "宝藏"
-        },
-        {
-          "color": "§7",
-          "text": ".",
-          "zh": "。"
-        }
-      ],
-      "samples": [
-        [
-          "§7Catching a §3Sea Creature §7has a §a10%",
-          "§7chance to also give you §6Treasure§7."
-        ]
-      ]
-    },
-    {
-      "id": "neu_84b4e14cec74",
-      "context": "物品 Lore 整句；PRECURSOR_DRONE;0",
-      "raw": "§7You can now ONLY throw your Foraging Axe, but it has §cno throwing penalty §7anymore.",
-      "text": "You can now ONLY throw your Foraging Axe, but it has no throwing penalty anymore.",
-      "placeholders": [],
-      "translate": true,
-      "zh": "现在你只能投掷伐木斧，但它不再受到投掷惩罚。",
-      "source_items": [
-        "PRECURSOR_DRONE;0"
-      ],
-      "_review": "no-matching-segment:You can now ONLY throw your Foraging Axe, but it has ",
-      "segments": [
-        {
-          "color": "§7",
-          "text": "You can now ONLY throw your Foraging Axe, but it has ",
-          "zh": "现在你只能投掷伐木斧，但它"
-        },
-        {
-          "color": "§c",
-          "text": "no throwing penalty ",
-          "zh": "不再受到投掷惩罚"
-        },
-        {
-          "color": "§7",
-          "text": "anymore.",
-          "zh": "。"
-        }
-      ],
-      "samples": [
-        [
-          "§7You can now ONLY throw your",
-          "§7Foraging Axe, but it has §cno throwing",
-          "§cpenalty §7anymore."
-        ]
-      ]
-    },
-    {
-      "id": "neu_a8b43917b363",
-      "context": "物品 Lore 整句；PRECURSOR_DRONE;0",
-      "raw": "§7While mining, each collection progress grants a §a%s §7chance to drop a random enchanted mining item.",
-      "text": "While mining, each collection progress grants a %s chance to drop a random enchanted mining item.",
-      "placeholders": [
-        {
-          "token": "%s",
-          "type": "number",
-          "desc": "服务器显示的数值",
-          "example": "0.005%"
-        }
-      ],
-      "translate": true,
-      "zh": "挖矿时，每增加一次收藏品进度，有 %s 几率掉落一件随机附魔挖矿物品。",
-      "source_items": [
-        "PRECURSOR_DRONE;0"
-      ],
-      "_review": "no-matching-segment:While mining, each collection progress grants a ",
-      "segments": [
-        {
-          "color": "§7",
-          "text": "While mining, each collection progress grants a ",
-          "zh": "挖矿时，每增加一次收藏品进度，有 "
-        },
-        {
-          "color": "§a",
-          "text": "%s ",
-          "zh": "%s "
-        },
-        {
-          "color": "§7",
-          "text": "chance to drop a random enchanted mining item.",
-          "zh": "几率掉落一件随机附魔挖矿物品。"
-        }
-      ],
-      "samples": [
-        [
-          "§7While mining, each collection",
-          "§7progress grants a §a0.005% §7chance to",
-          "§7drop a random enchanted mining item."
-        ]
-      ]
-    },
-    {
       "id": "neu_69f69b90ee7e",
       "context": "物品 Lore 整句；RABBIT;0",
       "raw": "§6Happy Feet",
@@ -27989,7 +26627,14 @@
     },
     {
       "id": "neu_2939d8bd49c0",
-      "currency_refs": [{"text": "Chocolate", "zh": "巧克力", "target_occurrence": 2, "source_occurrence": 1}],
+      "currency_refs": [
+        {
+          "text": "Chocolate",
+          "zh": "巧克力",
+          "target_occurrence": 2,
+          "source_occurrence": 1
+        }
+      ],
       "context": "物品 Lore 整句；RABBIT;5",
       "raw": "§7Increases §6Chocolate Factory §7production by §a+%1$sx§7. Duplicate §aChocolate Rabbits §7that you find grant §6+%2$s Chocolate§7.",
       "text": "Increases Chocolate Factory production by +%1$sx. Duplicate Chocolate Rabbits that you find grant +%2$s Chocolate.",
@@ -28183,45 +26828,44 @@
     {
       "id": "neu_999a7c450850",
       "context": "物品 Lore 整句；RAT;4",
-      "raw": "§7Has a chance to grant a random player §b%1$s✯ Magic Find§7 for §a%2$s §7seconds after finding a yummy piece of Cheese! If the player gets a drop during this buff, you have a §a%3$s §7chance to get it too.",
-      "text": "Has a chance to grant a random player %1$s✯ Magic Find for %2$s seconds after finding a yummy piece of Cheese! If the player gets a drop during this buff, you have a %3$s chance to get it too.",
+      "raw": "§7Has a chance to grant a random player §c%1$s❣ Health Regen§7 for §a%2$s §7seconds after finding a yummy piece of Cheese! If the player gets a drop during this buff, you have a §a%3$s §7chance to get it too.",
+      "text": "Has a chance to grant a random player %1$s❣ Health Regen for %2$s seconds after finding a yummy piece of Cheese! If the player gets a drop during this buff, you have a %3$s chance to get it too.",
       "placeholders": [
         {
           "token": "%1$s",
           "type": "number",
-          "desc": "服务器显示的数值",
-          "example": "+10"
+          "example": "+5",
+          "desc": "生命回复加成"
         },
         {
           "token": "%2$s",
           "type": "number",
-          "desc": "服务器显示的数值",
-          "example": "10"
+          "example": "10",
+          "desc": "持续秒数"
         },
         {
           "token": "%3$s",
           "type": "number",
-          "desc": "服务器显示的数值",
-          "example": "20%"
+          "example": "20%",
+          "desc": "同步获得掉落物概率"
         }
       ],
       "translate": true,
-      "zh": "你找到一块美味奶酪后，有几率使一名随机玩家获得 %1$s ✯ 魔法寻宝，持续 %2$s 秒! 该玩家在此增益期间获得掉落物时，你也有 %3$s 的几率获得同样的掉落物。",
+      "zh": "找到一块美味奶酪后，有概率使一名随机玩家获得 %1$s❣ 生命回复，持续 %2$s 秒! 该玩家在此增益期间获得掉落物时，你也有 %3$s 的概率获得同样的掉落物。",
       "source_items": [
         "RAT;4",
         "RAT;5"
       ],
-      "_review": "no-matching-segment:Has a chance to grant a random player ",
       "segments": [
         {
           "color": "§7",
           "text": "Has a chance to grant a random player ",
-          "zh": "你找到一块美味奶酪后，有几率使一名随机玩家获得 "
+          "zh": "找到一块美味奶酪后，有概率使一名随机玩家获得 "
         },
         {
-          "color": "§b",
-          "text": "%1$s✯ Magic Find",
-          "zh": "%1$s ✯ 魔法寻宝"
+          "color": "§c",
+          "text": "%1$s❣ Health Regen",
+          "zh": "%1$s❣ 生命回复"
         },
         {
           "color": "§7",
@@ -28231,28 +26875,28 @@
         {
           "color": "§a",
           "text": "%2$s ",
-          "zh": "%2$s"
+          "zh": "%2$s "
         },
         {
           "color": "§7",
           "text": "seconds after finding a yummy piece of Cheese! If the player gets a drop during this buff, you have a ",
-          "zh": " 秒! 该玩家在此增益期间获得掉落物时，你也有 "
+          "zh": "秒! 该玩家在此增益期间获得掉落物时，你也有 "
         },
         {
           "color": "§a",
           "text": "%3$s ",
-          "zh": "%3$s"
+          "zh": "%3$s "
         },
         {
           "color": "§7",
           "text": "chance to get it too.",
-          "zh": " 的几率获得同样的掉落物。"
+          "zh": "的概率获得同样的掉落物。"
         }
       ],
       "samples": [
         [
           "§7Has a chance to grant a random",
-          "§7player §b+10✯ Magic Find§7 for §a10",
+          "§7player §c+5 Health Regen§7 for §a10",
           "§7seconds after finding a yummy piece",
           "§7of Cheese! If the player gets a drop",
           "§7during this buff, you have a §a20%",
@@ -28353,7 +26997,12 @@
     },
     {
       "id": "neu_8e5f3642afb1",
-      "map_refs": [{"text": "Jerry's Workshop", "zh": "Jerry 的工坊"}],
+      "map_refs": [
+        {
+          "text": "Jerry's Workshop",
+          "zh": "Jerry 的工坊"
+        }
+      ],
       "context": "物品 Lore 整句；REINDEER;4",
       "raw": "§7Gives §b%1$s☂ Fishing Speed §7and §6%2$s Treasure Chance §7while on §cJerry's Workshop§7.",
       "text": "Gives %1$s☂ Fishing Speed and %2$s Treasure Chance while on Jerry's Workshop.",
@@ -28489,7 +27138,12 @@
     },
     {
       "id": "neu_f24048799d4d",
-      "currency_refs": [{"text": "Ice Essence", "zh": "冰霜精华"}],
+      "currency_refs": [
+        {
+          "text": "Ice Essence",
+          "zh": "冰霜精华"
+        }
+      ],
       "context": "物品 Lore 整句；REINDEER;4",
       "raw": "§7Grants §a%s §7chance of getting double §bIce Essence§7.",
       "text": "Grants %s chance of getting double Ice Essence.",
@@ -28560,64 +27214,6 @@
       "samples": [
         [
           "§6Orbs are Fun"
-        ]
-      ]
-    },
-    {
-      "id": "neu_fcfea356e08c",
-      "context": "物品 Lore 整句；RIFT_FERRET;3",
-      "raw": "§7Gain §a%s §7experience from §bXP Orbs§7.",
-      "text": "Gain %s experience from XP Orbs.",
-      "placeholders": [
-        {
-          "token": "%s",
-          "type": "number",
-          "desc": "服务器显示的数值",
-          "example": "+10%"
-        }
-      ],
-      "translate": true,
-      "gloss": "用户拍板：描述经验球拾取加成时，先写拾取经验球时，再写获得的经验加成；不直译为从经验球获取的经验。数值含服务器原有的正号与百分号。",
-      "zh": "拾取经验球时，获得的经验%s。",
-      "source_items": [
-        "RIFT_FERRET;3"
-      ],
-      "segments": [
-        {
-          "color": "§7",
-          "text": "Gain ",
-          "zh": "拾取",
-          "order": 0
-        },
-        {
-          "color": "§a",
-          "text": "%s ",
-          "zh": "%s",
-          "order": 3
-        },
-        {
-          "color": "§7",
-          "text": "experience from ",
-          "zh": "时，获得的经验",
-          "order": 2
-        },
-        {
-          "color": "§b",
-          "text": "XP Orbs",
-          "zh": "经验球",
-          "order": 1
-        },
-        {
-          "color": "§7",
-          "text": ".",
-          "zh": "。",
-          "order": 4
-        }
-      ],
-      "_review": "omit-needs-review",
-      "samples": [
-        [
-          "§7Gain §a+10% §7experience from §bXP Orbs§7."
         ]
       ]
     },
@@ -28851,8 +27447,18 @@
     },
     {
       "id": "neu_ca7e1bf893ab",
-      "map_refs": [{"text": "Garden", "zh": "花园"}],
-      "currency_refs": [{"text": "Copper", "zh": "铜"}],
+      "map_refs": [
+        {
+          "text": "Garden",
+          "zh": "花园"
+        }
+      ],
+      "currency_refs": [
+        {
+          "text": "Copper",
+          "zh": "铜"
+        }
+      ],
       "context": "物品 Lore 整句；ROSE_DRAGON;4",
       "raw": "§7Gain §a%s §7more §cCopper §7from §aGarden Visitors §7and from analyzing §cMutations§7.",
       "text": "Gain %s more Copper from Garden Visitors and from analyzing Mutations.",
@@ -29176,7 +27782,12 @@
     },
     {
       "id": "neu_2ec685129fdd",
-      "currency_refs": [{"text": "Gemstone Powder", "zh": "宝石粉末"}],
+      "currency_refs": [
+        {
+          "text": "Gemstone Powder",
+          "zh": "宝石粉末"
+        }
+      ],
       "context": "物品 Lore 整句；SCATHA;4",
       "raw": "§7Earn §a%s §dGemstone Powder §7from all sources.",
       "text": "Earn %s Gemstone Powder from all sources.",
@@ -29250,7 +27861,16 @@
     },
     {
       "id": "neu_28d9b982fa16",
-      "item_refs": [{"text": "Bouncy Beach Balls", "zh": "弹力沙滩球"}, {"text": "Giant Bouncy Beach Balls", "zh": "巨型弹力沙滩球"}],
+      "item_refs": [
+        {
+          "text": "Bouncy Beach Balls",
+          "zh": "弹力沙滩球"
+        },
+        {
+          "text": "Giant Bouncy Beach Balls",
+          "zh": "巨型弹力沙滩球"
+        }
+      ],
       "context": "物品 Lore 整句；SEAL;0",
       "raw": "§7Increases your chance of catching §5Bouncy Beach Balls§7 and §6Giant Bouncy Beach Balls§7 during the §9Year of the Seal§7 by §a%s§7.",
       "text": "Increases your chance of catching Bouncy Beach Balls and Giant Bouncy Beach Balls during the Year of the Seal by %s.",
@@ -30410,7 +29030,12 @@
     },
     {
       "id": "neu_a2cf68ddec75",
-      "map_refs": [{"text": "Crimson Isle", "zh": "绯红岛"}],
+      "map_refs": [
+        {
+          "text": "Crimson Isle",
+          "zh": "绯红岛"
+        }
+      ],
       "context": "物品 Lore 整句；SLUG;3",
       "raw": "§7When fishing in the §cCrimson Isle§7, §aSlugfish §7take §a%s §7less time to catch.",
       "text": "When fishing in the Crimson Isle, Slugfish take %s less time to catch.",
@@ -30759,7 +29384,12 @@
     },
     {
       "id": "neu_4c98cec14159",
-      "map_refs": [{"text": "Private Island", "zh": "私人岛屿"}],
+      "map_refs": [
+        {
+          "text": "Private Island",
+          "zh": "私人岛屿"
+        }
+      ],
       "context": "物品 Lore 整句；SNAIL;0",
       "raw": "§9Red Sand Minions §7work §a%s% §7faster §7while on your §bPrivate Island§7.",
       "text": "Red Sand Minions work %s% faster while on your Private Island.",
@@ -31225,128 +29855,6 @@
       ]
     },
     {
-      "id": "neu_f277ff24d733",
-      "context": "物品 Lore 整句；SPIDER;0",
-      "raw": "§7Applies §c%s❁ Strength §7to all §4Arachnal  §7weapons, armor, and equipment you have equipped.",
-      "text": "Applies %s❁ Strength to all Arachnal  weapons, armor, and equipment you have equipped.",
-      "placeholders": [
-        {
-          "token": "%s",
-          "type": "number",
-          "desc": "服务器显示的数值",
-          "example": "+10"
-        }
-      ],
-      "translate": true,
-      "zh": "你已装备的所有节肢类  武器、护甲与装备获得 %s ❁ 力量。",
-      "source_items": [
-        "SPIDER;0",
-        "SPIDER;3",
-        "SPIDER;4",
-        "SPIDER;5"
-      ],
-      "_review": "no-matching-segment:%s❁ Strength ",
-      "segments": [
-        {
-          "color": "§7",
-          "text": "Applies ",
-          "zh": "。",
-          "order": 4
-        },
-        {
-          "color": "§c",
-          "text": "%s❁ Strength ",
-          "zh": "%s ❁ 力量",
-          "order": 3
-        },
-        {
-          "color": "§7",
-          "text": "to all ",
-          "zh": "你已装备的所有",
-          "order": 0
-        },
-        {
-          "color": "§4",
-          "text": "Arachnal  ",
-          "zh": "节肢类  ",
-          "order": 1
-        },
-        {
-          "color": "§7",
-          "text": "weapons, armor, and equipment you have equipped.",
-          "zh": "武器、护甲与装备获得 ",
-          "order": 2
-        }
-      ],
-      "samples": [
-        [
-          "§7Applies §c+10❁ Strength §7to all",
-          "§4Arachnal  §7weapons, armor, and",
-          "§7equipment you have equipped."
-        ]
-      ]
-    },
-    {
-      "id": "neu_4351e8e13605",
-      "context": "物品 Lore 整句；SPIDER;1",
-      "raw": "§7Applies §c%s❁ Strength §7to all §4Arachnal Ж §7weapons, armor, and equipment you have equipped.",
-      "text": "Applies %s❁ Strength to all Arachnal Ж weapons, armor, and equipment you have equipped.",
-      "placeholders": [
-        {
-          "token": "%s",
-          "type": "number",
-          "desc": "服务器显示的数值",
-          "example": "+10"
-        }
-      ],
-      "translate": true,
-      "zh": "你已装备的所有节肢类 Ж 武器、护甲与装备获得 %s ❁ 力量。",
-      "source_items": [
-        "SPIDER;1",
-        "SPIDER;2"
-      ],
-      "_review": "no-matching-segment:%s❁ Strength ",
-      "segments": [
-        {
-          "color": "§7",
-          "text": "Applies ",
-          "zh": "。",
-          "order": 4
-        },
-        {
-          "color": "§c",
-          "text": "%s❁ Strength ",
-          "zh": "%s ❁ 力量",
-          "order": 3
-        },
-        {
-          "color": "§7",
-          "text": "to all ",
-          "zh": "你已装备的所有",
-          "order": 0
-        },
-        {
-          "color": "§4",
-          "text": "Arachnal Ж ",
-          "zh": "节肢类 Ж ",
-          "order": 1
-        },
-        {
-          "color": "§7",
-          "text": "weapons, armor, and equipment you have equipped.",
-          "zh": "武器、护甲与装备获得 ",
-          "order": 2
-        }
-      ],
-      "samples": [
-        [
-          "§7Applies §c+10❁ Strength §7to all",
-          "§4Arachnal Ж §7weapons, armor, and",
-          "§7equipment you have equipped."
-        ]
-      ]
-    },
-    {
       "id": "neu_7a883f32a942",
       "context": "物品 Lore 整句；SPIDER;2",
       "raw": "§6Web-weaver",
@@ -31496,47 +30004,40 @@
     {
       "id": "neu_446ed6c2c108",
       "context": "物品 Lore 整句；SPIDER;5",
-      "raw": "§7Killing mobs grants §c%1$s❁ Strength §7and §b%2$s✯ Magic Find §7for §a%3$ss §7to all players staying within §a%4$s §7blocks of where they died. §8Stacks up to %5$s times.",
-      "text": "Killing mobs grants %1$s❁ Strength and %2$s✯ Magic Find for %3$ss to all players staying within %4$s blocks of where they died. Stacks up to %5$s times.",
+      "raw": "§7Killing mobs grants §c%1$s❁ Strength §7for §a%2$s §7to all players staying within §a%3$s §7blocks of where they died. §8Stacks up to %4$s times.",
+      "text": "Killing mobs grants %1$s❁ Strength for %2$s to all players staying within %3$s blocks of where they died. Stacks up to %4$s times.",
       "placeholders": [
         {
           "token": "%1$s",
           "type": "number",
-          "desc": "服务器显示的数值",
-          "example": "+0.06"
+          "example": "+6",
+          "desc": "力量加成"
         },
         {
           "token": "%2$s",
-          "type": "number",
-          "desc": "服务器显示的数值",
-          "example": "+0.01"
+          "type": "duration",
+          "example": "40s",
+          "desc": "持续时间"
         },
         {
           "token": "%3$s",
           "type": "number",
-          "desc": "服务器显示的数值",
-          "example": "40"
+          "example": "20",
+          "desc": "生效半径格数"
         },
         {
           "token": "%4$s",
           "type": "number",
-          "desc": "服务器显示的数值",
-          "example": "20"
-        },
-        {
-          "token": "%5$s",
-          "type": "number",
-          "desc": "服务器显示的数值",
-          "example": "10"
+          "example": "10",
+          "desc": "最大叠加层数"
         }
       ],
       "translate": true,
-      "zh": "击杀生物时，为停留在其死亡位置 %4$s 格内的所有玩家提供 %1$s ❁ 力量与 %2$s ✯ 魔法寻宝，持续 %3$s 秒。最多叠加 %5$s 层。",
+      "zh": "击杀生物时，为停留在其死亡位置 %3$s 格内的所有玩家提供 %1$s❁ 力量，持续 %2$s。最多叠加 %4$s 层。",
       "source_items": [
         "SPIDER;5",
         "TARANTULA;5"
       ],
-      "_review": "no-matching-segment:to all players staying within ",
       "segments": [
         {
           "color": "§7",
@@ -31547,32 +30048,20 @@
         {
           "color": "§c",
           "text": "%1$s❁ Strength ",
-          "zh": "%1$s ❁ 力量",
+          "zh": "%1$s❁ 力量",
           "order": 4
-        },
-        {
-          "color": "§7",
-          "text": "and ",
-          "zh": "与 ",
-          "order": 5
-        },
-        {
-          "color": "§b",
-          "text": "%2$s✯ Magic Find ",
-          "zh": "%2$s ✯ 魔法寻宝",
-          "order": 6
         },
         {
           "color": "§7",
           "text": "for ",
           "zh": "，持续 ",
-          "order": 7
+          "order": 5
         },
         {
           "color": "§a",
-          "text": "%3$ss ",
-          "zh": "%3$s 秒",
-          "order": 8
+          "text": "%2$s ",
+          "zh": "%2$s",
+          "order": 6
         },
         {
           "color": "§7",
@@ -31582,30 +30071,35 @@
         },
         {
           "color": "§a",
-          "text": "%4$s ",
-          "zh": "%4$s",
+          "text": "%3$s ",
+          "zh": "%3$s ",
           "order": 2
         },
         {
           "color": "§7",
-          "text": "blocks of where they died. ",
-          "zh": " 格内的所有玩家提供 ",
+          "text": "blocks of where they died",
+          "zh": "格内的所有玩家提供 ",
           "order": 3
         },
         {
+          "color": "§7",
+          "text": ". ",
+          "zh": "。",
+          "order": 7
+        },
+        {
           "color": "§8",
-          "text": "Stacks up to %5$s times.",
-          "zh": "。最多叠加 %5$s 层。",
-          "order": 9
+          "text": "Stacks up to %4$s times.",
+          "zh": "最多叠加 %4$s 层。",
+          "order": 8
         }
       ],
       "samples": [
         [
-          "§7Killing mobs grants §c+0.06❁ Strength",
-          "§7and §b+0.01✯ Magic Find §7for §a40s §7to all",
-          "§7players staying within §a20 §7blocks of",
-          "§7where they died. §8Stacks up to 10",
-          "§8times."
+          "§7Killing mobs grants §c+6 Strength",
+          "§7for §a40s §7to all players staying within",
+          "§a20 §7blocks of where they died. §8Stacks",
+          "§8up to 10 times."
         ]
       ]
     },
@@ -31750,82 +30244,6 @@
           "§7Increases the chance of catching",
           "§6§lGOLD §7and §b§lDIAMOND §7tier §6Trophy",
           "§6Fish §7by §a10%§7."
-        ]
-      ]
-    },
-    {
-      "id": "neu_5681fef599bd",
-      "context": "物品 Lore 整句；SPINOSAURUS;4",
-      "raw": "§6Primordial Fisher",
-      "text": "Primordial Fisher",
-      "placeholders": [],
-      "translate": true,
-      "zh": "远古渔夫",
-      "source_items": [
-        "SPINOSAURUS;4"
-      ],
-      "samples": [
-        [
-          "§6Primordial Fisher"
-        ]
-      ]
-    },
-    {
-      "id": "neu_7ca32756345d",
-      "context": "物品 Lore 整句；SPINOSAURUS;4",
-      "raw": "§7Increases this pet's base stats by §a%s§7 during §brain§7.",
-      "text": "Increases this pet's base stats by %s during rain.",
-      "placeholders": [
-        {
-          "token": "%s",
-          "type": "number",
-          "desc": "服务器显示的数值",
-          "example": "10%"
-        }
-      ],
-      "translate": true,
-      "zh": "雨天期间，此宠物的基础属性提高 %s。",
-      "source_items": [
-        "SPINOSAURUS;4"
-      ],
-      "_review": "no-matching-segment:%s",
-      "segments": [
-        {
-          "color": "§7",
-          "text": "Increases this pet's base stats by ",
-          "zh": "期间，此宠物的基础属性提高 ",
-          "order": 1
-        },
-        {
-          "color": "§a",
-          "text": "%s",
-          "zh": "%s",
-          "order": 2
-        },
-        {
-          "color": "§7",
-          "text": " during ",
-          "zh": "",
-          "order": 3,
-          "omit": true
-        },
-        {
-          "color": "§b",
-          "text": "rain",
-          "zh": "雨天",
-          "order": 0
-        },
-        {
-          "color": "§7",
-          "text": ".",
-          "zh": "。",
-          "order": 4
-        }
-      ],
-      "samples": [
-        [
-          "§7Increases this pet's base stats by",
-          "§a10%§7 during §brain§7."
         ]
       ]
     },
@@ -32079,7 +30497,12 @@
     },
     {
       "id": "neu_6316cedf2725",
-      "item_refs": [{"text": "Ink Wand", "zh": "墨汁魔杖"}],
+      "item_refs": [
+        {
+          "text": "Ink Wand",
+          "zh": "墨汁魔杖"
+        }
+      ],
       "context": "物品 Lore 整句；SQUID;2",
       "raw": "§7Buffs the §5Ink Wand §7by §a%1$s §c Damage §7and §a%2$s §c❁ Strength§7.",
       "text": "Buffs the Ink Wand by %1$s  Damage and %2$s ❁ Strength.",
@@ -32475,7 +30898,24 @@
     },
     {
       "id": "neu_e61c83133dbb",
-      "item_refs": [{"text": "Spider", "zh": "蜘蛛靴子"}, {"text": "Tarantula", "zh": "狼蛛靴子"}, {"text": "Primordial", "zh": "Primordial 靴子"}, {"text": "Spirit Boots", "zh": "灵魂靴子"}],
+      "item_refs": [
+        {
+          "text": "Spider",
+          "zh": "蜘蛛靴子"
+        },
+        {
+          "text": "Tarantula",
+          "zh": "狼蛛靴子"
+        },
+        {
+          "text": "Primordial",
+          "zh": "Primordial 靴子"
+        },
+        {
+          "text": "Spirit Boots",
+          "zh": "灵魂靴子"
+        }
+      ],
       "context": "物品 Lore 整句；TARANTULA;3",
       "raw": "§7Decreases the mana cost of Spider, Tarantula, Primordial and Spirit Boots by §a%s§7.",
       "text": "Decreases the mana cost of Spider, Tarantula, Primordial and Spirit Boots by %s.",
@@ -32535,66 +30975,6 @@
       "samples": [
         [
           "§6Arachnid Slayer"
-        ]
-      ]
-    },
-    {
-      "id": "neu_2421d82ec731",
-      "mob_refs": [{"text": "Spiders", "zh": "蜘蛛"}],
-      "context": "物品 Lore 整句；TARANTULA;4",
-      "raw": "§7Gain §b%sx §7Combat XP against §aSpiders§7.",
-      "text": "Gain %sx Combat XP against Spiders.",
-      "placeholders": [
-        {
-          "token": "%s",
-          "type": "number",
-          "desc": "服务器显示的数值",
-          "example": "10"
-        }
-      ],
-      "translate": true,
-      "zh": "击杀蜘蛛获得的战斗经验变为原来的 %s 倍。",
-      "source_items": [
-        "TARANTULA;4",
-        "TARANTULA;5"
-      ],
-      "_review": "no-matching-segment:Combat XP against ",
-      "segments": [
-        {
-          "color": "§7",
-          "text": "Gain ",
-          "zh": "击杀",
-          "order": 0
-        },
-        {
-          "color": "§b",
-          "text": "%sx ",
-          "zh": "%s 倍",
-          "order": 3
-        },
-        {
-          "color": "§7",
-          "text": "Combat XP against ",
-          "zh": "获得的战斗经验变为原来的 ",
-          "order": 2
-        },
-        {
-          "color": "§a",
-          "text": "Spiders",
-          "zh": "蜘蛛",
-          "order": 1
-        },
-        {
-          "color": "§7",
-          "text": ".",
-          "zh": "。",
-          "order": 4
-        }
-      ],
-      "samples": [
-        [
-          "§7Gain §b10x §7Combat XP against",
-          "§aSpiders§7."
         ]
       ]
     },
@@ -33715,64 +32095,6 @@
       ]
     },
     {
-      "id": "neu_9b1f4347970e",
-      "context": "物品 Lore 整句；WITHER_SKELETON;1",
-      "raw": "§7Take §a%s §7less damage from §f🦴 Skeletal §7mobs.",
-      "text": "Take %s less damage from 🦴 Skeletal mobs.",
-      "placeholders": [
-        {
-          "token": "%s",
-          "type": "number",
-          "desc": "服务器显示的数值",
-          "example": "10%"
-        }
-      ],
-      "translate": true,
-      "zh": "受到 🦴 骷髅生物造成的伤害降低 %s。",
-      "source_items": [
-        "WITHER_SKELETON;1"
-      ],
-      "_review": "foreign-placeholder-in-zh",
-      "segments": [
-        {
-          "color": "§7",
-          "text": "Take ",
-          "zh": "受到 ",
-          "order": 0
-        },
-        {
-          "color": "§a",
-          "text": "%s ",
-          "zh": "%s",
-          "order": 3
-        },
-        {
-          "color": "§7",
-          "text": "less damage from ",
-          "zh": "。",
-          "order": 4
-        },
-        {
-          "color": "§f",
-          "text": "🦴 Skeletal ",
-          "zh": "🦴 骷髅",
-          "order": 1
-        },
-        {
-          "color": "§7",
-          "text": "mobs.",
-          "zh": "生物造成的伤害降低 ",
-          "order": 2
-        }
-      ],
-      "samples": [
-        [
-          "§7Take §a10% §7less damage from §f🦴",
-          "§fSkeletal §7mobs."
-        ]
-      ]
-    },
-    {
       "id": "neu_96e8b30b4355",
       "context": "物品 Lore 整句；WITHER_SKELETON;2",
       "raw": "§7Deal §a%s §7more damage to §8 Wither §7mobs.",
@@ -33972,7 +32294,12 @@
     },
     {
       "id": "neu_d388d1bef982",
-      "mob_refs": [{"text": "zombies", "zh": "僵尸"}],
+      "mob_refs": [
+        {
+          "text": "zombies",
+          "zh": "僵尸"
+        }
+      ],
       "context": "物品 Lore 整句；ZOMBIE;0",
       "raw": "§7Reduce the damage taken from zombies by §a%s§7.",
       "text": "Reduce the damage taken from zombies by %s.",
@@ -34034,65 +32361,6 @@
       "samples": [
         [
           "§6Rotten Blade"
-        ]
-      ]
-    },
-    {
-      "id": "neu_42e6968ca936",
-      "context": "物品 Lore 整句；ZOMBIE;2",
-      "raw": "§7Deal §a%s §7more damage to §2༕ Undead §7mobs",
-      "text": "Deal %s more damage to ༕ Undead mobs",
-      "placeholders": [
-        {
-          "token": "%s",
-          "type": "number",
-          "desc": "服务器显示的数值",
-          "example": "10%"
-        }
-      ],
-      "translate": true,
-      "zh": "对 ༕ 亡灵生物造成的伤害提高 %s。",
-      "source_items": [
-        "ZOMBIE;2",
-        "ZOMBIE;3"
-      ],
-      "_review": "no-matching-segment:%s ",
-      "segments": [
-        {
-          "color": "§7",
-          "text": "Deal ",
-          "zh": "对 ",
-          "order": 0
-        },
-        {
-          "color": "§a",
-          "text": "%s ",
-          "zh": "%s",
-          "order": 3
-        },
-        {
-          "color": "§7",
-          "text": "more damage to ",
-          "zh": "。",
-          "order": 4
-        },
-        {
-          "color": "§2",
-          "text": "༕ Undead ",
-          "zh": "༕ 亡灵",
-          "order": 1
-        },
-        {
-          "color": "§7",
-          "text": "mobs",
-          "zh": "生物造成的伤害提高 ",
-          "order": 2
-        }
-      ],
-      "samples": [
-        [
-          "§7Deal §a10% §7more damage to §2༕ Undead",
-          "§7mobs"
         ]
       ]
     },
@@ -34608,6 +32876,420 @@
         ]
       ],
       "gloss": "父代理 Playwright 新补证，页面末改 2026-08-28。Wiki 仅 Subzero 与 NEU 四款适用范围差异显著，保留两种完整英文，不据此判断当前服务器限制。"
+    },
+    {
+      "id": "neu_upd_pet_skin_eagle_safari_8ea5c5e7",
+      "context": "物品 Lore 整句；PET_SKIN_EAGLE_PLUSH",
+      "raw": "§eRight-click the Safari Manager to apply this to the Eagle Pet in the Safari!",
+      "text": "Right-click the Safari Manager to apply this to the Eagle Pet in the Safari!",
+      "placeholders": [],
+      "translate": true,
+      "zh": "右键点击游猎管理员，将其应用至游猎中的鹰宠物!",
+      "source_items": [
+        "PET_SKIN_EAGLE_PLUSH"
+      ],
+      "samples": [
+        [
+          "§eRight-click the Safari Manager to",
+          "§eapply this to the Eagle Pet in the",
+          "§eSafari!"
+        ]
+      ]
+    },
+    {
+      "id": "neu_st_1ab1e49aaa2c",
+      "context": "物品 Lore 整句；KUUDRA;1, KUUDRA;2, KUUDRA;3, KUUDRA;4",
+      "raw": "§6Trophy Bait",
+      "text": "Trophy Bait",
+      "placeholders": [],
+      "translate": true,
+      "zh": "奖杯鱼饵",
+      "source_items": [
+        "KUUDRA;1",
+        "KUUDRA;2",
+        "KUUDRA;3",
+        "KUUDRA;4"
+      ],
+      "samples": [
+        [
+          "§6Trophy Bait"
+        ]
+      ]
+    },
+    {
+      "id": "neu_st_0a0cead154c9",
+      "context": "物品 Lore 整句；MITHRIL_GOLEM;1, MITHRIL_GOLEM;2, MITHRIL_GOLEM;3",
+      "raw": "§7Grants §6%s☘ Mining Speed §7when mining §2Mithril§7.",
+      "text": "Grants %s☘ Mining Speed when mining Mithril.",
+      "placeholders": [
+        {
+          "token": "%s",
+          "type": "number",
+          "desc": "挖掘速度加成",
+          "example": "+10"
+        }
+      ],
+      "translate": true,
+      "zh": "开采秘银时，获得 %s☘ 挖掘速度。",
+      "source_items": [
+        "MITHRIL_GOLEM;1",
+        "MITHRIL_GOLEM;2",
+        "MITHRIL_GOLEM;3"
+      ],
+      "segments": [
+        {
+          "color": "§7",
+          "text": "Grants ",
+          "zh": "时，获得 ",
+          "order": 2
+        },
+        {
+          "color": "§6",
+          "text": "%s☘ Mining Speed ",
+          "zh": "%s☘ 挖掘速度",
+          "order": 3
+        },
+        {
+          "color": "§7",
+          "text": "when mining ",
+          "zh": "开采",
+          "order": 0
+        },
+        {
+          "color": "§2",
+          "text": "Mithril",
+          "zh": "秘银",
+          "order": 1
+        },
+        {
+          "color": "§7",
+          "text": ".",
+          "zh": "。",
+          "order": 4
+        }
+      ],
+      "samples": [
+        [
+          "§7Grants §6+10 Mining Speed §7when mining",
+          "§2Mithril§7."
+        ]
+      ]
+    },
+    {
+      "id": "neu_st_6a349dd2b873",
+      "context": "物品 Lore 整句；EAGLE;2, EAGLE;3, EAGLE;4",
+      "raw": "§6Seer of the Skies",
+      "text": "Seer of the Skies",
+      "placeholders": [],
+      "translate": true,
+      "zh": "苍穹先知",
+      "source_items": [
+        "EAGLE;2",
+        "EAGLE;3",
+        "EAGLE;4"
+      ],
+      "samples": [
+        [
+          "§6Seer of the Skies"
+        ]
+      ]
+    },
+    {
+      "id": "neu_st_614881795f93",
+      "context": "物品 Lore 整句；EAGLE;2, EAGLE;3, EAGLE;4",
+      "raw": "§7Grants §3%s☯ Hunting Wisdom§7 while in the §2Critter Safari§7.",
+      "text": "Grants %s☯ Hunting Wisdom while in the Critter Safari.",
+      "placeholders": [
+        {
+          "token": "%s",
+          "type": "number",
+          "desc": "狩猎智慧加成",
+          "example": "+15"
+        }
+      ],
+      "translate": true,
+      "zh": "身处小动物游猎时，获得 %s☯ 狩猎智慧。",
+      "source_items": [
+        "EAGLE;2",
+        "EAGLE;3",
+        "EAGLE;4"
+      ],
+      "map_refs": [
+        {
+          "text": "Critter Safari",
+          "zh": "小动物游猎"
+        }
+      ],
+      "segments": [
+        {
+          "color": "§7",
+          "text": "Grants ",
+          "zh": "时，获得 ",
+          "order": 2
+        },
+        {
+          "color": "§3",
+          "text": "%s☯ Hunting Wisdom",
+          "zh": "%s☯ 狩猎智慧",
+          "order": 3
+        },
+        {
+          "color": "§7",
+          "text": " while in the ",
+          "zh": "身处",
+          "order": 0
+        },
+        {
+          "color": "§2",
+          "text": "Critter Safari",
+          "zh": "小动物游猎",
+          "order": 1
+        },
+        {
+          "color": "§7",
+          "text": ".",
+          "zh": "。",
+          "order": 4
+        }
+      ],
+      "samples": [
+        [
+          "§7Grants §3+15☯ Hunting Wisdom§7 while in",
+          "§7the §2Critter Safari§7."
+        ],
+        [
+          "§7Grants §3+30☯ Hunting Wisdom§7 while in",
+          "§7the §2Critter Safari§7."
+        ]
+      ]
+    },
+    {
+      "id": "neu_st_4d226cad1a0e",
+      "context": "物品 Lore 整句；HOUND;3, HOUND;4",
+      "raw": "§6Free Food",
+      "text": "Free Food",
+      "placeholders": [],
+      "translate": true,
+      "zh": "免费大餐",
+      "source_items": [
+        "HOUND;3",
+        "HOUND;4"
+      ],
+      "samples": [
+        [
+          "§6Free Food"
+        ]
+      ]
+    },
+    {
+      "id": "neu_st_510fcbfb2a93",
+      "context": "物品 Lore 整句；EAGLE;4",
+      "raw": "§6Flock Mentality",
+      "text": "Flock Mentality",
+      "placeholders": [],
+      "translate": true,
+      "zh": "群聚本能",
+      "source_items": [
+        "EAGLE;4"
+      ],
+      "samples": [
+        [
+          "§6Flock Mentality"
+        ]
+      ]
+    },
+    {
+      "id": "neu_st_83491e2ff627",
+      "context": "物品 Lore 整句；EAGLE;4",
+      "raw": "§7Grants §d%s☘ Hunting Fortune §7for every §eEagle Pet §7in the §2Critter Safari§7.",
+      "text": "Grants %s☘ Hunting Fortune for every Eagle Pet in the Critter Safari.",
+      "placeholders": [
+        {
+          "token": "%s",
+          "type": "number",
+          "desc": "每只鹰宠物提供的狩猎时运",
+          "example": "+2.5"
+        }
+      ],
+      "translate": true,
+      "zh": "在小动物游猎中每有 1 只鹰宠物，获得 %s☘ 狩猎时运。",
+      "source_items": [
+        "EAGLE;4"
+      ],
+      "map_refs": [
+        {
+          "text": "Critter Safari",
+          "zh": "小动物游猎"
+        }
+      ],
+      "segments": [
+        {
+          "color": "§7",
+          "text": "Grants ",
+          "zh": "中每有 1 只",
+          "order": 2
+        },
+        {
+          "color": "§d",
+          "text": "%s☘ Hunting Fortune ",
+          "zh": "%s☘ 狩猎时运",
+          "order": 5
+        },
+        {
+          "color": "§7",
+          "text": "for every ",
+          "zh": "，获得 ",
+          "order": 4
+        },
+        {
+          "color": "§e",
+          "text": "Eagle Pet ",
+          "zh": "鹰宠物",
+          "order": 3
+        },
+        {
+          "color": "§7",
+          "text": "in the ",
+          "zh": "在",
+          "order": 0
+        },
+        {
+          "color": "§2",
+          "text": "Critter Safari",
+          "zh": "小动物游猎",
+          "order": 1
+        },
+        {
+          "color": "§7",
+          "text": ".",
+          "zh": "。",
+          "order": 6
+        }
+      ],
+      "samples": [
+        [
+          "§7Grants §d+2.5 Hunting Fortune §7for",
+          "§7every §eEagle Pet §7in the §2Critter Safari§7."
+        ]
+      ]
+    },
+    {
+      "id": "neu_st_9c68bc2998ac",
+      "context": "物品 Lore 整句；GRANDMA_WOLF;4",
+      "raw": "§7Grants §3%s☯ Combat Wisdom §7for each active Kill Combo tier.",
+      "text": "Grants %s☯ Combat Wisdom for each active Kill Combo tier.",
+      "placeholders": [
+        {
+          "token": "%s",
+          "type": "number",
+          "desc": "每档连杀提供的战斗智慧",
+          "example": "+1"
+        }
+      ],
+      "translate": true,
+      "zh": "每激活 1 档连杀加成，获得 %s☯ 战斗智慧。",
+      "source_items": [
+        "GRANDMA_WOLF;4"
+      ],
+      "segments": [
+        {
+          "color": "§7",
+          "text": "Grants ",
+          "zh": "获得 ",
+          "order": 1
+        },
+        {
+          "color": "§3",
+          "text": "%s☯ Combat Wisdom ",
+          "zh": "%s☯ 战斗智慧。",
+          "order": 2
+        },
+        {
+          "color": "§7",
+          "text": "for each active Kill Combo tier.",
+          "zh": "每激活 1 档连杀加成，",
+          "order": 0
+        }
+      ],
+      "samples": [
+        [
+          "§7Grants §3+1☯ Combat Wisdom §7for each active Kill Combo tier."
+        ]
+      ]
+    },
+    {
+      "id": "neu_st_5687e8a62ca7",
+      "context": "物品 Lore 整句；BAT;5",
+      "raw": "§6Twin Fangs",
+      "text": "Twin Fangs",
+      "placeholders": [],
+      "translate": true,
+      "zh": "双生獠牙",
+      "source_items": [
+        "BAT;5"
+      ],
+      "samples": [
+        [
+          "§6Twin Fangs"
+        ]
+      ]
+    },
+    {
+      "id": "neu_st_a117140901c9",
+      "context": "物品 Lore 整句；BAT;5",
+      "raw": "§7Grants §9%s Double Hook Chance §7towards §6Spooky Sea Creatures§7.",
+      "text": "Grants %s Double Hook Chance towards Spooky Sea Creatures.",
+      "placeholders": [
+        {
+          "token": "%s",
+          "type": "number",
+          "desc": "双钩几率加成",
+          "example": "+10"
+        }
+      ],
+      "translate": true,
+      "zh": "针对惊魂海洋生物，获得 %s 双钩几率。",
+      "source_items": [
+        "BAT;5"
+      ],
+      "segments": [
+        {
+          "color": "§7",
+          "text": "Grants ",
+          "zh": "针对",
+          "order": 0
+        },
+        {
+          "color": "§9",
+          "text": "%s Double Hook Chance ",
+          "zh": "%s 双钩几率",
+          "order": 3
+        },
+        {
+          "color": "§7",
+          "text": "towards ",
+          "zh": "，获得 ",
+          "order": 2
+        },
+        {
+          "color": "§6",
+          "text": "Spooky Sea Creatures",
+          "zh": "惊魂海洋生物",
+          "order": 1
+        },
+        {
+          "color": "§7",
+          "text": ".",
+          "zh": "。",
+          "order": 4
+        }
+      ],
+      "samples": [
+        [
+          "§7Grants §9+10 Double Hook Chance",
+          "§7towards §6Spooky Sea Creatures§7."
+        ]
+      ]
     }
   ]
 }

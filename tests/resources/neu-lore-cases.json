@@ -228,10 +228,10 @@
   {
     "name": "技能标题保留触发键粗体",
     "lines": [
-      "§6Ability: Salvation  §e§lLEFT CLICK"
+      "§6Ability: Salvation §e§lLEFT CLICK"
     ],
     "consumed": 1,
-    "expected": "§6技能: 救赎  §e§l左键"
+    "expected": "§6技能: 救赎 §e§l左键"
   },
   {
     "name": "完整句不消费后续残句",
@@ -681,29 +681,6 @@
     "expected": "§7前往§c Jerry 的工坊§7与§5 Einary§7 对话，即可解锁下一档!"
   },
   {
-    "name": "combat-armor / superior_complete_four_lines",
-    "source": "NEU SUPERIOR_DRAGON_BOOTS lore[10:14]",
-    "notes": "",
-    "lines": [
-      "§7Increases all §cCombat §7stats and §b",
-      "§bMagic Find §7by §a5%§7 and §6Aspect of the",
-      "§6Dragons§7 ability deals §a50%§7 more",
-      "§7damage."
-    ],
-    "expected": "§7所有§c战斗§7属性和 §b 魔法寻宝§7提高 §a5%§7，§6Aspect of the Dragons§7 的技能伤害额外提高 §a50%§7。",
-    "consumed": 4
-  },
-  {
-    "name": "combat-armor / superior_two_dynamic_values",
-    "source": "synthetic number and wrapping regression",
-    "notes": "",
-    "lines": [
-      "§7Increases all §cCombat §7stats and §b✯ Magic Find §7by §a7%§7 and §6Aspect of the Dragons§7 ability deals §a80%§7 more damage."
-    ],
-    "expected": "§7所有§c战斗§7属性和 §b✯ 魔法寻宝§7提高 §a7%§7，§6Aspect of the Dragons§7 的技能伤害额外提高 §a80%§7。",
-    "consumed": 1
-  },
-  {
     "name": "combat-armor / damage_tail_must_not_match",
     "source": "negative global LORE tail case",
     "notes": "",
@@ -1098,33 +1075,6 @@
     ]
   },
   {
-    "name": "combat-equipment / chillblade-three-independent-labels",
-    "source": "lane handwritten proposal; synthetic numbers identified in notes",
-    "notes": "NEU 有序原色来源；期望人工按语义与源色拟定，不由引擎输出生成。",
-    "lines": [
-      "§7Mob Type: §2⸙ Woodland§7, §f🦴 Skeletal",
-      "§c❤ Health§8: §c400",
-      "§c❁ Damage§8: §c200"
-    ],
-    "units": [
-      {
-        "start": 0,
-        "consumed": 1,
-        "expected": "§7生物类型: §2⸙ 林地§7、§f🦴 骷髅"
-      },
-      {
-        "start": 1,
-        "consumed": 1,
-        "expected": "§c❤ 生命值§8: §c400"
-      },
-      {
-        "start": 2,
-        "consumed": 1,
-        "expected": "§c❁ 伤害§8: §c200"
-      }
-    ]
-  },
-  {
     "name": "combat-equipment / bonzo-collection-dot",
     "source": "lane handwritten proposal; synthetic numbers identified in notes",
     "notes": "NEU 有序原色来源；期望人工按语义与源色拟定，不由引擎输出生成。",
@@ -1193,36 +1143,83 @@
     "name": "dungeons-gate / bonzo-030-bio",
     "source": "d032326:original_text/Dungeons/GUI_Item/Catacombs_Gate.json#gate_bonzo_bio_1",
     "notes": "0.3.0 楼层菜单的两行断行；§8 取自同句 NEU 头颅 Lore 样本。",
-    "lines": ["§8Involved in the dark arts due to his parents'", "§8insistence. Originally worked as a Circus clown."],
-    "units": [{"start":0,"consumed":2,"expected":"§8在父母的坚持下涉足黑魔法，原本是一名马戏团小丑。"}]
+    "lines": [
+      "§8Involved in the dark arts due to his parents'",
+      "§8insistence. Originally worked as a Circus clown."
+    ],
+    "units": [
+      {
+        "start": 0,
+        "consumed": 2,
+        "expected": "§8在父母的坚持下涉足黑魔法，原本是一名马戏团小丑。"
+      }
+    ]
   },
   {
     "name": "dungeons-gate / scarf-030-bio",
     "source": "d032326:original_text/Dungeons/GUI_Item/Catacombs_Gate.json#gate_scarf_bio_1",
     "notes": "旧楼层菜单两行断行。",
-    "lines": ["§8First of his class. His teacher said he will do", "§8\"great things\"."],
-    "units": [{"start":0,"consumed":2,"expected":"§8班级第一名。他的老师说他将来会“大有作为”。"}]
+    "lines": [
+      "§8First of his class. His teacher said he will do",
+      "§8\"great things\"."
+    ],
+    "units": [
+      {
+        "start": 0,
+        "consumed": 2,
+        "expected": "§8班级第一名。他的老师说他将来会“大有作为”。"
+      }
+    ]
   },
   {
     "name": "dungeons-gate / thorn-030-bio",
     "source": "d032326:original_text/Dungeons/GUI_Item/Catacombs_Gate.json#gate_thorn_bio_1",
     "notes": "旧楼层菜单两行断行，保留完整语义和深灰色。",
-    "lines": ["§8Powerful Necromancer that specializes in", "§8animals. Calls himself a vegetarian, go figure."],
-    "units": [{"start":0,"consumed":2,"expected":"§8专攻动物的强大亡灵法师。他自称素食主义者，真让人摸不着头脑。"}]
+    "lines": [
+      "§8Powerful Necromancer that specializes in",
+      "§8animals. Calls himself a vegetarian, go figure."
+    ],
+    "units": [
+      {
+        "start": 0,
+        "consumed": 2,
+        "expected": "§8专攻动物的强大亡灵法师。他自称素食主义者，真让人摸不着头脑。"
+      }
+    ]
   },
   {
     "name": "dungeons-gate / livid-030-bio",
     "source": "d032326:original_text/Dungeons/GUI_Item/Catacombs_Gate.json#gate_livid_bio_1",
     "notes": "旧楼层菜单三行断行。",
-    "lines": ["§8Strongly believes he will become the Lord one", "§8day. Subject of mockeries, even from his", "§8disciples."],
-    "units": [{"start":0,"consumed":3,"expected":"§8他坚信自己有朝一日会成为领主，却成了笑柄，连他的弟子都嘲笑他。"}]
+    "lines": [
+      "§8Strongly believes he will become the Lord one",
+      "§8day. Subject of mockeries, even from his",
+      "§8disciples."
+    ],
+    "units": [
+      {
+        "start": 0,
+        "consumed": 3,
+        "expected": "§8他坚信自己有朝一日会成为领主，却成了笑柄，连他的弟子都嘲笑他。"
+      }
+    ]
   },
   {
     "name": "dungeons-gate / sadan-030-bio",
     "source": "d032326:original_text/Dungeons/GUI_Item/Catacombs_Gate.json#gate_sadan_bio_1",
     "notes": "旧楼层菜单三行断行。",
-    "lines": ["§8Necromancy was always strong in his family.", "§8Says he once beat a Wither in a duel. Likes to", "§8brag."],
-    "units": [{"start":0,"consumed":3,"expected":"§8他的家族一直精通亡灵之术。他声称自己在决斗中击败过一只凋零，而且很爱吹嘘。"}]
+    "lines": [
+      "§8Necromancy was always strong in his family.",
+      "§8Says he once beat a Wither in a duel. Likes to",
+      "§8brag."
+    ],
+    "units": [
+      {
+        "start": 0,
+        "consumed": 3,
+        "expected": "§8他的家族一直精通亡灵之术。他声称自己在决斗中击败过一只凋零，而且很爱吹嘘。"
+      }
+    ]
   },
   {
     "name": "combat-equipment / professor-literal-period",
@@ -1246,8 +1243,19 @@
     "name": "combat-equipment / professor-dynamic-hours",
     "source": "synthetic alternative hours for NEU template neu_4c16a6964dcb",
     "notes": "非 8 到 5 的合成数值，确保旧 GUI 特例不吞掉其他工作时间。",
-    "lines": ["§8Despite his great technique, he failed", "§8the Masters exam three times. Works", "§8from 9 to 6. Cares about his", "§8students."],
-    "units": [{"start":0,"consumed":4,"expected":"§8尽管技术出众，他却三次没通过大师考试。每天从 9 点工作到 6 点，很关心自己的学生。"}]
+    "lines": [
+      "§8Despite his great technique, he failed",
+      "§8the Masters exam three times. Works",
+      "§8from 9 to 6. Cares about his",
+      "§8students."
+    ],
+    "units": [
+      {
+        "start": 0,
+        "consumed": 4,
+        "expected": "§8尽管技术出众，他却三次没通过大师考试。每天从 9 点工作到 6 点，很关心自己的学生。"
+      }
+    ]
   },
   {
     "name": "combat-equipment / dragonfuse-damage-glyph-indent",
@@ -1405,75 +1413,6 @@
     ]
   },
   {
-    "name": "combat-equipment / necron-three-stats",
-    "source": "lane handwritten proposal; synthetic numbers identified in notes",
-    "notes": "NEU 有序原色来源；期望人工按语义与源色拟定，不由引擎输出生成。",
-    "lines": [
-      "§c❤ Health§8: §c100.000.000",
-      "§c❤ Health §8(MM): §c800.000.000",
-      "§a❈ Defense §8(MM): §a1.000"
-    ],
-    "units": [
-      {
-        "start": 0,
-        "consumed": 1,
-        "expected": "§c❤ 生命值§8: §c100.000.000"
-      },
-      {
-        "start": 1,
-        "consumed": 1,
-        "expected": "§c❤ 生命值 §8(大师模式): §c800.000.000"
-      },
-      {
-        "start": 2,
-        "consumed": 1,
-        "expected": "§a❈ 防御力 §8(大师模式): §a1.000"
-      }
-    ]
-  },
-  {
-    "name": "combat-equipment / necron-health-defense",
-    "source": "lane handwritten proposal; synthetic numbers identified in notes",
-    "notes": "NEU 有序原色来源；期望人工按语义与源色拟定，不由引擎输出生成。",
-    "lines": [
-      "§c❤ Health§8: §c900.000.000",
-      "§a❈ Defense: 3.700"
-    ],
-    "units": [
-      {
-        "start": 0,
-        "consumed": 1,
-        "expected": "§c❤ 生命值§8: §c900.000.000"
-      },
-      {
-        "start": 1,
-        "consumed": 1,
-        "expected": "§a❈ 防御力: 3.700"
-      }
-    ]
-  },
-  {
-    "name": "combat-equipment / shadow-assassin-health-ranges",
-    "source": "lane handwritten proposal; synthetic numbers identified in notes",
-    "notes": "NEU 有序原色来源；期望人工按语义与源色拟定，不由引擎输出生成。",
-    "lines": [
-      "§c❤ Health§8: §c700,000 - 20,000,000",
-      "§c❤ Health §8(MM) : §c55,000,000 - 145,000,000"
-    ],
-    "units": [
-      {
-        "start": 0,
-        "consumed": 1,
-        "expected": "§c❤ 生命值§8: §c700,000 - 20,000,000"
-      },
-      {
-        "start": 1,
-        "consumed": 1,
-        "expected": "§c❤ 生命值 §8(大师模式): §c55,000,000 - 145,000,000"
-      }
-    ]
-  },
-  {
     "name": "combat-equipment / revive-one-time-independent",
     "source": "lane handwritten proposal; synthetic numbers identified in notes",
     "notes": "第二行由既有 Dungeons/GUI_Item/Inventory_Names_Runtime.json#dg_one_time_use 兜底，不新增同文 LORE。",
@@ -1512,22 +1451,6 @@
         "start": 1,
         "consumed": 1,
         "expected": "§8放入饰品袋中依然生效!"
-      }
-    ]
-  },
-  {
-    "name": "combat-equipment / runeblade-two-unmapped-icons",
-    "source": "lane handwritten proposal; synthetic numbers identified in notes",
-    "notes": "NEU 有序原色来源；期望人工按语义与源色拟定，不由引擎输出生成。",
-    "lines": [
-      "§7Your Axes deal §c15% §7more §c Damage",
-      "§7to §2 Woodland §7mobs."
-    ],
-    "units": [
-      {
-        "start": 0,
-        "consumed": 2,
-        "expected": "§7使用斧时，对 §2 林地§7生物造成的 §c 伤害§7提高 §c15%§7。"
       }
     ]
   },
@@ -1595,7 +1518,7 @@
       {
         "start": 0,
         "consumed": 1,
-        "expected": "§7生物类型: §6☽ 惊魂§7、§e⛨ 护盾"
+        "expected": "§7生物类型: §6☽ 惊悚§7、§e⛨ 护盾"
       },
       {
         "start": 1,
@@ -1937,17 +1860,6 @@
     "consumed": 3
   },
   {
-    "name": "combat-weapons / shaman-legacy-health-rule",
-    "source": "NEU SHAMAN_SWORD legacy tooltip",
-    "notes": "",
-    "lines": [
-      "§7Deal §c+1 Damage §7per §c50 max ❤§7.",
-      "§7Receive §a-20% §7damage from §a Animal §7mobs."
-    ],
-    "expected_plain": "每有 50 点最大 ❤ 生命值，伤害 +1。",
-    "consumed": 1
-  },
-  {
     "name": "combat-weapons / shaman-current-wolf-rules",
     "source": "Community Wiki Shaman Sword tooltip; last edited 2026-09-25",
     "notes": "",
@@ -2101,17 +2013,6 @@
     ],
     "expected": "§7你的农业技能每有 1 级，此靴子获得 §a+3  防御力§7和 §f+6  速度§7。身处§a花园§7时，此靴子改为每级农业技能获得 §6+2  农业时运§7。",
     "consumed": 6
-  },
-  {
-    "name": "farming / neu_a9973385b131_effect__3",
-    "source": "lane handwritten proposal; synthetic numbers identified in notes",
-    "notes": "NEU 原始样本；预期人工按来源编写，尚未运行真实引擎。",
-    "lines": [
-      "§7Effect: §5+0.1 Pristine §7while in §bGlacite",
-      "§bMineshafts§7."
-    ],
-    "expected": "§7效果: 身处§b极冰矿井§7时，获得 §5+0.1  纯净§7。",
-    "consumed": 2
   },
   {
     "name": "farming / neu_a9973385b131_effect__4",
@@ -2283,17 +2184,6 @@
     "consumed": 6
   },
   {
-    "name": "farming / neu_9b36b60e36bf__15",
-    "source": "lane handwritten proposal; synthetic numbers identified in notes",
-    "notes": "NEU 原始样本；预期人工按来源编写，尚未运行真实引擎。",
-    "lines": [
-      "§7Grants §6+0 Farming Fortune §7when",
-      "§7vacuuming up §2 Pests"
-    ],
-    "expected": "§7吸走 §2 害虫§7时，§6 农业时运 +0",
-    "consumed": 2
-  },
-  {
     "name": "farming / neu_3b579cd7bd96__16",
     "source": "lane handwritten proposal; synthetic numbers identified in notes",
     "notes": "正文7行；去色比较；下界疣沿用原版译名。",
@@ -2417,17 +2307,6 @@
     ],
     "expected": "§7颁发给: §aBob_123",
     "consumed": 1
-  },
-  {
-    "name": "farming / neu_10d84558bacb__27",
-    "source": "lane handwritten proposal; synthetic numbers identified in notes",
-    "notes": "去色比较；U+E018版本保留，2x经multiplier_increase换算为提升1倍。全库另测Garden_Runtime U+E07F版本仍命中，不删任一变体。",
-    "lines": [
-      "§8➜ §2 Pests §7are §a2x §7more likely to",
-      "§7   spawn in sprayed plots."
-    ],
-    "expected_plain": "➜  害虫在已喷洒的地皮中生成的概率提升 1 倍。",
-    "consumed": 2
   },
   {
     "name": "farming / neu_07bd2b39d785_public_island__28",
@@ -2945,7 +2824,7 @@
     "source": "NEU AXE_FADING_BLUE_RUNE;1",
     "notes": "",
     "lines": [
-      "§7Apply this rune to throwing axe or",
+      "§7Apply this rune to axes or",
       "§7fuse two together at the Runic",
       "§7Pedestal!"
     ],
@@ -2953,7 +2832,7 @@
       {
         "start": 0,
         "consumed": 3,
-        "expected": "§7可将此符文应用于投掷斧，或在符文基座将两枚同类符文融合!"
+        "expected": "§7可将此符文应用于斧类，或在符文基座将两枚同类符文融合!"
       }
     ]
   },
@@ -2962,14 +2841,14 @@
     "source": "NEU FIERY_BURST_RUNE;1",
     "notes": "",
     "lines": [
-      "§7Apply this rune to hoes or fuse two",
+      "§7Apply this rune to farming tools or fuse two",
       "§7together at the Runic Pedestal!"
     ],
     "units": [
       {
         "start": 0,
         "consumed": 2,
-        "expected": "§7可将此符文应用于锄，或在符文基座将两枚同类符文融合!"
+        "expected": "§7可将此符文应用于农具，或在符文基座将两枚同类符文融合!"
       }
     ]
   },
@@ -3280,15 +3159,15 @@
     "source": "NEU ANITA_TALISMAN",
     "notes": "Gold number and Farming Fortune; preserve E051 using Glyphs restoration.",
     "lines": [
-      "§7Grants a random §6+5 Farming",
-      "§6Fortune §7stat during §eJacob's Farming",
-      "§eContest§7."
+      "§7During §eJacob's Farming Contest§7,",
+      "§7grants §6+5 Farming Fortune §7to a",
+      "§7random crop."
     ],
     "units": [
       {
         "start": 0,
         "consumed": 3,
-        "expected_plain": "在 Jacob 的农业竞赛期间，随机一种作物的 农业时运 +5。"
+        "expected_plain": "在 Jacob 的农业竞赛期间，为随机一种作物提供 +5 农业时运。"
       }
     ]
   },
@@ -3297,15 +3176,15 @@
     "source": "NEU ANITA_ARTIFACT",
     "notes": "Same mapped icon with another source number.",
     "lines": [
-      "§7Grants a random §6+25 Farming",
-      "§6Fortune §7stat during §eJacob's Farming",
-      "§eContest§7."
+      "§7During §eJacob's Farming Contest§7,",
+      "§7grants §6+25 Farming Fortune §7to a",
+      "§7random crop."
     ],
     "units": [
       {
         "start": 0,
         "consumed": 3,
-        "expected_plain": "在 Jacob 的农业竞赛期间，随机一种作物的 农业时运 +25。"
+        "expected_plain": "在 Jacob 的农业竞赛期间，为随机一种作物提供 +25 农业时运。"
       }
     ]
   },
@@ -3322,40 +3201,6 @@
         "start": 0,
         "consumed": 2,
         "expected_plain": "击败 Crux 生物，每达成一个击杀里程碑，获得 +5 裂隙时间与 +5 Crux 时运。"
-      }
-    ]
-  },
-  {
-    "name": "hub-items / bluertoooth-damage-glyph",
-    "source": "NEU BLUERTOOTH_RING",
-    "notes": "E050 and 伤害 red, player count green.",
-    "lines": [
-      "§7Deal §c+2 Damage §7if there are at",
-      "§7least §a6 §7players on the island you're",
-      "§7on."
-    ],
-    "units": [
-      {
-        "start": 0,
-        "consumed": 3,
-        "expected_plain": "当你所在的岛屿上至少有 6 名玩家时，获得 +2 伤害。"
-      }
-    ]
-  },
-  {
-    "name": "hub-items / bluertooth-radio-damage-glyph",
-    "source": "NEU BLUERTOOTH_RING",
-    "notes": "Preserve E050 in red segment; radio title remains gold.",
-    "lines": [
-      "§8But wait! There's more...",
-      "§7Adds §c+4 Damage §7bonus to the",
-      "§6Blazetekk™ Ham Radio§7."
-    ],
-    "units": [
-      {
-        "start": 0,
-        "consumed": 3,
-        "expected_plain": "别急! 还没完呢……为 Blazetekk™ 业余无线电台额外提供 +4 伤害。"
       }
     ]
   },
@@ -3647,9 +3492,9 @@
     "source": "lane handwritten proposal; synthetic numbers identified in notes",
     "notes": "Three observed tooltip tiers in parent live Wiki evidence; suffix must be captured with number.",
     "lines": [
-      "§9Reach 150k Charge for +1 Rarity!"
+      "§9Reach 150k Charge total for the next rarity upgrade!"
     ],
-    "expected": "§9充能达到 150k 时，稀有度 +1!",
+    "expected": "§9累计充能达到 150k 即可提升至下一稀有度!",
     "consumed": 1
   },
   {
@@ -3657,9 +3502,9 @@
     "source": "lane handwritten proposal; synthetic numbers identified in notes",
     "notes": "Three observed tooltip tiers in parent live Wiki evidence; suffix must be captured with number.",
     "lines": [
-      "§5Reach 1M Charge for +1 Rarity!"
+      "§5Reach 1M Charge total for the next rarity upgrade!"
     ],
-    "expected": "§5充能达到 1M 时，稀有度 +1!",
+    "expected": "§5累计充能达到 1M 即可提升至下一稀有度!",
     "consumed": 1
   },
   {
@@ -3667,58 +3512,10 @@
     "source": "lane handwritten proposal; synthetic numbers identified in notes",
     "notes": "Three observed tooltip tiers in parent live Wiki evidence; suffix must be captured with number.",
     "lines": [
-      "§6Reach 5M Charge for +1 Rarity!"
+      "§6Reach 5M Charge total for the next rarity upgrade!"
     ],
-    "expected": "§6充能达到 5M 时，稀有度 +1!",
+    "expected": "§6累计充能达到 5M 即可提升至下一稀有度!",
     "consumed": 1
-  },
-  {
-    "name": "hub-utility / rift_prism_condition",
-    "source": "lane handwritten proposal; synthetic numbers identified in notes",
-    "notes": "",
-    "lines": [
-      "§7While in your accessory bag, you may join the",
-      "§dRift §7at §ano cost§7."
-    ],
-    "expected_plain": "此饰品位于饰品袋中时，你可免费进入裂隙。",
-    "consumed": 2,
-    "colour_fragments": [
-      "§7此饰品位于饰品袋中时，你可",
-      "§a免费",
-      "§7进入",
-      "§d裂隙",
-      "§7。"
-    ]
-  },
-  {
-    "name": "hub-utility / ruby_old",
-    "source": "lane handwritten proposal; synthetic numbers identified in notes",
-    "notes": "",
-    "lines": [
-      "§7Heal back §a1% §7of your missing §c❤",
-      "§cHealth §7when using your §e§lRIGHT",
-      "§e§lCLICK §6Item Ability§7. Has a §c5s §7cooldown."
-    ],
-    "expected_plain": "使用右键物品技能时，恢复已损失 ❤ 生命值的 1%。冷却时间为 5 秒。",
-    "consumed": 3,
-    "colour_fragments": [
-      "§6物品技能",
-      "§7时，恢复已损失 ",
-      "§a1%",
-      "§c5 秒"
-    ]
-  },
-  {
-    "name": "hub-utility / ruby_old_changed_values",
-    "source": "lane handwritten proposal; synthetic numbers identified in notes",
-    "notes": "Synthetic numeric regression, not a claim of actual current effect.",
-    "lines": [
-      "§7Heal back §a2% §7of your missing §c❤",
-      "§cHealth §7when using your §e§lRIGHT",
-      "§e§lCLICK §6Item Ability§7. Has a §c8s §7cooldown."
-    ],
-    "expected_plain": "使用右键物品技能时，恢复已损失 ❤ 生命值的 2%。冷却时间为 8 秒。",
-    "consumed": 3
   },
   {
     "name": "hub-utility / ruby_new",
@@ -3855,51 +3652,6 @@
     ]
   },
   {
-    "name": "hub-utility / pandora_independent_progress",
-    "source": "lane handwritten proposal; synthetic numbers identified in notes",
-    "notes": "",
-    "lines": [
-      "§7Challenges completed: §a0§7/§a20",
-      "§7You receive §c+1 ❤§7 and §c+1 ❁§7 per",
-      "§72 challenges you complete."
-    ],
-    "units": [
-      {
-        "start": 0,
-        "consumed": 1,
-        "expected_plain": "已完成挑战: 0/20"
-      },
-      {
-        "start": 1,
-        "consumed": 2,
-        "expected_plain": "每完成 2 项挑战，获得 +1 ❤ 与 +1 ❁。"
-      }
-    ]
-  },
-  {
-    "name": "hub-utility / shimmer_independent_title",
-    "source": "lane handwritten proposal; synthetic numbers identified in notes",
-    "notes": "Title reuses existing global Combat LORE. Effect uses local neu_a0d72fca719b_effect; old Hub combined record deleted rather than adding a duplicate header.",
-    "lines": [
-      "§8Tiered Bonus: Shimmer (0/4)",
-      "§7Increases all §aExperience Orbs",
-      "§7gained from monsters and ores by",
-      "§a200%§7."
-    ],
-    "units": [
-      {
-        "start": 0,
-        "consumed": 1,
-        "expected": "§8阶段加成: 微光 (0/4)"
-      },
-      {
-        "start": 1,
-        "consumed": 3,
-        "expected": "§7击杀怪物或挖掘矿石时，§a获得的经验§7提高 §a200%§7。"
-      }
-    ]
-  },
-  {
     "name": "hub-utility / vampire_independent_rows",
     "source": "lane handwritten proposal; synthetic numbers identified in notes",
     "notes": "Cross-group existing Combat LORE + Alpha_Misc_Runtime ITEM + shared boilerplate; k-obfuscated X must retain source styling.",
@@ -3927,17 +3679,6 @@
     ]
   },
   {
-    "name": "hub-utility / village_held",
-    "source": "lane handwritten proposal; synthetic numbers identified in notes",
-    "notes": "",
-    "lines": [
-      "§7Increases your §f Speed §7by §a+10",
-      "§7while held in the §bVillage§7."
-    ],
-    "expected_plain": "携带此饰品并身处村庄时，获得 +10  速度。",
-    "consumed": 2
-  },
-  {
     "name": "hub-utility / nether_core_effect",
     "source": "lane handwritten proposal; synthetic numbers identified in notes",
     "notes": "",
@@ -3945,7 +3686,7 @@
       "§7Reduces the damage taken from §4",
       "§4Infernal §7mobs by §a5%§7."
     ],
-    "expected_plain": "受到  炼狱生物的伤害降低 5%。",
+    "expected_plain": "受到 炼狱类生物的伤害降低 5%。",
     "consumed": 2,
     "colour_fragments": [
       "§4 炼狱",
@@ -3974,7 +3715,7 @@
       {
         "start": 1,
         "consumed": 2,
-        "expected_plain": "对 ♨ 炼狱生物造成的伤害提高 5%。"
+        "expected_plain": "对♨ 炼狱类怪物造成的伤害提高 5%。"
       }
     ]
   },
@@ -4035,28 +3776,6 @@
     "consumed": 1
   },
   {
-    "name": "mining / umberella_unmapped_icon_and_rain_colour",
-    "source": "lane handwritten proposal; synthetic numbers identified in notes",
-    "notes": "NEU source U+E02A must remain U+E02A; grey punctuation and cyan rain.",
-    "lines": [
-      "§7Grants §6+5 Trophy Chance§7, doubled",
-      "§7during §brain§7!"
-    ],
-    "expected": "§6 奖杯几率 +5§7，在§b雨天§7时翻倍!",
-    "consumed": 2
-  },
-  {
-    "name": "mining / umberella_wiki_symbol_variant",
-    "source": "lane handwritten proposal; synthetic numbers identified in notes",
-    "notes": "Parent Playwright tooltip, edited 2026-09-12; distinct from NEU icon, not a Glyphs mapping.",
-    "lines": [
-      "§7Grants §6+5♔ Trophy Chance§7, doubled",
-      "§7during §brain§7!"
-    ],
-    "expected": "§6♔ 奖杯几率 +5§7，在§b雨天§7时翻倍!",
-    "consumed": 2
-  },
-  {
     "name": "mining / undead_range_grey_period",
     "source": "lane handwritten proposal; synthetic numbers identified in notes",
     "notes": "NEU ZOMBIE_PICKAXE; period must derive from grey final source dot.",
@@ -4076,17 +3795,6 @@
       "§7Undead mob within 12 blocks of you."
     ],
     "expected": "§7自身周围 12 格内每有一只亡灵生物，§6☘ 挖掘时运 +8§7。",
-    "consumed": 2
-  },
-  {
-    "name": "mining / titanium_powder_grey_period",
-    "source": "lane handwritten proposal; synthetic numbers identified in notes",
-    "notes": "NEU TITANIUM_TESSERACT; white ore, green powder, grey dot.",
-    "lines": [
-      "§fTitanium Ore §7grants §2+10 Mithril",
-      "§2Powder §7when mined."
-    ],
-    "expected": "§7开采§f钛矿石§7时，获得 §2+10 秘银粉末§7。",
     "consumed": 2
   },
   {
@@ -4353,17 +4061,6 @@
     "consumed": 1
   },
   {
-    "name": "pets-core / Mole Magnetic Nose body",
-    "source": "NEU MOLE;4.json lore[11:13]",
-    "notes": "",
-    "lines": [
-      "§9Automatons §7drop their parts §a25%",
-      "§7more frequently."
-    ],
-    "expected": "§9机关傀儡§7掉落零件的频率提高 §a25%§7。",
-    "consumed": 2
-  },
-  {
     "name": "pets-core / Snowman Ouch title keeps its own line",
     "source": "NEU SNOWMAN;5.json lore[23:26]",
     "notes": "",
@@ -4452,20 +4149,6 @@
       "§6 Mining Fortune"
     ],
     "expected": "§6 挖掘时运",
-    "consumed": 1
-  },
-  {
-    "name": "pets-core / Fearama edition remains one physical title",
-    "source": "NEU EERIE;2.json lore[13:18]",
-    "notes": "",
-    "lines": [
-      "§6Fearama §8Edition #???",
-      "§7§7§7Increases §cdamage §7dealt",
-      "§7to Primal Fears and Spooky Mobs",
-      "§7by §a10 §7for every §5Fear §7you",
-      "§7have."
-    ],
-    "expected": "§6阴森全景 §8编号 #???",
     "consumed": 1
   },
   {
@@ -5094,19 +4777,6 @@
     "consumed": 4
   },
   {
-    "name": "pets-upgrades / odyssey-flower",
-    "source": "lane handwritten proposal; synthetic numbers identified in notes",
-    "notes": "GRIFFIN;2 的另一源图标不可合并丢失。",
-    "lines": [
-      "§c12 §7types of §2✿ Mythological §7mobs can",
-      "§7spawn from §eGriffin Burrows§7. Their",
-      "§7stats scale with your Griffin’s",
-      "§7rarity."
-    ],
-    "expected": "§e狮鹫洞穴§7中可出现 §c12 §7种 §2✿ 神话生物§7，其属性随你的狮鹫宠物稀有度提高而增强。",
-    "consumed": 4
-  },
-  {
     "name": "pets-upgrades / seafloor-title",
     "source": "lane handwritten proposal; synthetic numbers identified in notes",
     "notes": "标题与正文独立。",
@@ -5257,28 +4927,6 @@
     ],
     "expected": "§8不可叠加",
     "consumed": 1
-  },
-  {
-    "name": "pets-upgrades / zombie-multiplier-1_5",
-    "source": "lane handwritten proposal; synthetic numbers identified in notes",
-    "notes": "GHOUL;3 模板离线数值；N−1。",
-    "lines": [
-      "§7Gain §b1.5x §7Combat XP against",
-      "§aZombies§7."
-    ],
-    "expected": "§7击杀§a僵尸§7时，获得的战斗经验提升 §b0.5 倍§7。",
-    "consumed": 2
-  },
-  {
-    "name": "pets-upgrades / zombie-multiplier-2",
-    "source": "lane handwritten proposal; synthetic numbers identified in notes",
-    "notes": "第二个离线倍率。",
-    "lines": [
-      "§7Gain §b2x §7Combat XP against",
-      "§aZombies§7."
-    ],
-    "expected": "§7击杀§a僵尸§7时，获得的战斗经验提升 §b1 倍§7。",
-    "consumed": 2
   },
   {
     "name": "pets-upgrades / pet-skin-shared",
@@ -6349,7 +5997,7 @@
       "§7Reduces the damage taken from §4",
       "§4Infernal §7mobs by §a5%§7."
     ],
-    "expected": "§7受到 §4 炼狱§7生物的伤害降低 §a5%§7。",
+    "expected": "§7受到§4 炼狱§7类生物的伤害降低 §a5%§7。",
     "consumed": 2,
     "source": "https://hypixelskyblock.minecraft.wiki/w/Nether_Artifact"
   },
@@ -8487,339 +8135,400 @@
     "miss": true
   },
   {
-    "name": "本轮雪貂经验球按拾取触发，保留数值与高亮",
-    "lines": ["§7Gain §a+10% §7experience from §bXP Orbs§7."],
-    "consumed": 1,
-    "expected": "§7拾取§b经验球§7时，获得的经验§a+10%§7。"
-  },
-  {
-    "name": "本轮雪貂经验球加成不写死采集值",
-    "lines": ["§7Gain §a+25% §7experience from §bXP Orbs§7."],
-    "consumed": 1,
-    "expected": "§7拾取§b经验球§7时，获得的经验§a+25%§7。"
-  },
-  {
     "name": "本轮属性预览保留被划去的原值、箭头和增幅值",
-    "lines": ["§7Grants §8§m2§8§l§m→§8§m+4§8 2.06§8§l→§c+4.12  Health§7."],
+    "lines": [
+      "§7Grants §8§m2§8§l§m→§8§m+4§8 2.06§8§l→§c+4.12  Health§7."
+    ],
     "consumed": 1,
     "expected_plain": " 生命值 2→+4 2.06→+4.12。",
-    "colour_fragments": ["§8§m2§8§l§m→§8§m+4", "§c+4.12", "§c生命值"]
+    "colour_fragments": [
+      "§8§m2§8§l§m→§8§m+4",
+      "§c+4.12",
+      "§c生命值"
+    ]
   },
   {
     "name": "本轮属性整句跨行匹配抗热",
-    "lines": ["§7Grants §83§8§l→§b+4  Heat", "§bResistance§7."],
+    "lines": [
+      "§7Grants §83§8§l→§b+4  Heat",
+      "§bResistance§7."
+    ],
     "consumed": 2,
     "expected_plain": " 抗热 3→+4。",
-    "colour_fragments": ["§b+4", "§b抗热"]
+    "colour_fragments": [
+      "§b+4",
+      "§b抗热"
+    ]
   },
   {
     "name": "本轮魔法八号球的采矿智慧使用属性译名",
-    "lines": ["§3+1☯ Mining Wisdom"],
-    "units": [{"start": 0, "consumed": 1, "expected": "§3挖掘智慧: +1☯"}]
+    "lines": [
+      "§3+1☯ Mining Wisdom"
+    ],
+    "units": [
+      {
+        "start": 0,
+        "consumed": 1,
+        "expected": "§3挖掘智慧: +1☯"
+      }
+    ]
   },
   {
     "name": "本轮时运两句跨过同一英文行，保留材料和基础时运颜色",
-    "lines": ["§7Wheat Fortune is the chance to gain", "§7multiple drops from §aWheat§7. This", "§7chance is added on top of your §6", "§6Farming Fortune§7."],
+    "lines": [
+      "§7Wheat Fortune is the chance to gain",
+      "§7multiple drops from §aWheat§7. This",
+      "§7chance is added on top of your §6",
+      "§6Farming Fortune§7."
+    ],
     "consumed": 4,
     "expected_plain": "小麦时运提高采集小麦时获得多倍掉落的概率；该概率与  农业时运提供的概率相加。",
-    "colour_fragments": ["§a小麦§7时获得", "§6 农业时运"]
+    "colour_fragments": [
+      "§a小麦§7时获得",
+      "§6 农业时运"
+    ]
   },
   {
     "name": "本轮染料属性保留四段彩虹色",
-    "lines": ["§7Increases your chance of finding", "§cD§6y§ee§as§7 by §80%§8§l→§a+0.1%§7."],
+    "lines": [
+      "§7Increases your chance of finding",
+      "§cD§6y§ee§as§7 by §80%§8§l→§a+0.1%§7."
+    ],
     "consumed": 2,
     "expected_plain": "各色染料的掉落概率提高 0%→+0.1%。",
-    "colour_fragments": ["§c各§6色§e染§a料", "§a+0.1%"]
+    "colour_fragments": [
+      "§c各§6色§e染§a料",
+      "§a+0.1%"
+    ]
   },
   {
     "name": "社交购买奖励完整匹配跨行Amelia，不重复尾句",
-    "lines": ["§fAbility to purchase §dIsland NPCs", "§ffrom Amelia"],
+    "lines": [
+      "§fAbility to purchase §dIsland NPCs",
+      "§ffrom Amelia"
+    ],
     "consumed": 2,
     "expected": "§f可向 Amelia 购买§d岛屿 NPC"
   },
   {
     "name": "黄金鱼冷却预览转换两侧时长且保留单位颜色",
-    "lines": ["§7The cooldown of Golden Fish is", "§7reduced by §830s§8§l→§a+1m 0s§7."],
+    "lines": [
+      "§7The cooldown of Golden Fish is",
+      "§7reduced by §830s§8§l→§a+1m 0s§7."
+    ],
     "consumed": 2,
     "expected_plain": "黄金鱼的冷却时间缩短 30 秒→+1分00秒。",
-    "colour_fragments": ["§830 秒", "§8§l→", "§a+1分00秒"]
+    "colour_fragments": [
+      "§830 秒",
+      "§8§l→",
+      "§a+1分00秒"
+    ]
   },
   {
     "name": "神秘分心升级预览不把秒单位刷成灰色正文",
-    "lines": ["§7Pacifies enemies for §80s§8§l→§a+1s", "§7after mining §fOpal Gemstones §7in the", "§cSmoldering Tomb§7."],
+    "lines": [
+      "§7Pacifies enemies for §80s§8§l→§a+1s",
+      "§7after mining §fOpal Gemstones §7in the",
+      "§cSmoldering Tomb§7."
+    ],
     "consumed": 3,
     "expected_plain": "在阴燃墓穴挖掘 Opal 宝石后，使敌人平静 0 秒→+1 秒。",
-    "colour_fragments": ["§a+1 秒", "§c阴燃墓穴", "§fOpal 宝石"]
+    "colour_fragments": [
+      "§a+1 秒",
+      "§c阴燃墓穴",
+      "§fOpal 宝石"
+    ]
   },
   {
     "name": "宠物评分说明保留独特种类和稀有度颜色",
-    "lines": ["§dPet Score §7is calculated based on", "§7how many §aunique §7pets you have and", "§7their §6rarity§7."],
+    "lines": [
+      "§dPet Score §7is calculated based on",
+      "§7how many §aunique §7pets you have and",
+      "§7their §6rarity§7."
+    ],
     "consumed": 3,
     "expected_plain": "宠物评分根据你拥有的不同宠物种类及其稀有度计算。",
-    "colour_fragments": ["§d宠物评分", "§a不同", "§6稀有度"]
+    "colour_fragments": [
+      "§d宠物评分",
+      "§a不同",
+      "§6稀有度"
+    ]
   },
   {
     "name": "青铜锦标蛙袋保留品质的粗体",
-    "lines": ["§7Holds §8§lBRONZE §2Trophy Frogs §7found", "§7on the §3Lotus Atoll§7!"],
+    "lines": [
+      "§7Holds §8§lBRONZE §2Trophy Frogs §7found",
+      "§7on the §3Lotus Atoll§7!"
+    ],
     "consumed": 2,
     "expected_plain": "存放在莲花环礁发现的青铜锦标蛙!",
-    "colour_fragments": ["§8§l青铜", "§2锦标蛙", "§3莲花环礁"]
+    "colour_fragments": [
+      "§8§l青铜",
+      "§2锦标蛙",
+      "§3莲花环礁"
+    ]
   },
   {
     "name": "图鉴合并双句不保留英文句间空格",
-    "lines": ["§7It's on fire. But more than usual."],
+    "lines": [
+      "§7It's on fire. But more than usual."
+    ],
     "consumed": 1,
     "expected": "§7它着火了。而且烧得比平时更旺。"
   },
   {
     "name": "图鉴跨行双句和专名接缝保留中文排版",
-    "lines": ["§7Always up to no good. When they get", "§7together with Pucks, even more", "§7trouble is caused."],
+    "lines": [
+      "§7Always up to no good. When they get",
+      "§7together with Pucks, even more",
+      "§7trouble is caused."
+    ],
     "consumed": 3,
     "expected": "§7总在惹是生非。和 Puck 凑在一起时，惹出的麻烦只会更多。"
   },
-{
-  "name": "nucleus_guide_overview",
-  "lines": [
-    "§7Find all 5 Crystals throughout the",
-    "§5Crystal Hollows §7and bring them back",
-    "§7here to earn unique rewards!"
-  ],
-  "expected": "§7在§5水晶残核§7各处找到全部 5 颗水晶，并带回此处，即可获得独特奖励!",
-  "consumed": 3
-},
-{
-  "name": "nucleus_guide_jade",
-  "lines": [
-    "§7Found in the §2Mines of Divan§7, an area",
-    "§7inside the §2Mithril Deposits§7 that is",
-    "§7overflowing with riches."
-  ],
-  "expected": "§7位于 §2Divan 矿场§7，这片地区坐落于§2秘银矿床§7之中，遍地珍宝。",
-  "consumed": 3
-},
-{
-  "name": "nucleus_guide_amber_1",
-  "lines": [
-    "§7Locked away in the §6Goblin Queen's",
-    "§6Den§7 inside the §6Goblin Holdout§7."
-  ],
-  "expected": "§7封藏在§6哥布林女王巢穴§7内，位于§6哥布林据点§7。",
-  "consumed": 2
-},
-{
-  "name": "nucleus_guide_amber_2",
-  "lines": [
-    "§7Players seeking to steal this crystal",
-    "§7should first try to find §eKing Yolkar§7."
-  ],
-  "expected": "§7想要取得这颗水晶，不妨先去找 §eYolkar 国王§7。",
-  "consumed": 2
-},
-{
-  "name": "nucleus_guide_amethyst",
-  "lines": [
-    "§7Located inside the §2Jungle Temple§7,",
-    "§7which is found deep inside the",
-    "§2Jungle§7. You will need to find a §5Jungle",
-    "§5Key §7to gain entry to the Temple."
-  ],
-  "expected": "§7位于§2丛林神庙§7，神庙深藏于§2丛林§7之中。你需要找到一把§5丛林钥匙§7才能进入神庙。",
-  "consumed": 4
-},
-{
-  "name": "nucleus_guide_sapphire",
-  "lines": [
-    "§7Hidden in the §bLost Precursor City§7, an",
-    "§7ancient city that legends say can be",
-    "§7found deep within the §bPrecursor",
-    "§bRemnants§7."
-  ],
-  "expected": "§7藏在§b失落先驱之城§7中，这座传说中的古城位于§b先驱遗迹§7深处。",
-  "consumed": 4
-},
-{
-  "name": "nucleus_guide_topaz",
-  "lines": [
-    "§7Lost deep in the §cMagma Fields§7 in an",
-    "§7area known as §cKhazad-dûm§7. Players",
-    "§7seeking this crystal should come",
-    "§7prepared for a fight."
-  ],
-  "expected": "§7遗落在§c岩浆原野§7深处一片名为§c凯萨督姆§7的地区。想要取得这颗水晶，请做好战斗准备。",
-  "consumed": 4
-},
-{
-  "name": "nucleus guide truncated head is preserved",
-  "lines": [
-    "§7Find all 5 Crystals throughout the"
-  ],
-  "miss": true
-},
-{
-  "name": "Topaz crafting keeps kind English with Fine quality and 80 quantity",
-  "lines": [
-    "§780x Fine Topaz Gemstone"
-  ],
-  "expected": "§780x 精细 Topaz 宝石",
-  "consumed": 1
-},
-{
-  "name": "Topaz crafting keeps kind English with Flawless quality and 160 quantity",
-  "lines": [
-    "§7160x Flawless Topaz Gemstone"
-  ],
-  "expected": "§7160x 无瑕 Topaz 宝石",
-  "consumed": 1
-},
-{
-  "name": "Sapphire crafting keeps kind English with Fine quality and 80 quantity",
-  "lines": [
-    "§780x Fine Sapphire Gemstone"
-  ],
-  "expected": "§780x 精细 Sapphire 宝石",
-  "consumed": 1
-},
-{
-  "name": "Sapphire crafting keeps kind English with Flawless quality and 160 quantity",
-  "lines": [
-    "§7160x Flawless Sapphire Gemstone"
-  ],
-  "expected": "§7160x 无瑕 Sapphire 宝石",
-  "consumed": 1
-},
-{
-  "name": "mining_header_pickobulus",
-  "lines": [
-    "§6Ability: Pickobulus §e§lRIGHT CLICK"
-  ],
-  "expected": "§6技能: 碎石飞弹 §e§l右键点击",
-  "consumed": 1
-},
-{
-  "name": "mining_header_pickobulus_selected",
-  "lines": [
-    "§6§l⦾ §6Ability: Pickobulus §e§lRIGHT CLICK"
-  ],
-  "expected": "§6§l⦾ §6技能: 碎石飞弹 §e§l右键点击",
-  "consumed": 1
-},
-{
-  "name": "mining_header_seek_the_king",
-  "lines": [
-    "§6Ability: Seek the King §e§lRIGHT CLICK"
-  ],
-  "expected": "§6技能: 寻找国王 §e§l右键点击",
-  "consumed": 1
-},
-{
-  "name": "博物馆序号物品在Lore规划中保留序号重铸及颜色",
-  "lines": [
-    "§82. §dJaded Chestplate of Divan",
-    "§84. §6Enchanted Clock"
-  ],
-  "units": [
-    {
-      "start": 0,
-      "consumed": 1,
-      "complete": false,
-      "expected": "§82. §d翠泽 Divan 胸甲"
-    },
-    {
-      "start": 1,
-      "consumed": 1,
-      "complete": false,
-      "expected": "§84. §6附魔时钟"
-    }
-  ]
-},
-{
-  "name": "被混淆的序号物品不泄露身份",
-  "lines": [
-    "§82. §d§kEnchanted Clock"
-  ],
-  "units": [
-    {
-      "start": 0,
-      "consumed": 1,
-      "complete": false,
-      "expected": "§82. §d§kEnchanted Clock"
-    }
-  ]
-},
-{
-  "name": "单空格技能头含装饰色",
-  "lines": [
-    "§c§l⦾ §6Ability: Instant Heal §e§lRIGHT CLICK"
-  ],
-  "expected": "§c§l⦾ §6技能: 瞬间治疗 §e§l右键",
-  "consumed": 1
-},
-{
-  "name": "收纳袋清单跨五行保留所有物品及最后红色条目",
-  "lines": [
-    "§7Items: §aEnchanted Ice§7, §aEnchanted Packed Ice§7, §aEnchanted",
-    "§aSnow Block§7, §aGlacial Fragment§7, §aGreen Gift§7, §aHunk of Blue",
-    "§aIce§7, §aHunk of Ice§7, §aIce§7, §aPacked Ice§7, §aParty Gift§7, §aSnow Block§7,",
-    "§aSnowball§7, §aWalnut§7, §aWhite Gift§7, §aWinter Fragment§7, §cRed Gift§7,",
-    "§cVolcanic Rock"
-  ],
-  "expected": "§7物品: §a附魔冰§7、§a附魔浮冰§7、§a附魔雪块§7、§a冰川碎片§7、§aGreen Gift§7、§a蓝冰碎片§7、§a冰块碎片§7、§a冰§7、§a浮冰§7、§a派对礼物§7、§a雪块§7、§a雪球§7、§a核桃§7、§a白色礼物§7、§a寒冬碎片§7、§c红色礼物§7、§c火山岩",
-  "consumed": 5
-},
-{
-  "name": "黄金龙闪耀鳞片0.27.3新版文案与私用区图标保色",
-  "lines": [
-    "§6Shining Scales",
-    "§7Grants §c+15 Strength §7to your pet",
-    "§7for each digit in your §6Gold Collection§7.",
-    "§8(Max 100M collection)"
-  ],
-  "units": [
-    {
-      "start": 0,
-      "consumed": 1,
-      "expected": "§6闪耀鳞片"
-    },
-    {
-      "start": 1,
-      "consumed": 2,
-      "expected": "§6金锭收藏§7数量每有 1 位数，宠物的§c 力量 +15§7。"
-    },
-    {
-      "start": 3,
-      "consumed": 1,
-      "expected": "§8(最多计入 100M 收藏)"
-    }
-  ]
-},
-{
-  "name": "黄金龙闪耀鳞片不同数值与通用符号仍命中模板",
-  "lines": [
-    "§7Grants §c+7.5❁ Strength §7to your pet",
-    "§7for each digit in your §6Gold Collection§7."
-  ],
-  "consumed": 2,
-  "expected": "§6金锭收藏§7数量每有 1 位数，宠物的§c❁ 力量 +7.5§7。"
-},
-{
-  "name": "黄金龙巨龙之贪在清理重复词条后同时覆盖私用区与通用符号",
-  "lines": [
-    "§7Grants §c+0.5% Strength §7per §b5",
-    "§bMagic Find§7. §8(Max +5%)",
-    "§7Grants §c+10%❁ Strength §7per §b5✯",
-    "§bMagic Find§7. §8(Max +10%)"
-  ],
-  "units": [
-    {
-      "start": 0,
-      "consumed": 2,
-      "expected": "§7每有 §b5 魔法寻宝§7，§c 力量 +0.5%§7。§8(最多 +5%)"
-    },
-    {
-      "start": 2,
-      "consumed": 2,
-      "expected": "§7每有 §b5✯ 魔法寻宝§7，§c❁ 力量 +10%§7。§8(最多 +10%)"
-    }
-  ]
-}
+  {
+    "name": "nucleus_guide_overview",
+    "lines": [
+      "§7Find all 5 Crystals throughout the",
+      "§5Crystal Hollows §7and bring them back",
+      "§7here to earn unique rewards!"
+    ],
+    "expected": "§7在§5水晶残核§7各处找到全部 5 颗水晶，并带回此处，即可获得独特奖励!",
+    "consumed": 3
+  },
+  {
+    "name": "nucleus_guide_jade",
+    "lines": [
+      "§7Found in the §2Mines of Divan§7, an area",
+      "§7inside the §2Mithril Deposits§7 that is",
+      "§7overflowing with riches."
+    ],
+    "expected": "§7位于 §2Divan 矿场§7，这片地区坐落于§2秘银矿床§7之中，遍地珍宝。",
+    "consumed": 3
+  },
+  {
+    "name": "nucleus_guide_amber_1",
+    "lines": [
+      "§7Locked away in the §6Goblin Queen's",
+      "§6Den§7 inside the §6Goblin Holdout§7."
+    ],
+    "expected": "§7封藏在§6哥布林女王巢穴§7内，位于§6哥布林据点§7。",
+    "consumed": 2
+  },
+  {
+    "name": "nucleus_guide_amber_2",
+    "lines": [
+      "§7Players seeking to steal this crystal",
+      "§7should first try to find §eKing Yolkar§7."
+    ],
+    "expected": "§7想要取得这颗水晶，不妨先去找 §eYolkar 国王§7。",
+    "consumed": 2
+  },
+  {
+    "name": "nucleus_guide_amethyst",
+    "lines": [
+      "§7Located inside the §2Jungle Temple§7,",
+      "§7which is found deep inside the",
+      "§2Jungle§7. You will need to find a §5Jungle",
+      "§5Key §7to gain entry to the Temple."
+    ],
+    "expected": "§7位于§2丛林神庙§7，神庙深藏于§2丛林§7之中。你需要找到一把§5丛林钥匙§7才能进入神庙。",
+    "consumed": 4
+  },
+  {
+    "name": "nucleus_guide_sapphire",
+    "lines": [
+      "§7Hidden in the §bLost Precursor City§7, an",
+      "§7ancient city that legends say can be",
+      "§7found deep within the §bPrecursor",
+      "§bRemnants§7."
+    ],
+    "expected": "§7藏在§b失落先驱之城§7中，这座传说中的古城位于§b先驱遗迹§7深处。",
+    "consumed": 4
+  },
+  {
+    "name": "nucleus_guide_topaz",
+    "lines": [
+      "§7Lost deep in the §cMagma Fields§7 in an",
+      "§7area known as §cKhazad-dûm§7. Players",
+      "§7seeking this crystal should come",
+      "§7prepared for a fight."
+    ],
+    "expected": "§7遗落在§c岩浆原野§7深处一片名为§c凯萨督姆§7的地区。想要取得这颗水晶，请做好战斗准备。",
+    "consumed": 4
+  },
+  {
+    "name": "nucleus guide truncated head is preserved",
+    "lines": [
+      "§7Find all 5 Crystals throughout the"
+    ],
+    "miss": true
+  },
+  {
+    "name": "Topaz crafting keeps kind English with Fine quality and 80 quantity",
+    "lines": [
+      "§780x Fine Topaz Gemstone"
+    ],
+    "expected": "§780x 精细 Topaz 宝石",
+    "consumed": 1
+  },
+  {
+    "name": "Topaz crafting keeps kind English with Flawless quality and 160 quantity",
+    "lines": [
+      "§7160x Flawless Topaz Gemstone"
+    ],
+    "expected": "§7160x 无瑕 Topaz 宝石",
+    "consumed": 1
+  },
+  {
+    "name": "Sapphire crafting keeps kind English with Fine quality and 80 quantity",
+    "lines": [
+      "§780x Fine Sapphire Gemstone"
+    ],
+    "expected": "§780x 精细 Sapphire 宝石",
+    "consumed": 1
+  },
+  {
+    "name": "Sapphire crafting keeps kind English with Flawless quality and 160 quantity",
+    "lines": [
+      "§7160x Flawless Sapphire Gemstone"
+    ],
+    "expected": "§7160x 无瑕 Sapphire 宝石",
+    "consumed": 1
+  },
+  {
+    "name": "mining_header_pickobulus",
+    "lines": [
+      "§6Ability: Pickobulus §e§lRIGHT CLICK"
+    ],
+    "expected": "§6技能: 碎石飞弹 §e§l右键点击",
+    "consumed": 1
+  },
+  {
+    "name": "mining_header_pickobulus_selected",
+    "lines": [
+      "§6§l⦾ §6Ability: Pickobulus §e§lRIGHT CLICK"
+    ],
+    "expected": "§6§l⦾ §6技能: 碎石飞弹 §e§l右键点击",
+    "consumed": 1
+  },
+  {
+    "name": "mining_header_seek_the_king",
+    "lines": [
+      "§6Ability: Seek the King §e§lRIGHT CLICK"
+    ],
+    "expected": "§6技能: 寻找国王 §e§l右键点击",
+    "consumed": 1
+  },
+  {
+    "name": "博物馆序号物品在Lore规划中保留序号重铸及颜色",
+    "lines": [
+      "§82. §dJaded Chestplate of Divan",
+      "§84. §6Enchanted Clock"
+    ],
+    "units": [
+      {
+        "start": 0,
+        "consumed": 1,
+        "complete": false,
+        "expected": "§82. §d翠泽 Divan 胸甲"
+      },
+      {
+        "start": 1,
+        "consumed": 1,
+        "complete": false,
+        "expected": "§84. §6附魔时钟"
+      }
+    ]
+  },
+  {
+    "name": "被混淆的序号物品不泄露身份",
+    "lines": [
+      "§82. §d§kEnchanted Clock"
+    ],
+    "units": [
+      {
+        "start": 0,
+        "consumed": 1,
+        "complete": false,
+        "expected": "§82. §d§kEnchanted Clock"
+      }
+    ]
+  },
+  {
+    "name": "单空格技能头含装饰色",
+    "lines": [
+      "§c§l⦾ §6Ability: Instant Heal §e§lRIGHT CLICK"
+    ],
+    "expected": "§c§l⦾ §6技能: 瞬间治疗 §e§l右键",
+    "consumed": 1
+  },
+  {
+    "name": "收纳袋清单跨五行保留所有物品及最后红色条目",
+    "lines": [
+      "§7Items: §aEnchanted Ice§7, §aEnchanted Packed Ice§7, §aEnchanted",
+      "§aSnow Block§7, §aGlacial Fragment§7, §aGreen Gift§7, §aHunk of Blue",
+      "§aIce§7, §aHunk of Ice§7, §aIce§7, §aPacked Ice§7, §aParty Gift§7, §aSnow Block§7,",
+      "§aSnowball§7, §aWalnut§7, §aWhite Gift§7, §aWinter Fragment§7, §cRed Gift§7,",
+      "§cVolcanic Rock"
+    ],
+    "expected": "§7物品: §a附魔冰§7、§a附魔浮冰§7、§a附魔雪块§7、§a冰川碎片§7、§aGreen Gift§7、§a蓝冰碎片§7、§a冰块碎片§7、§a冰§7、§a浮冰§7、§a派对礼物§7、§a雪块§7、§a雪球§7、§a核桃§7、§a白色礼物§7、§a寒冬碎片§7、§c红色礼物§7、§c火山岩",
+    "consumed": 5
+  },
+  {
+    "name": "黄金龙闪耀鳞片0.27.3新版文案与私用区图标保色",
+    "lines": [
+      "§6Shining Scales",
+      "§7Grants §c+15 Strength §7to your pet",
+      "§7for each digit in your §6Gold Collection§7.",
+      "§8(Max 100M collection)"
+    ],
+    "units": [
+      {
+        "start": 0,
+        "consumed": 1,
+        "expected": "§6闪耀鳞片"
+      },
+      {
+        "start": 1,
+        "consumed": 2,
+        "expected": "§6金锭收藏§7数量每有 1 位数，宠物的§c 力量 +15§7。"
+      },
+      {
+        "start": 3,
+        "consumed": 1,
+        "expected": "§8(最多计入 100M 收藏)"
+      }
+    ]
+  },
+  {
+    "name": "黄金龙闪耀鳞片不同数值与通用符号仍命中模板",
+    "lines": [
+      "§7Grants §c+7.5❁ Strength §7to your pet",
+      "§7for each digit in your §6Gold Collection§7."
+    ],
+    "consumed": 2,
+    "expected": "§6金锭收藏§7数量每有 1 位数，宠物的§c❁ 力量 +7.5§7。"
+  },
+  {
+    "name": "黄金龙巨龙之贪在清理重复词条后同时覆盖私用区与通用符号",
+    "lines": [
+      "§7Grants §c+0.5% Strength §7per §b5",
+      "§bMagic Find§7. §8(Max +5%)",
+      "§7Grants §c+10%❁ Strength §7per §b5✯",
+      "§bMagic Find§7. §8(Max +10%)"
+    ],
+    "units": [
+      {
+        "start": 0,
+        "consumed": 2,
+        "expected": "§7每有 §b5 魔法寻宝§7，§c 力量 +0.5%§7。§8(最多 +5%)"
+      },
+      {
+        "start": 2,
+        "consumed": 2,
+        "expected": "§7每有 §b5✯ 魔法寻宝§7，§c❁ 力量 +10%§7。§8(最多 +10%)"
+      }
+    ]
+  }
 ]
