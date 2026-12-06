@@ -13043,35 +13043,48 @@
     {
       "id": "neu_9c7a83a00416",
       "context": "物品 Lore 整句；GRANDMA_WOLF;0",
-      "raw": "§8+§b%s ✯ Magic Find",
-      "text": "+%s ✯ Magic Find",
+      "raw": "§8+§b%s% ✯ Magic Find",
+      "text": "+%s% ✯ Magic Find",
       "placeholders": [
         {
           "token": "%s",
           "type": "number",
           "desc": "服务器显示的数值",
-          "example": "1%"
+          "example": "1"
         }
       ],
       "translate": true,
-      "zh": "+%s ✯ 魔法寻宝",
+      "zh": "魔法寻宝: +%s%✯",
       "source_items": [
         "GRANDMA_WOLF;0",
         "GRANDMA_WOLF;1",
         "GRANDMA_WOLF;2",
         "GRANDMA_WOLF;3"
       ],
-      "_review": "no-matching-segment:+",
       "segments": [
         {
           "color": "§8",
           "text": "+",
-          "zh": "+"
+          "zh": "+",
+          "order": 1
         },
         {
           "color": "§b",
-          "text": "%s ✯ Magic Find",
-          "zh": "%s ✯ 魔法寻宝"
+          "text": "%s% ",
+          "zh": "%s%",
+          "order": 2
+        },
+        {
+          "color": "§b",
+          "text": "✯ ",
+          "zh": "✯",
+          "order": 3
+        },
+        {
+          "color": "§b",
+          "text": "Magic Find",
+          "zh": "魔法寻宝: ",
+          "order": 0
         }
       ],
       "samples": [

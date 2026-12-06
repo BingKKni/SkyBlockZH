@@ -1,0 +1,45 @@
+{
+  "source": "SkyZH runtime capture & user screenshots (2_1.png / 2_2.png); https://hypixelskyblock.minecraft.wiki/w/City_Projects",
+  "fetched_at": "2026-12-06",
+  "verified_ingame": true,
+  "gui_context": "城市项目个人奖励完整跨行说明。",
+  "lines": [
+    {
+      "id": "personal_bonus_memento_desc",
+      "context": "城市项目个人奖励格的纪念品获取说明，英文跨三行且所需贡献次数随项目变化（如 10 / 20 次）",
+      "raw": "§7Earn a unique §amemento §7item if you contribute at least §a%s §7times to the project.",
+      "text": "Earn a unique memento item if you contribute at least %s times to the project.",
+      "placeholders": [
+        {
+          "token": "%s",
+          "desc": "获得该项目纪念品所需的最少贡献次数",
+          "type": "number",
+          "example": "20"
+        }
+      ],
+      "gloss": "不同城市项目的纪念品门槛不同（实测有 10 次与 20 次），迁至 GUI_Lore 整句以动态保留数值及其绿色样式，避免首行写死 10 导致后两行英文残留。",
+      "translate": true,
+      "zh": "为该项目贡献至少 %s 次，即可获得一件独特的纪念品。",
+      "segments": [
+        {"color": "§7", "text": "Earn a unique ", "zh": "，即可获得一件独特的", "order": 3},
+        {"color": "§a", "text": "memento ", "zh": "纪念品", "order": 4},
+        {"color": "§7", "text": "item if you ", "zh": "。", "order": 5},
+        {"color": "§7", "text": "contribute at least ", "zh": "为该项目贡献至少 ", "order": 0},
+        {"color": "§a", "text": "%s ", "zh": "%s", "order": 1},
+        {"color": "§7", "text": "times to the project.", "zh": " 次", "order": 2}
+      ],
+      "samples": [
+        [
+          "§7Earn a unique §amemento §7item if you",
+          "§7contribute at least §a20 §7times to",
+          "§7the project."
+        ],
+        [
+          "§7Earn a unique §amemento §7item if you",
+          "§7contribute at least §a10 §7times to",
+          "§7the project."
+        ]
+      ]
+    }
+  ]
+}

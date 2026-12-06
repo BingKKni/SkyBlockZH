@@ -69,6 +69,7 @@ public final class TranslationHarness {
 		System.out.println();
 		installIndex(index);
 		checkNovemberCaptureFixes();
+		checkDecemberFeedbackFixes();
 		for (String tier : List.of("I", "IV", "V")) {
 			String name = "Bloodfiend " + tier;
 			report("已知怪物阶数复用基础词表 " + tier,
@@ -4259,6 +4260,112 @@ public final class TranslationHarness {
 		String actual = found == null ? "" : text(found, "layout");
 		report("居中布局标记 " + id, expected.equals(actual),
 			found == null ? "未找到记录" : "期望 [" + expected + "] 实际 [" + actual + "]");
+	}
+
+	private static void checkDecemberFeedbackFixes() {
+		// 1. 天界梅森罐及其他增益类物品属性行统一为「属性名: +数值图标」
+		List<String> masonJar = List.of(
+			"§8- §b+1✯ Magic Find",
+			"§8- §d+5 Tracking",
+			"§8- §3+3☯ Global Wisdom",
+			"§8- §6+15☘ Farming Fortune",
+			"§8- §6+15 Foraging Fortune",
+			"§8- §6+15☘ Mining Fortune"
+		);
+		List<String> expectedMasonJar = List.of(
+			"§8- §b魔法寻宝: +1✯",
+			"§8- §d追踪: +5",
+			"§8- §3全局智慧: +3☯",
+			"§8- §6农业时运: +15☘",
+			"§8- §6伐木时运: +15",
+			"§8- §6挖掘时运: +15☘"
+		);
+		for (int i = 0; i < masonJar.size(); i++) {
+			var unit = io.github.bingkkni.skyzh.text.LoreTranslation.plan(List.of(Component.literal(masonJar.get(i)))).getFirst();
+			String actual = legacy(unit.rendered());
+			String expected = legacy(Component.literal(expectedMasonJar.get(i)));
+			report("天界梅森罐属性格式统一 " + (i + 1), expected.equals(actual),
+				"期望 [" + expected + "] 实际 [" + actual + "]");
+		}
+		List<String> otherBuffs = List.of(
+			"§8+§b1% §b Magic Find",
+			"§8+§c3๑ Ability Damage",
+			"§e+15 Overbloom",
+			"§3+1☯ Carpentry Wisdom",
+			"§3+1☯ Taming Wisdom",
+			"§d+2.5 Tracking",
+			"§9+1 Double Hook Chance",
+			"§8• §2+5 Bonus Pest Chance",
+			"§8• §e+2.5 Overbloom",
+			" §8■ §6+150 Gemstone Fortune"
+		);
+		List<String> expectedOtherBuffs = List.of(
+			"§b魔法寻宝: §8+§b1%",
+			"§c技能伤害: §8+§c3๑",
+			"§e过度绽放: +15",
+			"§3木工智慧: +1☯",
+			"§3驯养智慧: +1☯",
+			"§d追踪: +2.5",
+			"§9双钩几率: +1",
+			"§8• §2额外害虫几率: +5",
+			"§8• §e过度绽放: +2.5",
+			" §8■ §6宝石时运: +150"
+		);
+		for (int i = 0; i < otherBuffs.size(); i++) {
+			var unit = io.github.bingkkni.skyzh.text.LoreTranslation.plan(List.of(Component.literal(otherBuffs.get(i)))).getFirst();
+			String actual = legacy(unit.rendered());
+			String expected = legacy(Component.literal(expectedOtherBuffs.get(i)));
+			report("其他增益物品属性格式统一 " + (i + 1), expected.equals(actual),
+				"期望 [" + expected + "] 实际 [" + actual + "]");
+		}
+		// 技能等级奖励、地牢奖励与海洋生物图鉴加成不被物品增益宽模板遮蔽
+		List<String> skillRewards = List.of(
+			"  §8+§c0.5% Ability Damage",
+			"§8+§a2 §c❤ Health",
+			" §8+§a2 §c❤ Health",
+			"§8+§a2 ❈ Defense",
+			"§8+§a1 §d☘ Hunting Fortune",
+			"§8+§b2  Magic Find"
+		);
+		List<String> expectedSkillRewards = List.of(
+			"  §8+§c0.5% 技能伤害",
+			"§8+§a2§8 §c❤ 生命值",
+			" §8+§a2§8 §c❤ 生命值",
+			"§8+§a2 ❈ 防御力",
+			"§8+§a1§d ☘ 狩猎时运",
+			"§8+§b2  魔法寻宝"
+		);
+		for (int i = 0; i < skillRewards.size(); i++) {
+			var unit = io.github.bingkkni.skyzh.text.LoreTranslation.plan(List.of(Component.literal(skillRewards.get(i)))).getFirst();
+			String actual = legacy(unit.rendered());
+			String expected = legacy(Component.literal(expectedSkillRewards.get(i)));
+			report("技能与图鉴奖励不被增益模板遮蔽 " + (i + 1), expected.equals(actual),
+				"期望 [" + expected + "] 实际 [" + actual + "]");
+		}
+
+		// 2. 城市项目个人奖励三行跨行动态次数与颜色保真
+		for (String count : List.of("10", "20")) {
+			List<String> bonus = List.of(
+				"§7Earn a unique §amemento §7item if you",
+				"§7contribute at least §a" + count + " §7times to",
+				"§7the project."
+			);
+			checkSentence("个人奖励三行整句动态次数 " + count, bonus,
+				"§7为该项目贡献至少 §a" + count + "§7 次，即可获得一件独特的§a纪念品§7。");
+		}
+		check("城市项目点券与鱼饵名称", "§8Bits and Baits", Surface.ITEM, "§8点券与鱼饵");
+
+		// 3. Hoppity Abiphone 来电及物品引用对白
+		check("Hoppity 来电问候保留青色玩家名", "§e[NPC] §aHoppity§f: §b✆ §fWhat's up, §bQizhiz§f?", Surface.CHAT,
+			"§e[NPC] §aHoppity§f: §b✆ §f最近咋样，§bQizhiz§f?");
+		check("Hoppity 来电推销巧克力兔", "§e[NPC] §aHoppity§f: §b✆ §fI just got a new Chocolate Rabbit and was wondering if you wanted to buy it.",
+			Surface.CHAT, "§e[NPC] §aHoppity§f: §b✆ §f我刚进了一只新的巧克力兔，想着问问你要不要买下它。");
+		check("Hoppity 来电婉拒回应", "§e[NPC] §aHoppity§f: §b✆ §fAlright, maybe next time.", Surface.CHAT,
+			"§e[NPC] §aHoppity§f: §b✆ §f好吧，那下次再说。");
+		check("Hoppity 来电道别复用共享记录", "§e[NPC] §aHoppity§f: §b✆ §fSee you around!", Surface.CHAT,
+			"§e[NPC] §aHoppity§f: §b✆ §f回头见!");
+		check("Hoppity 巧克力蒸鱼物品引用", "§e[NPC] §aHoppity§f: §b✆ §fBring me a §5Fish Chocolat à la Vapeur §fand I'll give you my contact. Deal?",
+			Surface.CHAT, "§e[NPC] §aHoppity§f: §b✆ §f帮我带一份§5巧克力蒸鱼§f来，我就把联系方式给你，成交不?");
 	}
 
 	private static void checkNoMatch(String name, String input, Surface surface) {
