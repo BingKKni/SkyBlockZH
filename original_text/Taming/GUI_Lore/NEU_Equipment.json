@@ -2814,7 +2814,7 @@
     {
       "id": "neu_134c936de844",
       "context": "物品 Lore 整句；SCATHA;3",
-      "raw": "§7Grants §6+%1$s☘ Gemstone Fortune §7to Drills.",
+      "raw": "§7Grants §6+%1$s☘ Gemstone Fortune §7to§d Drills§7.",
       "text": "Grants +%1$s☘ Gemstone Fortune to Drills.",
       "placeholders": [
         {
@@ -2831,19 +2831,35 @@
       ],
       "segments": [
         {
+          "color": "§7",
           "text": "Grants ",
-          "zh": "钻头的",
-          "color": "§7"
+          "zh": "",
+          "omit": true,
+          "order": 3
         },
         {
+          "color": "§6",
           "text": "+%1$s☘ Gemstone Fortune ",
           "zh": "☘ 宝石时运 +%1$s",
-          "color": "§6"
+          "order": 2
         },
         {
-          "text": "to Drills.",
+          "color": "§7",
+          "text": "to",
+          "zh": "的",
+          "order": 1
+        },
+        {
+          "color": "§d",
+          "text": " Drills",
+          "zh": "钻头",
+          "order": 0
+        },
+        {
+          "color": "§7",
+          "text": ".",
           "zh": "。",
-          "color": "§7"
+          "order": 4
         }
       ],
       "samples": [

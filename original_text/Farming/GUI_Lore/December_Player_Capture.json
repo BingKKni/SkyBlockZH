@@ -1,0 +1,773 @@
+{
+  "source": "SkyZH 运行时采集",
+  "verified_ingame": true,
+  "entries": [
+    {
+      "id": "live_grants_1_s_farming_fortune_and_2_04d866",
+      "context": "花园与农业竞赛",
+      "raw": "§7Grants §6+%1$s☘ Farming Fortune §7and §2+%2$s Bonus Pest Chance§7, which increases your chance to spawn bonus §2 Pests §7on ⏣ §aThe Garden§7.",
+      "text": "Grants +%1$s☘ Farming Fortune and +%2$s Bonus Pest Chance, which increases your chance to spawn bonus  Pests on ⏣ The Garden.",
+      "placeholders": [
+        {
+          "token": "%1$s",
+          "type": "number",
+          "example": "10"
+        },
+        {
+          "token": "%2$s",
+          "type": "number",
+          "example": "10"
+        }
+      ],
+      "translate": true,
+      "zh": "☘ 农业时运 +%1$s， 额外害虫几率 +%2$s，使 ⏣ 花园更容易出现额外的  害虫。",
+      "segments": [
+        {
+          "color": "§7",
+          "text": "Grants ",
+          "zh": "",
+          "omit": true,
+          "order": 0
+        },
+        {
+          "color": "§6",
+          "text": "+%1$s☘ Farming Fortune ",
+          "zh": "☘ 农业时运 +%1$s",
+          "order": 1
+        },
+        {
+          "color": "§7",
+          "text": "and ",
+          "zh": "，",
+          "order": 2
+        },
+        {
+          "color": "§2",
+          "text": "+%2$s Bonus Pest Chance",
+          "zh": " 额外害虫几率 +%2$s",
+          "order": 3
+        },
+        {
+          "color": "§7",
+          "text": ", which increases your chance to spawn bonus ",
+          "zh": "，使 ⏣ ",
+          "order": 4
+        },
+        {
+          "color": "§2",
+          "text": " Pests ",
+          "zh": " 害虫",
+          "order": 7
+        },
+        {
+          "color": "§7",
+          "text": "on ⏣ ",
+          "zh": "更容易出现额外的 ",
+          "order": 6
+        },
+        {
+          "color": "§a",
+          "text": "The Garden",
+          "zh": "花园",
+          "order": 5
+        },
+        {
+          "color": "§7",
+          "text": ".",
+          "zh": "。",
+          "order": 8
+        }
+      ]
+    },
+    {
+      "id": "live_this_crop_s_effects_are_locked_t_c1cd1c",
+      "context": "花园与农业竞赛",
+      "raw": "§8This crop's effects are locked to what they were when it first became harvestable.",
+      "text": "This crop's effects are locked to what they were when it first became harvestable.",
+      "placeholders": [],
+      "translate": true,
+      "zh": "该作物的效果已锁定，保持首次可收获时的状态。"
+    },
+    {
+      "id": "live_increases_your_speed_cap_by_1_s_6e1d9d",
+      "context": "花园与农业竞赛",
+      "raw": "§7Increases your speed cap by %1$s §7while in ⏣ §aThe Garden§7.",
+      "text": "Increases your speed cap by %1$s while in ⏣ The Garden.",
+      "placeholders": [
+        {
+          "token": "%1$s",
+          "type": "number",
+          "example": "10"
+        }
+      ],
+      "translate": true,
+      "zh": "在 ⏣ 花园中，速度上限提高 %1$s。",
+      "segments": [
+        {
+          "color": "§7",
+          "text": "Increases your speed cap by %1$s ",
+          "zh": "中，速度上限提高 %1$s",
+          "order": 2
+        },
+        {
+          "color": "§7",
+          "text": "while in ⏣ ",
+          "zh": "在 ⏣ ",
+          "order": 0
+        },
+        {
+          "color": "§a",
+          "text": "The Garden",
+          "zh": "花园",
+          "order": 1
+        },
+        {
+          "color": "§7",
+          "text": ".",
+          "zh": "。",
+          "order": 3
+        }
+      ]
+    },
+    {
+      "id": "live_grants_1_s_farming_fortune_when_042dde",
+      "context": "花园与农业竞赛",
+      "raw": "§7Grants §6+%1$s☘ Farming Fortune §7when applied.",
+      "text": "Grants +%1$s☘ Farming Fortune when applied.",
+      "placeholders": [
+        {
+          "token": "%1$s",
+          "type": "number",
+          "example": "10"
+        }
+      ],
+      "translate": true,
+      "zh": "镶嵌后，☘ 农业时运 +%1$s。",
+      "segments": [
+        {
+          "color": "§7",
+          "text": "Grants ",
+          "zh": "镶嵌后，"
+        },
+        {
+          "color": "§6",
+          "text": "+%1$s☘ Farming Fortune ",
+          "zh": "☘ 农业时运 +%1$s"
+        },
+        {
+          "color": "§7",
+          "text": "when applied.",
+          "zh": "。"
+        }
+      ]
+    },
+    {
+      "id": "live_shows_how_much_water_the_current_7fa39f",
+      "context": "花园与农业竞赛",
+      "raw": "§8Shows how much water the current crop has, ranging between -100 (halted) and 100 (fully watered).",
+      "text": "Shows how much water the current crop has, ranging between -100 (halted) and 100 (fully watered).",
+      "placeholders": [],
+      "translate": true,
+      "zh": "显示作物当前的水分，范围为 -100（停止生长）至 100（水分充足）。"
+    },
+    {
+      "id": "live_shows_what_effects_this_crop_app_b6ea83",
+      "context": "花园与农业竞赛",
+      "raw": "§8Shows what effects this crop applies to adjacent crops.",
+      "text": "Shows what effects this crop applies to adjacent crops.",
+      "placeholders": [],
+      "translate": true,
+      "zh": "显示该作物对相邻作物施加的效果。"
+    },
+    {
+      "id": "live_shows_what_effects_adjacent_crop_f865a7",
+      "context": "花园与农业竞赛",
+      "raw": "§8Shows what effects adjacent crops apply to this crop.",
+      "text": "Shows what effects adjacent crops apply to this crop.",
+      "placeholders": [],
+      "translate": true,
+      "zh": "显示相邻作物对该作物施加的效果。"
+    },
+    {
+      "id": "live_shows_the_current_growth_status_41c18f",
+      "context": "花园与农业竞赛",
+      "raw": "§8Shows the current growth status of the crop.",
+      "text": "Shows the current growth status of the crop.",
+      "placeholders": [],
+      "translate": true,
+      "zh": "显示作物当前的生长状态。"
+    },
+    {
+      "id": "live_click_this_handy_button_to_relea_c75669",
+      "context": "花园与农业竞赛",
+      "raw": "§7Click this handy button to release all caught pests from this trap!",
+      "text": "Click this handy button to release all caught pests from this trap!",
+      "placeholders": [],
+      "translate": true,
+      "zh": "点击即可放出此陷阱中捕获的所有害虫!"
+    },
+    {
+      "id": "live_grants_1_s_2_s_fortune_for_every_676d05",
+      "context": "花园与农业竞赛",
+      "raw": "§7Grants §6+%1$s☘ %2$s Fortune §7for every §a%3$s §7crops of your §6%4$s Personal Best§7.",
+      "text": "Grants +%1$s☘ %2$s Fortune for every %3$s crops of your %4$s Personal Best.",
+      "placeholders": [
+        {
+          "token": "%1$s",
+          "type": "number",
+          "example": "10"
+        },
+        {
+          "token": "%2$s",
+          "type": "category_name",
+          "example": "Potato"
+        },
+        {
+          "token": "%3$s",
+          "type": "number",
+          "example": "10"
+        },
+        {
+          "token": "%4$s",
+          "type": "category_name",
+          "example": "Potato"
+        }
+      ],
+      "translate": true,
+      "zh": "%4$s个人最佳成绩每增加 %3$s 个，☘ %2$s时运 +%1$s。",
+      "segments": [
+        {
+          "color": "§7",
+          "text": "Grants ",
+          "zh": "",
+          "omit": true,
+          "order": 4
+        },
+        {
+          "color": "§6",
+          "text": "+%1$s☘ %2$s Fortune ",
+          "zh": "☘ %2$s时运 +%1$s",
+          "order": 5
+        },
+        {
+          "color": "§7",
+          "text": "for every ",
+          "zh": "每增加 ",
+          "order": 1
+        },
+        {
+          "color": "§a",
+          "text": "%3$s ",
+          "zh": "%3$s",
+          "order": 2
+        },
+        {
+          "color": "§7",
+          "text": "crops of your ",
+          "zh": " 个，",
+          "order": 3
+        },
+        {
+          "color": "§6",
+          "text": "%4$s Personal Best",
+          "zh": "%4$s个人最佳成绩",
+          "order": 0
+        },
+        {
+          "color": "§7",
+          "text": ".",
+          "zh": "。",
+          "order": 6
+        }
+      ]
+    },
+    {
+      "id": "live_this_item_is_being_used_to_bait_c49916",
+      "context": "花园与农业竞赛",
+      "raw": "§7This item is being used to bait §2 Pests §7into your trap! §8%1$s bait will be consumed when a pest is caught.",
+      "text": "This item is being used to bait  Pests into your trap! %1$s bait will be consumed when a pest is caught.",
+      "placeholders": [
+        {
+          "token": "%1$s",
+          "type": "number",
+          "example": "10"
+        }
+      ],
+      "translate": true,
+      "zh": "正在用此物品引诱 害虫进入陷阱! 每捕获一只害虫消耗 %1$s 份诱饵。",
+      "segments": [
+        {
+          "color": "§7",
+          "text": "This item is being used to bait ",
+          "zh": "正在用此物品引诱"
+        },
+        {
+          "color": "§2",
+          "text": " Pests ",
+          "zh": " 害虫"
+        },
+        {
+          "color": "§7",
+          "text": "into your trap! ",
+          "zh": "进入陷阱! "
+        },
+        {
+          "color": "§8",
+          "text": "%1$s bait will be consumed when a pest is caught.",
+          "zh": "每捕获一只害虫消耗 %1$s 份诱饵。"
+        }
+      ]
+    },
+    {
+      "id": "live_your_trap_caught_this_pest_steal_ff2982",
+      "context": "花园与农业竞赛",
+      "raw": "§7Your trap caught this §2 Pest §7stealing your bait! Ready your vacuum.",
+      "text": "Your trap caught this  Pest stealing your bait! Ready your vacuum.",
+      "placeholders": [],
+      "translate": true,
+      "zh": "陷阱逮住了这只偷吃诱饵的 害虫! 准备好吸尘器吧。",
+      "segments": [
+        {
+          "color": "§7",
+          "text": "Your trap caught this ",
+          "zh": "陷阱逮住了这只偷吃诱饵的"
+        },
+        {
+          "color": "§2",
+          "text": " Pest ",
+          "zh": " 害虫"
+        },
+        {
+          "color": "§7",
+          "text": "stealing your bait! Ready your vacuum.",
+          "zh": "! 准备好吸尘器吧。"
+        }
+      ]
+    },
+    {
+      "id": "live_when_a_curious_pest_wanders_into_579d19",
+      "context": "花园与农业竞赛",
+      "raw": "§7When a curious §2 Pest §7wanders into this trap they'll appear here, waiting to be set free.",
+      "text": "When a curious  Pest wanders into this trap they'll appear here, waiting to be set free.",
+      "placeholders": [],
+      "translate": true,
+      "zh": "好奇的 害虫一旦误入陷阱，就会出现在这里，等你放它出来。",
+      "segments": [
+        {
+          "color": "§7",
+          "text": "When a curious ",
+          "zh": "好奇的"
+        },
+        {
+          "color": "§2",
+          "text": " Pest ",
+          "zh": " 害虫"
+        },
+        {
+          "color": "§7",
+          "text": "wanders into this trap they'll appear here, waiting to be set free.",
+          "zh": "一旦误入陷阱，就会出现在这里，等你放它出来。"
+        }
+      ]
+    },
+    {
+      "id": "live_gain_1_s_more_brass_from_garden_f10baf",
+      "context": "花园与农业竞赛",
+      "raw": "§7Gain §a%1$s §7more §cBrass §7from §aGarden Visitors §7and from analyzing §cMutations§7.",
+      "text": "Gain %1$s more Brass from Garden Visitors and from analyzing Mutations.",
+      "placeholders": [
+        {
+          "token": "%1$s",
+          "type": "percentage",
+          "example": "50%"
+        }
+      ],
+      "translate": true,
+      "zh": "从花园访客和分析变异作物获得的黄铜提高 %1$s。",
+      "segments": [
+        {
+          "color": "§7",
+          "text": "Gain ",
+          "zh": "从",
+          "order": 0
+        },
+        {
+          "color": "§a",
+          "text": "%1$s ",
+          "zh": "%1$s",
+          "order": 7
+        },
+        {
+          "color": "§7",
+          "text": "more ",
+          "zh": "提高 ",
+          "order": 6
+        },
+        {
+          "color": "§c",
+          "text": "Brass ",
+          "zh": "黄铜",
+          "order": 5
+        },
+        {
+          "color": "§7",
+          "text": "from ",
+          "zh": "获得的",
+          "order": 4
+        },
+        {
+          "color": "§a",
+          "text": "Garden Visitors ",
+          "zh": "花园访客",
+          "order": 1
+        },
+        {
+          "color": "§7",
+          "text": "and from analyzing ",
+          "zh": "和分析",
+          "order": 2
+        },
+        {
+          "color": "§c",
+          "text": "Mutations",
+          "zh": "变异作物",
+          "order": 3
+        },
+        {
+          "color": "§7",
+          "text": ".",
+          "zh": "。",
+          "order": 8
+        }
+      ]
+    },
+    {
+      "id": "live_water_1_s_2_s_ef0cce",
+      "context": "花园与农业竞赛",
+      "raw": "§7Water: §b%1$s§8/%2$s",
+      "text": "Water: %1$s/%2$s",
+      "placeholders": [
+        {
+          "token": "%1$s",
+          "type": "number",
+          "example": "10"
+        },
+        {
+          "token": "%2$s",
+          "type": "number",
+          "example": "10"
+        }
+      ],
+      "translate": true,
+      "zh": "水分: %1$s/%2$s",
+      "segments": [
+        {
+          "color": "§7",
+          "text": "Water: ",
+          "zh": "水分: "
+        },
+        {
+          "color": "§b",
+          "text": "%1$s",
+          "zh": "%1$s"
+        },
+        {
+          "color": "§8",
+          "text": "/%2$s",
+          "zh": "/%2$s"
+        }
+      ]
+    },
+    {
+      "id": "live_they_will_bring_more_rewards_nex_40b7ec",
+      "context": "花园与农业竞赛",
+      "raw": "§7They will bring more rewards next time they visit!",
+      "text": "They will bring more rewards next time they visit!",
+      "placeholders": [],
+      "translate": true,
+      "zh": "这位访客下次来访时会带来更多奖励!"
+    },
+    {
+      "id": "live_you_have_already_consumed_1_s_of_7a7330",
+      "context": "花园与农业竞赛",
+      "raw": "§7You have already consumed §a%1$s §7of these and got all permanent §6☘ Farming Fortune§7!",
+      "text": "You have already consumed %1$s of these and got all permanent ☘ Farming Fortune!",
+      "placeholders": [
+        {
+          "token": "%1$s",
+          "type": "number",
+          "example": "10"
+        }
+      ],
+      "translate": true,
+      "zh": "已消耗 %1$s 瓶，获得了全部永久☘ 农业时运加成!",
+      "segments": [
+        {
+          "color": "§7",
+          "text": "You have already consumed ",
+          "zh": "已消耗 "
+        },
+        {
+          "color": "§a",
+          "text": "%1$s ",
+          "zh": "%1$s"
+        },
+        {
+          "color": "§7",
+          "text": "of these and got all permanent ",
+          "zh": " 瓶，获得了全部永久"
+        },
+        {
+          "color": "§6",
+          "text": "☘ Farming Fortune",
+          "zh": "☘ 农业时运"
+        },
+        {
+          "color": "§7",
+          "text": "!",
+          "zh": "加成!"
+        }
+      ]
+    },
+    {
+      "id": "live_consuming_this_will_only_grant_y_305e13",
+      "context": "花园与农业竞赛",
+      "raw": "§7Consuming this will only grant you §2%1$s Growth Stages§7.",
+      "text": "Consuming this will only grant you %1$s Growth Stages.",
+      "placeholders": [
+        {
+          "token": "%1$s",
+          "type": "number",
+          "example": "10"
+        }
+      ],
+      "translate": true,
+      "zh": "继续使用只会使作物生长 %1$s 个阶段。",
+      "segments": [
+        {
+          "color": "§7",
+          "text": "Consuming this will only grant you ",
+          "zh": "继续使用只会使作物生长 "
+        },
+        {
+          "color": "§2",
+          "text": "%1$s Growth Stages",
+          "zh": "%1$s 个阶段"
+        },
+        {
+          "color": "§7",
+          "text": ".",
+          "zh": "。"
+        }
+      ]
+    },
+    {
+      "id": "live_gifts_a_full_carrot_colored_viny_c930e7",
+      "context": "花园与农业竞赛",
+      "raw": "§7Gifts a §9Full Carrot-Colored Vinyl Set §7to this §bVisitor§7, §dcharming §7them.",
+      "text": "Gifts a Full Carrot-Colored Vinyl Set to this Visitor, charming them.",
+      "placeholders": [],
+      "translate": true,
+      "zh": "将整套胡萝卜色唱片送给这位访客，使其着迷。",
+      "segments": [
+        {
+          "color": "§7",
+          "text": "Gifts a ",
+          "zh": "将"
+        },
+        {
+          "color": "§9",
+          "text": "Full Carrot-Colored Vinyl Set ",
+          "zh": "整套胡萝卜色唱片"
+        },
+        {
+          "color": "§7",
+          "text": "to this ",
+          "zh": "送给这位"
+        },
+        {
+          "color": "§b",
+          "text": "Visitor",
+          "zh": "访客"
+        },
+        {
+          "color": "§7",
+          "text": ", ",
+          "zh": "，使其"
+        },
+        {
+          "color": "§d",
+          "text": "charming ",
+          "zh": "着迷"
+        },
+        {
+          "color": "§7",
+          "text": "them.",
+          "zh": "。"
+        }
+      ]
+    },
+    {
+      "id": "live_charmed_visitors_are_more_likely_3ed454",
+      "context": "花园与农业竞赛",
+      "raw": "§dCharmed Visitors §7are more likely to offer rare rewards the next time they visit, maybe offering something unique!",
+      "text": "Charmed Visitors are more likely to offer rare rewards the next time they visit, maybe offering something unique!",
+      "placeholders": [],
+      "translate": true,
+      "zh": "着迷的访客下次来访时更有可能提供稀有奖励，甚至可能带来独一无二的礼物!",
+      "segments": [
+        {
+          "color": "§d",
+          "text": "Charmed Visitors ",
+          "zh": "着迷的访客"
+        },
+        {
+          "color": "§7",
+          "text": "are more likely to offer rare rewards the next time they visit, maybe offering something unique!",
+          "zh": "下次来访时更有可能提供稀有奖励，甚至可能带来独一无二的礼物!"
+        }
+      ]
+    },
+    {
+      "id": "live_all_garden_visitors_reward_fine_1a95d6",
+      "context": "花园与农业竞赛",
+      "raw": "§7All Garden Visitors reward §aFine Flour§7 and §c+%1$s Brass §7for accepting offers. Invites §a%2$s §7unique visitors to your §aGarden §7and makes higher rarity visitors §a%3$s §7more likely to show up.",
+      "text": "All Garden Visitors reward Fine Flour and +%1$s Brass for accepting offers. Invites %2$s unique visitors to your Garden and makes higher rarity visitors %3$s more likely to show up.",
+      "placeholders": [
+        {
+          "token": "%1$s",
+          "type": "percentage",
+          "example": "50%"
+        },
+        {
+          "token": "%2$s",
+          "type": "number",
+          "example": "10"
+        },
+        {
+          "token": "%3$s",
+          "type": "percentage",
+          "example": "50%"
+        }
+      ],
+      "translate": true,
+      "zh": "接受任意花园访客的委托后，可获得精制面粉，并额外获得 %1$s 黄铜。邀请 %2$s 位不同的访客来到花园，高稀有度访客出现的几率提高 %3$s。",
+      "segments": [
+        {
+          "color": "§7",
+          "text": "All Garden Visitors reward ",
+          "zh": "接受任意花园访客的委托后，可获得"
+        },
+        {
+          "color": "§a",
+          "text": "Fine Flour",
+          "zh": "精制面粉"
+        },
+        {
+          "color": "§7",
+          "text": " and ",
+          "zh": "，并额外获得 "
+        },
+        {
+          "color": "§c",
+          "text": "+%1$s Brass ",
+          "zh": "%1$s 黄铜"
+        },
+        {
+          "color": "§7",
+          "text": "for accepting offers. Invites ",
+          "zh": "。邀请 "
+        },
+        {
+          "color": "§a",
+          "text": "%2$s ",
+          "zh": "%2$s"
+        },
+        {
+          "color": "§7",
+          "text": "unique visitors to your ",
+          "zh": " 位不同的访客来到"
+        },
+        {
+          "color": "§a",
+          "text": "Garden ",
+          "zh": "花园"
+        },
+        {
+          "color": "§7",
+          "text": "and makes higher rarity visitors ",
+          "zh": "，高稀有度访客出现的几率提高 "
+        },
+        {
+          "color": "§a",
+          "text": "%3$s ",
+          "zh": "%3$s"
+        },
+        {
+          "color": "§7",
+          "text": "more likely to show up.",
+          "zh": "。"
+        }
+      ]
+    },
+    {
+      "id": "live_analyzing_a_mutation_in_the_crop_d5dd71",
+      "context": "花园与农业竞赛",
+      "raw": "§7Analyzing a mutation in the §eCrop Analyzer §7gives §a%1$s §7more §cBrass§7!",
+      "text": "Analyzing a mutation in the Crop Analyzer gives %1$s more Brass!",
+      "placeholders": [
+        {
+          "token": "%1$s",
+          "type": "percentage",
+          "example": "50%"
+        }
+      ],
+      "translate": true,
+      "zh": "使用作物分析仪分析变异作物时，获得的黄铜提高 %1$s!",
+      "segments": [
+        {
+          "color": "§7",
+          "text": "Analyzing a mutation in the ",
+          "zh": "使用",
+          "order": 0
+        },
+        {
+          "color": "§e",
+          "text": "Crop Analyzer ",
+          "zh": "作物分析仪",
+          "order": 1
+        },
+        {
+          "color": "§7",
+          "text": "gives ",
+          "zh": "分析变异作物时，获得的",
+          "order": 2
+        },
+        {
+          "color": "§a",
+          "text": "%1$s ",
+          "zh": "%1$s",
+          "order": 5
+        },
+        {
+          "color": "§7",
+          "text": "more ",
+          "zh": "提高 ",
+          "order": 4
+        },
+        {
+          "color": "§c",
+          "text": "Brass",
+          "zh": "黄铜",
+          "order": 3
+        },
+        {
+          "color": "§7",
+          "text": "!",
+          "zh": "!",
+          "order": 6
+        }
+      ]
+    }
+  ]
+}

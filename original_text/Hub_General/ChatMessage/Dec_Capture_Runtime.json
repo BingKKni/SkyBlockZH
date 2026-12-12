@@ -1757,7 +1757,7 @@
     {
       "id": "chat_unlocked_gemstone_slot_on_item",
       "context": "在装备上解锁宝石槽位播报",
-      "raw": "§aYou unlocked a %1$s %2$s Gemstone Slot on your §b%3$s§a!",
+      "raw": "§aYou unlocked a §2%1$s %2$s Gemstone Slot §aon your §5%3$s§a!",
       "text": "You unlocked a %1$s %2$s Gemstone Slot on your %3$s!",
       "placeholders": [
         {
@@ -1780,22 +1780,37 @@
         }
       ],
       "translate": true,
-      "zh": "你解锁了一个 %1$s %2$s 宝石槽位，装备: %3$s!",
+      "zh": "你为%3$s解锁了%1$s %2$s 宝石槽位!",
       "segments": [
         {
           "color": "§a",
-          "text": "You unlocked a %1$s %2$s Gemstone Slot on your ",
-          "zh": "你解锁了一个 %1$s %2$s 宝石槽位，装备: "
+          "text": "You unlocked a ",
+          "zh": "你为",
+          "order": 0
         },
         {
-          "color": "§b",
+          "color": "§2",
+          "text": "%1$s %2$s Gemstone Slot ",
+          "zh": "%1$s %2$s 宝石槽位",
+          "order": 3
+        },
+        {
+          "color": "§a",
+          "text": "on your ",
+          "zh": "解锁了",
+          "order": 2
+        },
+        {
+          "color": "§5",
           "text": "%3$s",
-          "zh": "%3$s"
+          "zh": "%3$s",
+          "order": 1
         },
         {
           "color": "§a",
           "text": "!",
-          "zh": "!"
+          "zh": "!",
+          "order": 4
         }
       ]
     },

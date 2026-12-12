@@ -16,23 +16,80 @@
     {
       "id": "museum_donated_with_skyblock_xp",
       "context": "捐赠物品后获得空岛经验",
-      "raw": "§aYou donated your §c%1$s §ato the §d%2$s §asection of the Museum! §b+%3$s SkyBlock XP",
+      "raw": "§aYou donated your §5%1$s §ato the §c%2$s §asection of the §3Museum§a! §b+%3$s SkyBlock XP",
       "text": "You donated your %1$s to the %2$s section of the Museum! +%3$s SkyBlock XP",
       "placeholders": [
-        {"token": "%1$s", "desc": "捐出的物品名，保留英文", "type": "item_name", "example": "Wither Cloak Sword"},
-        {"token": "%2$s", "desc": "博物馆展区", "type": "category_name", "example": "Dungeoneering"},
-        {"token": "%3$s", "desc": "获得的空岛经验", "type": "number", "example": "7"}
+        {
+          "token": "%1$s",
+          "desc": "捐出的物品名，保留英文",
+          "type": "item_name",
+          "example": "Wither Cloak Sword"
+        },
+        {
+          "token": "%2$s",
+          "desc": "博物馆展区",
+          "type": "category_name",
+          "example": "Dungeoneering"
+        },
+        {
+          "token": "%3$s",
+          "desc": "获得的空岛经验",
+          "type": "number",
+          "example": "7"
+        }
       ],
       "gloss": "物品名保留英文；SkyBlock 由名称开关按配置替换。",
       "translate": true,
       "zh": "你把%1$s捐给了博物馆的%2$s展区! +%3$s SkyBlock 经验",
       "segments": [
-        {"color": "§a", "text": "You donated your ", "zh": "你把"},
-        {"color": "§c", "text": "%1$s ", "zh": "%1$s"},
-        {"color": "§a", "text": "to the ", "zh": "捐给了博物馆的"},
-        {"color": "§d", "text": "%2$s ", "zh": "%2$s"},
-        {"color": "§a", "text": "section of the Museum! ", "zh": "展区! "},
-        {"color": "§b", "text": "+%3$s SkyBlock XP", "zh": "+%3$s SkyBlock 经验"}
+        {
+          "color": "§a",
+          "text": "You donated your ",
+          "zh": "你把",
+          "order": 0
+        },
+        {
+          "color": "§5",
+          "text": "%1$s ",
+          "zh": "%1$s",
+          "order": 1
+        },
+        {
+          "color": "§a",
+          "text": "to the ",
+          "zh": "捐给了",
+          "order": 2
+        },
+        {
+          "color": "§c",
+          "text": "%2$s ",
+          "zh": "%2$s",
+          "order": 5
+        },
+        {
+          "color": "§a",
+          "text": "section of the ",
+          "zh": "的",
+          "order": 4
+        },
+        {
+          "color": "§3",
+          "text": "Museum",
+          "zh": "博物馆",
+          "order": 3
+        },
+        {
+          "color": "§a",
+          "text": "! ",
+          "zh": "展区! ",
+          "order": 6
+        },
+        {
+          "color": "§b",
+          "text": "+%3$s SkyBlock XP",
+          "zh": "+%3$s SkyBlock 经验",
+          "order": 7
+        }
       ]
     },
     {
