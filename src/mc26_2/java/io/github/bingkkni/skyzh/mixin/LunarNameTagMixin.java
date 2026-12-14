@@ -5,6 +5,7 @@ import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import io.github.bingkkni.skyzh.HypixelServer;
 import io.github.bingkkni.skyzh.compat.LunarClient;
 import io.github.bingkkni.skyzh.hook.NameTag;
+import io.github.bingkkni.skyzh.debug.ClickDebug;
 import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.client.renderer.entity.state.ArmorStandRenderState;
 import net.minecraft.client.renderer.entity.state.AvatarRenderState;
@@ -24,14 +25,19 @@ public abstract class LunarNameTagMixin {
 
 	@WrapMethod(method = "extractRenderState(Lnet/minecraft/world/entity/Entity;Lnet/minecraft/client/renderer/entity/state/EntityRenderState;F)V", require = 0)
 	private void skyzh$extractDisplayName(Entity entity, EntityRenderState state, float partialTicks, Operation<Void> original) {
+		boolean trace = ClickDebug.ENABLED && ClickDebug.target(entity.getCustomName());
+		if (trace) ClickDebug.record("extract-entry", entity.getCustomName(), null, "");
 		if (!LunarClient.present() || !HypixelServer.canTranslate()) {
 			original.call(entity, state, partialTicks);
+			if (trace) ClickDebug.record("extract-bypass", entity.getCustomName(), state.nameTag, "");
 			return;
 		}
 		NameTag.Extraction previous = this.skyzh$nameExtraction;
 		try (NameTag.Extraction extraction = new NameTag.Extraction(state)) {
 			this.skyzh$nameExtraction = extraction;
 			original.call(entity, state, partialTicks);
+			if (trace) ClickDebug.record("before-restore", entity.getCustomName(), state.nameTag,
+				"attachment=" + (state.nameTagAttachment != null));
 		} finally {
 			this.skyzh$nameExtraction = previous;
 		}
@@ -42,11 +48,19 @@ public abstract class LunarNameTagMixin {
 	private void skyzh$displayName(Entity entity, EntityRenderState state, float partialTicks,
 		double nameDistance, double scoreDistance, CallbackInfo info) {
 		NameTag.Extraction extraction = this.skyzh$nameExtraction;
-		if (extraction == null || !extraction.owns(state) || state.nameTag == null) return;
 		boolean hologram = state instanceof ArmorStandRenderState && state.isInvisible;
+		boolean trace = ClickDebug.ENABLED && (ClickDebug.target(state.nameTag) || ClickDebug.target(entity.getCustomName()));
+		if (trace) ClickDebug.record("extract-name", entity.getCustomName(), state.nameTag,
+			"scope=" + (extraction != null && extraction.owns(state)) + " stand=" + (state instanceof ArmorStandRenderState)
+				+ " invisible=" + state.isInvisible);
+		if (extraction == null || !extraction.owns(state) || state.nameTag == null) return;
 		boolean mob = state instanceof LivingEntityRenderState
 			&& !(state instanceof AvatarRenderState) && !(state instanceof ArmorStandRenderState);
 		// Identities (including player NPCs), pets and unknown proper names keep the existing gate.
-		if (hologram || mob) extraction.display(NameTag.translate(state.nameTag, hologram, mob));
+		if (hologram || mob) {
+			var source = state.nameTag;
+			extraction.display(NameTag.translate(source, hologram, mob));
+			if (trace) ClickDebug.record("display", source, state.nameTag, "hologram=" + hologram);
+		}
 	}
 }

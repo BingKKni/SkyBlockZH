@@ -36,6 +36,7 @@ public final class SkyZH implements ClientModInitializer {
 
 	@Override
 	public void onInitializeClient() {
+		io.github.bingkkni.skyzh.debug.ClickDebug.start();
 		SkyZHConfig config = SkyZHConfig.get();
 
 		// Here because this is the game thread; see ExitGuard for why its end is what gets watched.

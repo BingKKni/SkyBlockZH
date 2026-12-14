@@ -2,6 +2,7 @@ package io.github.bingkkni.skyzh.mixin;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import io.github.bingkkni.skyzh.hook.NameTag;
+import io.github.bingkkni.skyzh.debug.ClickDebug;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.client.renderer.entity.state.ArmorStandRenderState;
@@ -45,6 +46,9 @@ public abstract class EntityRendererMixin {
 		int light, CallbackInfo callback
 	) {
 		skyzh$hologramNameTag = state instanceof ArmorStandRenderState && state.isInvisible;
+		if (ClickDebug.ENABLED && ClickDebug.target(state.nameTag)) {
+			ClickDebug.record("submit-head", state.nameTag, state.nameTag, "hologram=" + skyzh$hologramNameTag);
+		}
 		skyzh$livingMob = state instanceof LivingEntityRenderState
 			&& !(state instanceof AvatarRenderState) && !(state instanceof ArmorStandRenderState);
 	}
@@ -59,6 +63,10 @@ public abstract class EntityRendererMixin {
 		require = 0
 	)
 	private Component skyzh$translateNameTag(Component nameTag) {
-		return NameTag.translate(nameTag, skyzh$hologramNameTag, skyzh$livingMob);
+		Component translated = NameTag.translate(nameTag, skyzh$hologramNameTag, skyzh$livingMob);
+		if (ClickDebug.ENABLED && ClickDebug.target(nameTag)) {
+			ClickDebug.record("vanilla-submit", nameTag, translated, "hologram=" + skyzh$hologramNameTag);
+		}
+		return translated;
 	}
 }
