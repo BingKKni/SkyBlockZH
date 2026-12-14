@@ -1,6 +1,7 @@
 package io.github.bingkkni.skyzh;
 
 import com.google.gson.JsonObject;
+import io.github.bingkkni.skyzh.compat.LunarClient;
 import io.github.bingkkni.skyzh.platform.ClientGui;
 import io.github.bingkkni.skyzh.text.TranslationPack;
 import io.github.bingkkni.skyzh.text.Translator;
@@ -187,6 +188,30 @@ public final class UpdateChecker {
 		return newMod && newTranslation && remoteApi != localApi;
 	}
 
+	/**
+	 * Accepts JARs under the instance {@code mods/} folder, or under Lunar Client's isolated profile
+	 * mods folder ({@code -Dichor.fabric.localModPath}) when Lunar launched the game with a shared
+	 * {@code --gameDir}.
+	 */
+	static Path installedJar(Path origin, Path game, String lunarMods) throws IOException {
+		Path jar = origin.toRealPath();
+		if (!Files.isRegularFile(jar) || !jar.getFileName().toString().endsWith(".jar"))
+			throw new IOException("SkyZH 不在当前实例的 mods 目录中");
+		Path instanceMods = game.resolve("mods");
+		if (Files.isDirectory(instanceMods) && jar.startsWith(instanceMods.toRealPath())) return jar;
+		if (lunarMods != null && !lunarMods.isBlank()) {
+			for (String entry : lunarMods.split(java.util.regex.Pattern.quote(java.io.File.pathSeparator))) {
+				String trimmed = entry.trim();
+				if (trimmed.isEmpty()) continue;
+				try {
+					Path dir = Path.of(trimmed);
+					if (Files.isDirectory(dir) && jar.startsWith(dir.toRealPath())) return jar;
+				} catch (java.nio.file.InvalidPathException | IOException ignored) {}
+			}
+		}
+		throw new IOException("SkyZH 不在当前实例的 mods 目录中");
+	}
+
 	private static final class Service {
 		private final FabricLoader loader = FabricLoader.getInstance();
 		private final Path game = loader.getGameDir().toAbsolutePath().normalize();
@@ -307,10 +332,8 @@ public final class UpdateChecker {
 		private Path installedJar() throws IOException {
 			var origin = loader.getModContainer("skyzh").orElseThrow().getOrigin().getPaths();
 			if (loader.isDevelopmentEnvironment() || origin.size() != 1) throw new IOException("开发或嵌套安装不能自动替换");
-			Path jar = origin.getFirst().toRealPath();
-			if (!jar.startsWith(game.resolve("mods").toRealPath()) || !jar.getFileName().toString().endsWith(".jar"))
-				throw new IOException("SkyZH 不在当前实例的 mods 目录中");
-			return jar;
+			String lunarMods = LunarClient.present() ? System.getProperty("ichor.fabric.localModPath") : null;
+			return UpdateChecker.installedJar(origin.getFirst(), game, lunarMods);
 		}
 
 		/**

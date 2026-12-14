@@ -343,6 +343,27 @@ public final class UpdateHarness {
 			&& UpdateChecker.retriesFailure("blocked", build, build) && UpdateChecker.retriesFailure("waiting", build, build)
 			&& !UpdateChecker.retriesFailure("installed", build, build)
 			&& !UpdateChecker.retriesFailure("failed", "0.9+mc26.2.beta.224", build) && !UpdateChecker.retriesFailure(null, null, build));
+		Path instance = root.resolve("instance"), instanceMods = instance.resolve("mods");
+		Files.createDirectories(instanceMods);
+		Path standardJar = Files.writeString(instanceMods.resolve("SkyBlockZH-0.9.1-Fabric-26.3.jar"), "jar");
+		check("接受当前实例 mods 目录中的 JAR", UpdateChecker.installedJar(standardJar, instance, null).equals(standardJar.toRealPath()));
+		Path lunarGame = root.resolve("lunar-game"), lunarMods = root.resolve("lunar-profile").resolve("mods");
+		Path lunarSub = lunarMods.resolve("fabric-26.3");
+		Files.createDirectories(lunarGame);
+		Files.createDirectories(lunarSub);
+		Path lunarJar = Files.writeString(lunarSub.resolve("SkyBlockZH-0.9.1-Fabric-26.3.jar"), "jar");
+		check("Lunar 共享 gameDir 且无默认 mods 目录时接受 profile mods 子目录中的 JAR",
+			UpdateChecker.installedJar(lunarJar, lunarGame, lunarMods.toString()).equals(lunarJar.toRealPath()));
+		check("Lunar 多路径配置中任一合法目录匹配即可通过",
+			UpdateChecker.installedJar(lunarJar, lunarGame,
+				root.resolve("missing-dir") + java.io.File.pathSeparator + lunarMods).equals(lunarJar.toRealPath()));
+		check("Lunar 异常路径属性不阻断标准实例 mods 目录",
+			UpdateChecker.installedJar(standardJar, instance, "\0invalid" + java.io.File.pathSeparator + "bad:path").equals(standardJar.toRealPath()));
+		fails("非 Lunar 拒绝实例 mods 目录之外的 JAR", () -> UpdateChecker.installedJar(lunarJar, lunarGame, null));
+		Path strayJar = Files.writeString(root.resolve("outside.jar"), "jar");
+		fails("Lunar 仍拒绝 profile mods 目录之外的 JAR", () -> UpdateChecker.installedJar(strayJar, lunarGame, lunarMods.toString()));
+		Path nonJar = Files.writeString(lunarSub.resolve("SkyBlockZH.zip"), "zip");
+		fails("拒绝非 .jar 文件", () -> UpdateChecker.installedJar(nonJar, lunarGame, lunarMods.toString()));
 	}
 
 	private static void modJar(Path jar, String id, String version, String minecraft) throws Exception {

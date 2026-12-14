@@ -319,11 +319,11 @@ public final class ClientSettingsHarness {
 			"是否已在 Lunar 客户端触发了翻译优先级自动调整逻辑。");
 		var message = LunarPriority.message("test");
 		check("Lunar 提示文案和颜色", TranslationHarness.legacy(message),
-			"§b[SkyZH] §f检测到您正在游玩 §aLunar §f客户端，为了保证翻译体验，已帮您将翻译优先级设置为 §a高§f! §c§l[调整回默认] §e§l[打开 SkyZH 设置菜单]");
+			"§b[SkyZH] §f检测到您正在游玩 §aLunar §f客户端，为了保证翻译体验，已帮您将翻译优先级设置为§a高§f! §c§l[调整回默认] §e§l[打开 SkyZH 设置]");
 		var text = io.github.bingkkni.skyzh.text.StyledText.of(message);
 		for (String[] button : new String[][] {
 			{"[调整回默认]", "/skyzh lunarundo test", "§c点击将优先级调整回默认优先级，部分翻译在 Lunar 客户端上可能不会工作"},
-			{"[打开 SkyZH 设置菜单]", "/skyzh", "§e点击打开 SkyZH 设置菜单!"}
+			{"[打开 SkyZH 设置]", "/skyzh", "§e点击打开 SkyZH 设置菜单!"}
 		}) {
 			int start = text.plain().indexOf(button[0]);
 			Style style = text.styleAt(start);
