@@ -51,6 +51,7 @@ public final class ClientSettingsHarness {
 		packs();
 		legacyFont();
 		welcome();
+		lunarPriority();
 		about();
 		updates();
 		keys();
@@ -293,6 +294,43 @@ public final class ClientSettingsHarness {
 				check("03_04 不误收全角连字符", commas.getGlyph('\uff0d'), null);
 				check("全角连字符仍由原提供器渲染", hyphens.getGlyph('\uff0d') != null, true);
 			}
+		}
+	}
+
+	private static void lunarPriority() {
+		var config = SkyZHConfig.fromJson(JsonParser.parseString("{\"welcomeShown\":true}").getAsJsonObject());
+		check("新装 Lunar 可自动调整", LunarPriority.eligible(new SkyZHConfig(), true), true);
+		check("旧版已欢迎仍可自动调整", LunarPriority.eligible(config, true), true);
+		check("非 Lunar 不修改优先级", LunarPriority.eligible(config, false), false);
+		for (var priority : java.util.List.of(DisplayPriority.HIGH, DisplayPriority.FORCE)) {
+			config.displayPriority = priority;
+			check("保留手动优先级 " + priority, LunarPriority.eligible(config, true), false);
+		}
+		config.displayPriority = DisplayPriority.DEFAULT;
+		check("自动调整可保存", LunarPriority.savePriority(config, DisplayPriority.HIGH), true);
+		config = SkyZHConfig.fromJson(config.toJson());
+		check("自动调整后使用高", config.displayPriority, DisplayPriority.HIGH);
+		check("已触发标记", config.lunarPriorityApplied, true);
+		check("恢复默认可保存", LunarPriority.savePriority(config, DisplayPriority.DEFAULT), true);
+		config = SkyZHConfig.fromJson(config.toJson());
+		check("恢复后保持默认", config.displayPriority, DisplayPriority.DEFAULT);
+		check("恢复后重启不再调整", LunarPriority.eligible(config, true), false);
+		check("自动调整说明", config.toJson().getAsJsonObject("_说明").get("lunarPriorityApplied").getAsString(),
+			"是否已在 Lunar 客户端触发了翻译优先级自动调整逻辑。");
+		var message = LunarPriority.message("test");
+		check("Lunar 提示文案和颜色", TranslationHarness.legacy(message),
+			"§b[SkyZH] §f检测到您正在游玩 §aLunar §f客户端，为了保证翻译体验，已帮您将翻译优先级设置为 §a高§f! §c§l[调整回默认] §e§l[打开 SkyZH 设置菜单]");
+		var text = io.github.bingkkni.skyzh.text.StyledText.of(message);
+		for (String[] button : new String[][] {
+			{"[调整回默认]", "/skyzh lunarundo test", "§c点击将优先级调整回默认优先级，部分翻译在 Lunar 客户端上可能不会工作"},
+			{"[打开 SkyZH 设置菜单]", "/skyzh", "§e点击打开 SkyZH 设置菜单!"}
+		}) {
+			int start = text.plain().indexOf(button[0]);
+			Style style = text.styleAt(start);
+			check("按钮本地命令 " + button[0], style.getClickEvent(), new net.minecraft.network.chat.ClickEvent.RunCommand(button[1]));
+			check("按钮悬浮提示 " + button[0], TranslationHarness.legacy(((net.minecraft.network.chat.HoverEvent.ShowText)
+				style.getHoverEvent()).value()), button[2]);
+			check("按钮外无点击事件 " + button[0], text.styleAt(start - 1).getClickEvent(), null);
 		}
 	}
 

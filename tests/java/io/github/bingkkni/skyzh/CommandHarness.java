@@ -208,6 +208,29 @@ public final class CommandHarness {
 		typed.setAccessible(true);
 		var mixin = new io.github.bingkkni.skyzh.mixin.ClientPacketListenerCommandMixin() {};
 		SkyZHConfig config = SkyZHConfig.get();
+		var token = LunarPriority.class.getDeclaredField("undoToken");
+		token.setAccessible(true);
+		var previousPriority = config.displayPriority;
+		boolean previousApplied = config.lunarPriorityApplied;
+		try {
+			config.displayPriority = DisplayPriority.HIGH;
+			config.lunarPriorityApplied = true;
+			token.set(null, "issued");
+			for (String argument : List.of("invalid", "issued extra", "issued", "issued")) {
+				var click = new org.spongepowered.asm.mixin.injection.callback.CallbackInfo("sendUnattendedCommand", true);
+				boolean valid = argument.equals("issued") && token.get(null) != null;
+				method.invoke(mixin, "skyzh lunarundo " + argument, null, click);
+				check("Lunar 按钮指令留在客户端 " + argument, click.isCancelled(), true);
+				check("仅首次有效点击恢复默认 " + argument, config.displayPriority,
+					valid ? DisplayPriority.DEFAULT : DisplayPriority.HIGH);
+				check("恢复后保留自动调整记录", config.lunarPriorityApplied, true);
+				config.displayPriority = DisplayPriority.HIGH;
+			}
+		} finally {
+			token.set(null, null);
+			config.displayPriority = previousPriority;
+			config.lunarPriorityApplied = previousApplied;
+		}
 		boolean previous = config.originalTips;
 		boolean previousUpdateCheck = config.updateCheck;
 		boolean previousEnabled = config.enabled;

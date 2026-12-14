@@ -69,6 +69,7 @@ public final class SkyZHConfig {
 
 	/** Whether the one-time welcome chat message has already been sent after entering Hypixel. */
 	public boolean welcomeShown = false;
+	public boolean lunarPriorityApplied = false;
 
 	/** Whether "SkyBlock" becomes 空岛生存; also read by the capture worker. */
 	public volatile boolean translateSkyBlockName = true;
@@ -175,6 +176,7 @@ public final class SkyZHConfig {
 		} catch (IllegalArgumentException ignored) { config.updateProxy = UpdateProxy.NONE; }
 		config.helpImproveTranslation = bool(json, "helpImproveTranslation", true);
 		config.welcomeShown = bool(json, "welcomeShown", false);
+		config.lunarPriorityApplied = bool(json, "lunarPriorityApplied", false);
 		config.translateSkyBlockName = bool(json, "translateSkyBlockName", true);
 		config.translateItemNames = bool(json, "translateItemNames", true);
 		config.translateMobNames = bool(json, "translateMobNames", true);
@@ -258,6 +260,7 @@ public final class SkyZHConfig {
 		help.addProperty("translateMapNames", "是否翻译地图名称。你的岛屿和玩家的岛屿不受影响。");
 		help.addProperty("translateCurrencies", "每种货币可独立选择是否翻译，未设置的货币默认翻译。");
 		help.addProperty("translateMobNames", "是否翻译生物名。关闭后，实体头顶名牌、悬浮文字和物品、计分板、BossBar 等文本里提及的生物名保留英文，其他内容继续翻译。");
+		help.addProperty("lunarPriorityApplied", "是否已在 Lunar 客户端触发了翻译优先级自动调整逻辑。");
 		help.addProperty("displayPriority", "显示优先级：default 保留原有兼容行为；high 使用服务器原文保护译文，检测并保留已启用的 CustomScoreboard、SkyHanni 或 NoammAddons 面板；force 进一步通过原版绘制入口替代这些自定义计分板，按服务器原文重新绘制。高和强制可能恢复被过滤的服务器聊天或隐藏额外物品提示。不修改第三方配置或类，未知或完全独立的渲染方式不保证接管。");
 		help.addProperty("originalTips", "在看到服务器发出的消息中包含物品时，提示按热键切换原文，再按恢复译文。关闭后将不再提示。");
 		help.addProperty("legacyFont", "文本间距：true 按 Minecraft 1.12.2 的非全角方式渲染中文（逗号、句号等较窄）；false 使用原版全角渲染。");
@@ -285,6 +288,7 @@ public final class SkyZHConfig {
 		JsonObject currencies = new JsonObject();
 		for (CurrencyName currency : CurrencyName.values()) currencies.addProperty(currency.key(), translates(currency));
 		json.add("translateCurrencies", currencies);
+		json.addProperty("lunarPriorityApplied", this.lunarPriorityApplied);
 		json.addProperty("displayPriority", this.displayPriority.key());
 		json.addProperty("originalTips", this.originalTips);
 		json.addProperty("legacyFont", this.legacyFont);

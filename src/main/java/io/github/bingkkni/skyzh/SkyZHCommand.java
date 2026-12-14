@@ -34,6 +34,9 @@ public final class SkyZHCommand {
 			case "off" -> plainPower(parsed.alias(), false, parsed.argument(), parsed.state());
 			case "switch" -> flip(parsed.alias(), parsed.argument(), parsed.state());
 			case "updatecheck" -> updateCheck(parsed.alias(), parsed.argument(), parsed.state());
+			case "lunarundo" -> {
+				if (parsed.state().isEmpty()) LunarPriority.undo(parsed.argument());
+			}
 			case "updateaction" -> {
 				if (parsed.state().isEmpty()) UpdateChecker.runAction(parsed.argument());
 			}

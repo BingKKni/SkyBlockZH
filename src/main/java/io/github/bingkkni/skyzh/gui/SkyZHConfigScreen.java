@@ -3,6 +3,7 @@ package io.github.bingkkni.skyzh.gui;
 import io.github.bingkkni.skyzh.ClientPacks;
 import io.github.bingkkni.skyzh.DisplayPriority;
 import io.github.bingkkni.skyzh.HypixelServer;
+import io.github.bingkkni.skyzh.LunarPriority;
 import io.github.bingkkni.skyzh.SkyZH;
 import io.github.bingkkni.skyzh.CurrencyName;
 import io.github.bingkkni.skyzh.SkyZHConfig;
@@ -178,16 +179,15 @@ public final class SkyZHConfigScreen {
 			}
 		}
 
+		if (minecraft.player == null || minecraft.level == null || !HypixelServer.isHypixel()) return;
 		maybeShowFirstRun(minecraft);
+		LunarPriority.onJoin(minecraft);
 	}
 
 	/** Sends the first-install greeting once, without opening or replacing a screen. */
-	public static void maybeShowFirstRun(Minecraft minecraft) {
+	private static void maybeShowFirstRun(Minecraft minecraft) {
 		SkyZHConfig config = SkyZHConfig.get();
-		if (config.welcomeShown || minecraft.player == null || minecraft.level == null
-			|| !HypixelServer.isHypixel()) {
-			return;
-		}
+		if (config.welcomeShown) return;
 
 		ClientGui.chat(minecraft, welcomeMessage());
 		config.welcomeShown = true;

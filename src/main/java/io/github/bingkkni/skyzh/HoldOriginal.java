@@ -108,9 +108,14 @@ public final class HoldOriginal {
 	/** Local feedback only: no command, packet, saved config change, or sound on teardown. */
 	private static void feedback(Minecraft minecraft) {
 		if (minecraft.player == null) return;
+		playToggleSound(minecraft);
+		ClientGui.chat(minecraft, toggleMessage(active));
+	}
+
+	static void playToggleSound(Minecraft minecraft) {
+		if (minecraft == null || minecraft.player == null) return;
 		minecraft.getSoundManager().play(toggleSound(
 			minecraft.player.getX(), minecraft.player.getY(), minecraft.player.getZ()));
-		ClientGui.chat(minecraft, toggleMessage(active));
 	}
 
 	private static boolean typing(Minecraft minecraft) {
