@@ -50,7 +50,7 @@ public final class LunarPriority {
 		if (!savePriority(SkyZHConfig.get(), DisplayPriority.DEFAULT)) return;
 		undoToken = null;
 		HoldOriginal.playToggleSound(Minecraft.getInstance());
-		Feedback.send("§f已将翻译显示优先级设置回 §6默认§f!");
+		Feedback.send("§f已将翻译显示优先级设置回§6默认§f!");
 	}
 
 	static Component message(String token) {
@@ -58,13 +58,13 @@ public final class LunarPriority {
 			.append(Component.literal(Feedback.PREFIX).withStyle(ChatFormatting.AQUA))
 			.append(Component.literal("检测到您正在游玩 ").withStyle(ChatFormatting.WHITE))
 			.append(Component.literal("Lunar ").withStyle(ChatFormatting.GREEN))
-			.append(Component.literal("客户端，为了保证翻译体验，已帮您将翻译优先级设置为 ").withStyle(ChatFormatting.WHITE))
+			.append(Component.literal("客户端，为了保证翻译体验，已帮您将翻译优先级设置为").withStyle(ChatFormatting.WHITE))
 			.append(Component.literal("高").withStyle(ChatFormatting.GREEN))
 			.append(Component.literal("! ").withStyle(ChatFormatting.WHITE))
 			.append(button("[调整回默认]", ChatFormatting.RED, "/skyzh lunarundo " + token,
 				"点击将优先级调整回默认优先级，部分翻译在 Lunar 客户端上可能不会工作"))
 			.append(" ")
-			.append(button("[打开 SkyZH 设置菜单]", ChatFormatting.YELLOW, "/skyzh", "点击打开 SkyZH 设置菜单!"));
+			.append(button("[打开 SkyZH 设置]", ChatFormatting.YELLOW, "/skyzh", "点击打开 SkyZH 设置菜单!"));
 	}
 
 	private static Component button(String label, ChatFormatting color, String command, String hint) {
