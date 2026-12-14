@@ -27,8 +27,22 @@ public final class RenderMixinHarness {
 				"captureRaw", "finish");
 			check(loader, "net.minecraft.client.renderer.blockentity.AbstractSignRenderer",
 				"io/github/bingkkni/skyzh/text/SignDisplayCache$Owner", "skyzh$displayCache");
-			check(loader, "net.minecraft.client.renderer.entity.EntityRenderer",
-				"io/github/bingkkni/skyzh/hook/NameTag$Extraction", "display");
+			var renderer = check(loader, "net.minecraft.client.renderer.entity.EntityRenderer",
+				"io/github/bingkkni/skyzh/hook/NameTag$Extraction", "display", "close");
+			// 26.2+ splits out extractNameTags. The base method returns before Lunar's living-entity pass.
+			if (renderer.methods.stream().anyMatch(m -> m.name.equals("extractNameTags"))) {
+				boolean wrapped = false;
+				for (var method : renderer.methods) {
+					if (!method.name.equals("createRenderState") || method.desc.startsWith("()")) continue;
+					for (var instruction : method.instructions) {
+						if (!(instruction instanceof MethodInsnNode call)) continue;
+						if (call.name.contains("skyzh$extractDisplayName")) wrapped = true;
+						if (call.name.equals("finalizeRenderState") && !wrapped)
+							throw new AssertionError("Name tag scope must wrap extraction before finalization");
+					}
+				}
+				if (!wrapped) throw new AssertionError("Missing full entity extraction wrapper");
+			}
 			Class<?> sign = Class.forName("net.minecraft.world.level.block.entity.SignText", false, loader);
 			if (!loader.loadClass("io.github.bingkkni.skyzh.text.SignDisplayCache$Owner").isAssignableFrom(sign))
 				throw new AssertionError("SignText instance cache mixin was not applied");
@@ -45,7 +59,7 @@ public final class RenderMixinHarness {
 		}
 	}
 
-	private static void check(ClassLoader loader, String target, String hook, String... methods) throws Exception {
+	private static ClassNode check(ClassLoader loader, String target, String hook, String... methods) throws Exception {
 		Class.forName(target, false, loader);
 		Path exported = Path.of(".mixin.out/class/" + target.replace('.', '/') + ".class");
 		ClassNode node = new ClassNode();
@@ -58,6 +72,7 @@ public final class RenderMixinHarness {
 			if (!found) throw new AssertionError(target + " did not receive " + hook + "." + expected);
 		}
 		System.out.println("Woven render hook: " + target);
+		return node;
 	}
 
 	private static void removeTree(Path root) throws Exception {
