@@ -1,0 +1,620 @@
+{
+  "source": "runtime capture (SkyZH)",
+  "fetched_at": "2026-12-14",
+  "verified_ingame": true,
+  "note": "碎片融合确认页、狩猎箱与属性菜单的完整多行 Lore 补译（含地名前新增 ⏣ 图标的新版属性说明）。",
+  "lines": [
+    {
+      "id": "shard_lore_fusion_result_placeholder",
+      "context": "碎片融合界面结果预览空位说明",
+      "text": "Once you have a second shard selected, the result Shards will appear here.",
+      "raw": "§7Once you have a second shard selected, the result §9Shards §7will appear here.",
+      "placeholders": [],
+      "gloss": "",
+      "translate": true,
+      "zh": "选择第二枚碎片后，融合所得的碎片将显示在这里。",
+      "segments": [
+        {
+          "color": "§7",
+          "text": "Once you have a second shard selected, the result ",
+          "zh": "选择第二枚碎片后，融合所得的"
+        },
+        {
+          "color": "§9",
+          "text": "Shards ",
+          "zh": "碎片"
+        },
+        {
+          "color": "§7",
+          "text": "will appear here.",
+          "zh": "将显示在这里。"
+        }
+      ],
+      "samples": [
+        [
+          "§7Once you have a second shard",
+          "§7selected, the result §9Shards §7will",
+          "§7appear here."
+        ]
+      ]
+    },
+    {
+      "id": "shard_lore_confirm_fusion_combine",
+      "item_refs": [
+        {"text": "%3$s", "zh": "%3$s"},
+        {"text": "%6$s", "zh": "%6$s"}
+      ],
+      "context": "确认融合界面询问是否合并两组碎片",
+      "text": "Are you sure you want to combine x%1$s %2$s %3$s and x%4$s %5$s %6$s shards together?",
+      "raw": "§7Are you sure you want to combine §ax%1$s §7%2$s §f%3$s §7and §ax%4$s §7%5$s §f%6$s §7shards together?",
+      "placeholders": [
+        {"token": "%1$s", "type": "number", "example": "5", "desc": "第一组消耗数量"},
+        {"token": "%2$s", "type": "raw", "example": "C45", "desc": "第一枚碎片内部 ID"},
+        {"token": "%3$s", "type": "shard_kind", "example": "Honeyhog", "desc": "第一枚碎片基名"},
+        {"token": "%4$s", "type": "number", "example": "5", "desc": "第二组消耗数量"},
+        {"token": "%5$s", "type": "raw", "example": "C55", "desc": "第二枚碎片内部 ID"},
+        {"token": "%6$s", "type": "shard_kind", "example": "Groundhog", "desc": "第二枚碎片基名"}
+      ],
+      "gloss": "",
+      "translate": true,
+      "zh": "确定要将 x%1$s %2$s %3$s与 x%4$s %5$s %6$s碎片融合在一起吗?",
+      "segments": [
+        {"color": "§7", "text": "Are you sure you want to combine ", "zh": "确定要将 "},
+        {"color": "§a", "text": "x%1$s ", "zh": "x%1$s "},
+        {"color": "§7", "text": "%2$s ", "zh": "%2$s "},
+        {"color": "§f", "text": "%3$s ", "zh": "%3$s"},
+        {"color": "§7", "text": "and ", "zh": "与 "},
+        {"color": "§a", "text": "x%4$s ", "zh": "x%4$s "},
+        {"color": "§7", "text": "%5$s ", "zh": "%5$s "},
+        {"color": "§f", "text": "%6$s ", "zh": "%6$s"},
+        {"color": "§7", "text": "shards together?", "zh": "碎片融合在一起吗?"}
+      ],
+      "samples": [
+        [
+          "§7Are you sure you want to combine §ax5",
+          "§7C45 §fHoneyhog §7and §ax5 §7C55 §fGroundhog",
+          "§7shards together?"
+        ]
+      ]
+    },
+    {
+      "id": "shard_lore_confirm_fusion_obtain",
+      "item_refs": [{"text": "%2$s", "zh": "%2$s"}],
+      "context": "确认融合界面预计产出提示",
+      "text": "You will obtain x%1$s %2$s.",
+      "raw": "§7You will obtain §ax%1$s §9%2$s§7.",
+      "placeholders": [
+        {"token": "%1$s", "type": "number", "example": "2", "desc": "产出数量"},
+        {"token": "%2$s", "type": "shard_kind", "example": "Wild Hog", "desc": "产出碎片基名"}
+      ],
+      "gloss": "",
+      "translate": true,
+      "zh": "你将获得 x%1$s %2$s。",
+      "segments": [
+        {"color": "§7", "text": "You will obtain ", "zh": "你将获得 "},
+        {"color": "§a", "text": "x%1$s ", "zh": "x%1$s "},
+        {"color": "§9", "text": "%2$s", "zh": "%2$s"},
+        {"color": "§7", "text": ".", "zh": "。"}
+      ],
+      "samples": [
+        ["§7You will obtain §ax2 §9Wild Hog§7."]
+      ]
+    },
+    {
+      "id": "shard_lore_confirm_fusion_special_recipe",
+      "context": "确认融合界面特殊配方双倍产出提示",
+      "text": "This is a special fusion recipe! x%1$s Shards!",
+      "raw": "§7This is a §dspecial §7fusion recipe! §ax%1$s §aShards§7!",
+      "placeholders": [
+        {"token": "%1$s", "type": "number", "example": "2", "desc": "产出碎片数"}
+      ],
+      "gloss": "",
+      "translate": true,
+      "zh": "这是一个特殊融合配方! 获得 x%1$s 碎片!",
+      "segments": [
+        {"color": "§7", "text": "This is a ", "zh": "这是一个"},
+        {"color": "§d", "text": "special ", "zh": "特殊"},
+        {"color": "§7", "text": "fusion recipe! ", "zh": "融合配方! 获得 "},
+        {"color": "§a", "text": "x%1$s Shards", "zh": "x%1$s 碎片"},
+        {"color": "§7", "text": "!", "zh": "!"}
+      ],
+      "samples": [
+        [
+          "§7This is a §dspecial §7fusion recipe! §ax2",
+          "§aShards§7!"
+        ]
+      ]
+    },
+    {
+      "id": "shard_lore_buffed_by_attribute",
+      "context": "狩猎箱/融合箱/属性菜单中通用的回响属性增幅说明",
+      "text": "Buffed by %1$s attribute.",
+      "raw": "§8Buffed by §6%1$s §8attribute.",
+      "placeholders": [
+        {"token": "%1$s", "type": "category_name", "example": "Echo of Buckets", "desc": "提供增幅的属性名，译名查 Terms.json"}
+      ],
+      "gloss": "",
+      "translate": true,
+      "zh": "效果受%1$s属性增幅。",
+      "segments": [
+        {"color": "§8", "text": "Buffed by ", "zh": "效果受"},
+        {"color": "§6", "text": "%1$s ", "zh": "%1$s"},
+        {"color": "§8", "text": "attribute.", "zh": "属性增幅。"}
+      ],
+      "samples": [
+        ["§8Buffed by §6Echo of Buckets §8attribute."],
+        ["§8Buffed by §6Queenly Echo §8attribute."],
+        ["§8Buffed by §6Almighty Echo §8attribute."]
+      ]
+    },
+    {
+      "id": "shard_lore_visitor_brass",
+      "currency_refs": [{"text": "Brass", "zh": "黄铜", "currency": "Copper"}],
+      "context": "属性菜单 Visitor Brass 效果说明",
+      "text": "Gain %1$s more Brass from Garden Visitors.",
+      "raw": "§7Gain §a%1$s§7 more §cBrass §7from §aGarden Visitors§7.",
+      "placeholders": [
+        {"token": "%1$s", "type": "attribute_value", "example": "1%→+2% 1.07%→+2.15%", "desc": "百分比加成或带回响增幅的升级预览"}
+      ],
+      "gloss": "Brass 沿用黄铜，复用 Copper 货币开关。",
+      "translate": true,
+      "zh": "从花园访客处额外获得 %1$s 的黄铜。",
+      "segments": [
+        {"color": "§7", "text": "Gain ", "zh": "从", "order": 0},
+        {"color": "§a", "text": "%1$s", "zh": "%1$s", "order": 3},
+        {"color": "§7", "text": " more ", "zh": "处额外获得 ", "order": 2},
+        {"color": "§c", "text": "Brass ", "zh": "黄铜", "order": 5},
+        {"color": "§7", "text": "from ", "zh": " 的", "order": 4},
+        {"color": "§a", "text": "Garden Visitors", "zh": "花园访客", "order": 1},
+        {"color": "§7", "text": ".", "zh": "。", "order": 6}
+      ],
+      "samples": [
+        [
+          "§7Gain §8§m1%§8§l§m→§8§m+2%§8 1.07%§8§l→§a+2.15%§7 more",
+          "§cBrass §7from §aGarden Visitors§7."
+        ]
+      ]
+    },
+    {
+      "id": "shard_lore_pet_growth_from_skill",
+      "context": "属性菜单 Battle Experience 等提供宠物成长的效果说明（数值与图标间带空格）",
+      "text": "Grants %1$s ♣ Pet Growth from %2$s.",
+      "raw": "§7Grants §d%1$s ♣ Pet Growth§7 from §c%2$s§7.",
+      "placeholders": [
+        {"token": "%1$s", "type": "attribute_value", "example": "+10", "desc": "宠物成长加成值"},
+        {"token": "%2$s", "type": "category_name", "example": "Combat", "desc": "技能来源名"}
+      ],
+      "gloss": "",
+      "translate": true,
+      "zh": "从%2$s获得 %1$s ♣ 宠物成长。",
+      "segments": [
+        {"color": "§7", "text": "Grants ", "zh": "从", "order": 0},
+        {"color": "§d", "text": "%1$s ♣ Pet Growth", "zh": "%1$s ♣ 宠物成长", "order": 3},
+        {"color": "§7", "text": " from ", "zh": "获得 ", "order": 2},
+        {"color": "§c", "text": "%2$s", "zh": "%2$s", "order": 1},
+        {"color": "§7", "text": ".", "zh": "。", "order": 4}
+      ],
+      "samples": [
+        [
+          "§7Grants §d+10  Pet Growth§7 from",
+          "§cCombat§7."
+        ]
+      ]
+    },
+    {
+      "id": "shard_lore_lotus_trophy_icon",
+      "map_refs": [{"text": "Lotus Atoll", "zh": "莲花环礁"}],
+      "context": "属性菜单 Lotus Trophy 效果（含地标图标 ⏣）",
+      "text": "Grants %1$s  Trophy Chance while in the ⏣ Lotus Atoll.",
+      "raw": "§7Grants §6%1$s  Trophy Chance§7 while in the ⏣ §3Lotus Atoll§7.",
+      "placeholders": [
+        {"token": "%1$s", "type": "attribute_value", "example": "+10", "desc": "奖杯几率加成值"}
+      ],
+      "gloss": "",
+      "translate": true,
+      "zh": "在 ⏣ 莲花环礁内， 奖杯几率 %1$s。",
+      "segments": [
+        {"color": "§7", "text": "Grants ", "zh": "内，", "order": 2},
+        {"color": "§6", "text": "%1$s  Trophy Chance", "zh": " 奖杯几率 %1$s", "order": 3},
+        {"color": "§7", "text": " while in the ⏣ ", "zh": "在 ⏣ ", "order": 0},
+        {"color": "§3", "text": "Lotus Atoll", "zh": "莲花环礁", "order": 1},
+        {"color": "§7", "text": ".", "zh": "。", "order": 4}
+      ],
+      "samples": [
+        [
+          "§7Grants §6+10  Trophy Chance§7 while",
+          "§7in the  §3Lotus Atoll§7."
+        ]
+      ]
+    },
+    {
+      "id": "shard_lore_crop_speed_icon",
+      "map_refs": [{"text": "The Garden", "zh": "花园"}],
+      "context": "属性菜单 Crop Speed 效果（含地标图标 ⏣）",
+      "text": "Grants %1$s Crop Growth while in ⏣ The Garden.",
+      "raw": "§7Grants §a%1$s §2Crop Growth§7 while in ⏣ §aThe Garden§7.",
+      "placeholders": [
+        {"token": "%1$s", "type": "attribute_value", "example": "+10", "desc": "作物生长加成值"}
+      ],
+      "gloss": "",
+      "translate": true,
+      "zh": "在 ⏣ 花园内，作物生长 %1$s。",
+      "segments": [
+        {"color": "§7", "text": "Grants ", "zh": "内，", "order": 2},
+        {"color": "§a", "text": "%1$s ", "zh": "%1$s", "order": 4},
+        {"color": "§2", "text": "Crop Growth", "zh": "作物生长 ", "order": 3},
+        {"color": "§7", "text": " while in ⏣ ", "zh": "在 ⏣ ", "order": 0},
+        {"color": "§a", "text": "The Garden", "zh": "花园", "order": 1},
+        {"color": "§7", "text": ".", "zh": "。", "order": 5}
+      ],
+      "samples": [
+        [
+          "§7Grants §a+10 §2Crop Growth§7 while in ",
+          "§aThe Garden§7."
+        ]
+      ]
+    },
+    {
+      "id": "shard_lore_torrhus_diver_icon",
+      "map_refs": [{"text": "Torrhus Canyon", "zh": "Torrhus 峡谷"}],
+      "context": "属性菜单 Torrhus Diver 效果（含地标图标 ⏣）",
+      "text": "Grants %1$s  Pressure Resistance while on ⏣ Torrhus Canyon.",
+      "raw": "§7Grants §9%1$s  Pressure Resistance §7while on ⏣ §6Torrhus Canyon§7.",
+      "placeholders": [
+        {"token": "%1$s", "type": "attribute_value", "example": "+5", "desc": "抗压加成值"}
+      ],
+      "gloss": "",
+      "translate": true,
+      "zh": "在 ⏣ Torrhus 峡谷内， 抗压 %1$s。",
+      "segments": [
+        {"color": "§7", "text": "Grants ", "zh": "内，", "order": 2},
+        {"color": "§9", "text": "%1$s  Pressure Resistance ", "zh": " 抗压 %1$s", "order": 3},
+        {"color": "§7", "text": "while on ⏣ ", "zh": "在 ⏣ ", "order": 0},
+        {"color": "§6", "text": "Torrhus Canyon", "zh": "Torrhus 峡谷", "order": 1},
+        {"color": "§7", "text": ".", "zh": "。", "order": 4}
+      ],
+      "samples": [
+        [
+          "§7Grants §9+5  Pressure Resistance",
+          "§7while on  §6Torrhus Canyon§7."
+        ]
+      ]
+    },
+    {
+      "id": "shard_lore_dragon_shortbow_icon",
+      "map_refs": [{"text": "The End", "zh": "末地"}],
+      "item_refs": [{"text": "Dragon Shortbow", "zh": "巨龙短弓"}],
+      "context": "属性菜单 Dragon Shortbow Improvement 效果（含地标图标 ⏣）",
+      "text": "Your Dragon Shortbow gains %1$s more  Damage while in ⏣ The End.",
+      "raw": "§7Your §5Dragon Shortbow §7gains §a%1$s §7more §c Damage §7while in ⏣ §dThe End§7.",
+      "placeholders": [
+        {"token": "%1$s", "type": "attribute_value", "example": "2%→+4%", "desc": "伤害加成或升级预览值"}
+      ],
+      "gloss": "",
+      "translate": true,
+      "zh": "在 ⏣ 末地内，巨龙短弓造成的  伤害提高 %1$s。",
+      "segments": [
+        {"color": "§7", "text": "Your ", "zh": "内，", "order": 2},
+        {"color": "§5", "text": "Dragon Shortbow ", "zh": "巨龙短弓", "order": 3},
+        {"color": "§7", "text": "gains ", "zh": "造成的 ", "order": 4},
+        {"color": "§a", "text": "%1$s ", "zh": "%1$s", "order": 7},
+        {"color": "§7", "text": "more ", "zh": "提高 ", "order": 6},
+        {"color": "§c", "text": " Damage ", "zh": " 伤害", "order": 5},
+        {"color": "§7", "text": "while in ⏣ ", "zh": "在 ⏣ ", "order": 0},
+        {"color": "§d", "text": "The End", "zh": "末地", "order": 1},
+        {"color": "§7", "text": ".", "zh": "。", "order": 8}
+      ],
+      "samples": [
+        [
+          "§7Your §5Dragon Shortbow §7gains",
+          "§82%§8§l→§a+4% §7more §c Damage §7while in ",
+          "§dThe End§7."
+        ],
+        [
+          "§7Your §5Dragon Shortbow §7gains §a+2%",
+          "§7more §c Damage §7while in  §dThe End§7."
+        ]
+      ]
+    },
+    {
+      "id": "shard_lore_flexible_fisher_icon",
+      "map_refs": [{"text": "Tomb Floodway", "zh": "陵墓水道"}],
+      "context": "属性菜单 Flexible Fisher 效果（含地标图标 ⏣）",
+      "text": "Increases your chance of catching Flexbones by %1$s while in the ⏣ Tomb Floodway.",
+      "raw": "§7Increases your chance of catching §aFlexbones §7by §a%1$s §7while in the ⏣ §cTomb Floodway§7.",
+      "placeholders": [
+        {"token": "%1$s", "type": "attribute_value", "example": "2.5%→+5%", "desc": "概率加成或升级预览值"}
+      ],
+      "gloss": "",
+      "translate": true,
+      "zh": "在 ⏣ 陵墓水道内，钓到 Flexbones 的概率提高 %1$s。",
+      "segments": [
+        {"color": "§7", "text": "Increases your chance of catching ", "zh": "内，钓到 ", "order": 2},
+        {"color": "§a", "text": "Flexbones ", "zh": "Flexbones ", "order": 3},
+        {"color": "§7", "text": "by ", "zh": "的概率提高 ", "order": 4},
+        {"color": "§a", "text": "%1$s ", "zh": "%1$s", "order": 5},
+        {"color": "§7", "text": "while in the ⏣ ", "zh": "在 ⏣ ", "order": 0},
+        {"color": "§c", "text": "Tomb Floodway", "zh": "陵墓水道", "order": 1},
+        {"color": "§7", "text": ".", "zh": "。", "order": 6}
+      ],
+      "samples": [
+        [
+          "§7Increases your chance of catching",
+          "§aFlexbones §7by §82.5%§8§l→§a+5% §7while in the",
+          "§7 §cTomb Floodway§7."
+        ]
+      ]
+    },
+    {
+      "id": "shard_lore_bayou_treasure_icon",
+      "map_refs": [{"text": "Backwater Bayou", "zh": "死水沼泽"}],
+      "context": "属性菜单 Bayou Treasure 效果（含地标图标 ⏣）",
+      "text": "Grants %1$s  Treasure Chance while in the ⏣ Backwater Bayou.",
+      "raw": "§7Grants §6%1$s  Treasure Chance§7 while in the ⏣ §2Backwater Bayou§7.",
+      "placeholders": [
+        {"token": "%1$s", "type": "attribute_value", "example": "0.1→+0.2", "desc": "宝藏几率加成或升级预览值"}
+      ],
+      "gloss": "",
+      "translate": true,
+      "zh": "在 ⏣ 死水沼泽内， 宝藏几率 %1$s。",
+      "segments": [
+        {"color": "§7", "text": "Grants ", "zh": "内，", "order": 2},
+        {"color": "§6", "text": "%1$s  Treasure Chance", "zh": " 宝藏几率 %1$s", "order": 3},
+        {"color": "§7", "text": " while in the ⏣ ", "zh": "在 ⏣ ", "order": 0},
+        {"color": "§2", "text": "Backwater Bayou", "zh": "死水沼泽", "order": 1},
+        {"color": "§7", "text": ".", "zh": "。", "order": 4}
+      ],
+      "samples": [
+        [
+          "§7Grants §80.1§8§l→§6+0.2  Treasure",
+          "§6Chance§7 while in the  §2Backwater",
+          "§2Bayou§7."
+        ]
+      ]
+    },
+    {
+      "id": "shard_lore_beacon_zealot_icon",
+      "context": "属性菜单 Beacon Zealot 效果（含地标图标 ⏣）",
+      "text": "The effects of ⏣ Galatea's beacons are %1$s stronger on you.",
+      "raw": "§7The effects of ⏣ §2Galatea's §7beacons are §a%1$s §7stronger on you.",
+      "placeholders": [
+        {"token": "%1$s", "type": "attribute_value", "example": "50%→+60%", "desc": "强化幅度或升级预览值"}
+      ],
+      "gloss": "",
+      "translate": true,
+      "zh": "⏣ Galatea 信标对你的效果提高 %1$s。",
+      "segments": [
+        {"color": "§7", "text": "The effects of ⏣ ", "zh": "⏣ "},
+        {"color": "§2", "text": "Galatea's ", "zh": "Galatea "},
+        {"color": "§7", "text": "beacons are ", "zh": "信标对你的效果提高 "},
+        {"color": "§a", "text": "%1$s ", "zh": "%1$s"},
+        {"color": "§7", "text": "stronger on you.", "zh": "。"}
+      ],
+      "samples": [
+        [
+          "§7The effects of  §2Galatea's §7beacons",
+          "§7are §850%§8§l→§a+60% §7stronger on you."
+        ]
+      ]
+    },
+    {
+      "id": "shard_lore_tree_gifts_serendipity_icon",
+      "context": "属性菜单 Moonglade / Torrhus Serendipity 等树木礼物稀有掉落效果（含地标图标 ⏣）",
+      "text": "Increases the odds of finding rare items in Tree Gifts at ⏣ %1$s by %2$s.",
+      "raw": "§7Increases the odds of finding rare items in §2Tree Gifts §7at ⏣ §2%1$s §7by §a%2$s§7.",
+      "placeholders": [
+        {"token": "%1$s", "type": "location_name", "example": "Moonglade Marsh", "desc": "岛屿区域名"},
+        {"token": "%2$s", "type": "attribute_value", "example": "+20%", "desc": "概率加成或升级预览值"}
+      ],
+      "gloss": "",
+      "translate": true,
+      "zh": "在 ⏣ %1$s的树木礼物中出现稀有物品的概率提高 %2$s。",
+      "segments": [
+        {"color": "§7", "text": "Increases the odds of finding rare items in ", "zh": "的", "order": 2},
+        {"color": "§2", "text": "Tree Gifts ", "zh": "树木礼物", "order": 3},
+        {"color": "§7", "text": "at ⏣ ", "zh": "在 ⏣ ", "order": 0},
+        {"color": "§2", "text": "%1$s ", "zh": "%1$s", "order": 1},
+        {"color": "§7", "text": "by ", "zh": "中出现稀有物品的概率提高 ", "order": 4},
+        {"color": "§a", "text": "%2$s", "zh": "%2$s", "order": 5},
+        {"color": "§7", "text": ".", "zh": "。", "order": 6}
+      ],
+      "samples": [
+        [
+          "§7Increases the odds of finding rare",
+          "§7items in §2Tree Gifts §7at  §2Moonglade",
+          "§2Marsh §7by §a+20%§7."
+        ],
+        [
+          "§7Increases the odds of finding rare",
+          "§7items in §2Tree Gifts §7at  §6Torrhus",
+          "§6Canyon §7by §a+20%§7."
+        ]
+      ]
+    },
+    {
+      "id": "shard_lore_crystal_serendipity_icon",
+      "map_refs": [{"text": "Crystal Hollows", "zh": "水晶残核"}],
+      "context": "属性菜单 Crystal Serendipity 效果（含地标图标 ⏣）",
+      "text": "Treasure Chests you find in the ⏣ Crystal Hollows have a %1$s chance to double their loot.",
+      "raw": "§6Treasure Chests§7 you find in the ⏣ §5Crystal Hollows§7 have a §a%1$s§7 chance to double their loot.",
+      "placeholders": [
+        {"token": "%1$s", "type": "attribute_value", "example": "+10%", "desc": "双倍战利品概率或升级预览值"}
+      ],
+      "gloss": "",
+      "translate": true,
+      "zh": "在 ⏣ 水晶残核内发现的宝藏箱有 %1$s 的概率提供双倍战利品。",
+      "segments": [
+        {"color": "§6", "text": "Treasure Chests", "zh": "宝藏箱", "order": 3},
+        {"color": "§7", "text": " you find", "zh": "内发现的", "order": 2},
+        {"color": "§7", "text": " in the ⏣ ", "zh": "在 ⏣ ", "order": 0},
+        {"color": "§5", "text": "Crystal Hollows", "zh": "水晶残核", "order": 1},
+        {"color": "§7", "text": " have a ", "zh": "有 ", "order": 4},
+        {"color": "§a", "text": "%1$s", "zh": "%1$s", "order": 5},
+        {"color": "§7", "text": " chance to double their loot.", "zh": " 的概率提供双倍战利品。", "order": 6}
+      ],
+      "samples": [
+        [
+          "§6Treasure Chests§7 you find in the ",
+          "§5Crystal Hollows§7 have a §a+10%§7 chance",
+          "§7to double their loot."
+        ]
+      ]
+    },
+    {
+      "id": "shard_lore_ghastly_distraction_icon",
+      "map_refs": [{"text": "Smoldering Tomb", "zh": "阴燃墓穴"}],
+      "context": "属性菜单 Ghastly Distraction 完整效果（含地标图标 ⏣ 与无效说明）",
+      "text": "Pacifies enemies for %1$ss→%2$ss after mining Opal Gemstones in the ⏣ Smoldering Tomb. Does not work on Slayer Bosses, Slayer Minibosses. Attacking an enemy ends effect early.",
+      "raw": "§7Pacifies enemies for §8%1$ss§8§l→§a%2$ss§7 after mining §fOpal Gemstones §7in the ⏣ §cSmoldering Tomb§7. §8Does not work on Slayer Bosses, Slayer Minibosses. Attacking an enemy ends effect early.",
+      "placeholders": [
+        {"token": "%1$s", "type": "attribute_value", "example": "1", "desc": "当前持续秒数"},
+        {"token": "%2$s", "type": "attribute_value", "example": "+2", "desc": "升级后持续秒数"}
+      ],
+      "gloss": "",
+      "translate": true,
+      "zh": "在 ⏣ 阴燃墓穴挖掘 Opal 宝石后，使敌人平静 %1$s 秒→%2$s 秒。对猎手 Boss 和猎手小 Boss 无效。攻击敌人会提前结束此效果。",
+      "segments": [
+        {"color": "§7", "text": "Pacifies enemies for ", "zh": "后，使敌人平静 ", "order": 4},
+        {"color": "§8", "text": "%1$ss", "zh": "%1$s 秒", "order": 5},
+        {"color": "§8§l", "text": "→", "zh": "→", "order": 6},
+        {"color": "§a", "text": "%2$ss", "zh": "%2$s 秒", "order": 7},
+        {"color": "§7", "text": " after mining ", "zh": "挖掘 ", "order": 2},
+        {"color": "§f", "text": "Opal Gemstones ", "zh": "Opal 宝石", "order": 3},
+        {"color": "§7", "text": "in the ⏣ ", "zh": "在 ⏣ ", "order": 0},
+        {"color": "§c", "text": "Smoldering Tomb", "zh": "阴燃墓穴", "order": 1},
+        {"color": "§7", "text": ". ", "zh": "。", "order": 8},
+        {"color": "§8", "text": "Does not work on Slayer Bosses, Slayer Minibosses. Attacking an enemy ends effect early.", "zh": "对猎手 Boss 和猎手小 Boss 无效。攻击敌人会提前结束此效果。", "order": 9}
+      ],
+      "samples": [
+        [
+          "§7Pacifies enemies for §81s§8§l→§a+2s§7 after",
+          "§7mining §fOpal Gemstones §7in the ",
+          "§cSmoldering Tomb§7.",
+          "§8Does not work on Slayer Bosses,",
+          "§8Slayer Minibosses. Attacking an",
+          "§8enemy ends effect early."
+        ]
+      ]
+    },
+    {
+      "id": "shard_lore_ghastly_distraction_single_icon",
+      "map_refs": [{"text": "Smoldering Tomb", "zh": "阴燃墓穴"}],
+      "context": "属性菜单 Ghastly Distraction 满级单值效果（含地标图标 ⏣）",
+      "text": "Pacifies enemies for %1$ss after mining Opal Gemstones in the ⏣ Smoldering Tomb. Does not work on Slayer Bosses, Slayer Minibosses. Attacking an enemy ends effect early.",
+      "raw": "§7Pacifies enemies for §a%1$ss§7 after mining §fOpal Gemstones §7in the ⏣ §cSmoldering Tomb§7. §8Does not work on Slayer Bosses, Slayer Minibosses. Attacking an enemy ends effect early.",
+      "placeholders": [
+        {"token": "%1$s", "type": "number", "example": "10", "desc": "持续秒数"}
+      ],
+      "gloss": "",
+      "translate": true,
+      "zh": "在 ⏣ 阴燃墓穴挖掘 Opal 宝石后，使敌人平静 %1$s 秒。对猎手 Boss 和猎手小 Boss 无效。攻击敌人会提前结束此效果。",
+      "segments": [
+        {"color": "§7", "text": "Pacifies enemies for ", "zh": "后，使敌人平静 ", "order": 4},
+        {"color": "§a", "text": "%1$ss", "zh": "%1$s 秒", "order": 5},
+        {"color": "§7", "text": " after mining ", "zh": "挖掘 ", "order": 2},
+        {"color": "§f", "text": "Opal Gemstones ", "zh": "Opal 宝石", "order": 3},
+        {"color": "§7", "text": "in the ⏣ ", "zh": "在 ⏣ ", "order": 0},
+        {"color": "§c", "text": "Smoldering Tomb", "zh": "阴燃墓穴", "order": 1},
+        {"color": "§7", "text": ". ", "zh": "。", "order": 6},
+        {"color": "§8", "text": "Does not work on Slayer Bosses, Slayer Minibosses. Attacking an enemy ends effect early.", "zh": "对猎手 Boss 和猎手小 Boss 无效。攻击敌人会提前结束此效果。", "order": 7}
+      ]
+    },
+    {
+      "id": "shard_lore_royal_riches_icon",
+      "map_refs": [{"text": "Mines of Divan", "zh": "Divan 矿场"}],
+      "context": "属性菜单 Royal Riches 效果（含地标图标 ⏣）",
+      "text": "Grants %1$s ⸕ Mining Speed and %2$s ☘ Ore Fortune while in the ⏣ Mines of Divan.",
+      "raw": "§7Grants §6%1$s ⸕ Mining Speed §7and §6%2$s ☘ Ore Fortune§7 while in the ⏣ §2Mines of Divan§7.",
+      "placeholders": [
+        {"token": "%1$s", "type": "attribute_value", "example": "5→+10", "desc": "挖掘速度加成或升级预览值"},
+        {"token": "%2$s", "type": "attribute_value", "example": "2.5→+5", "desc": "矿石时运加成或升级预览值"}
+      ],
+      "gloss": "",
+      "translate": true,
+      "zh": "在 ⏣ Divan 矿场内，⸕ 挖掘速度 %1$s，☘ 矿石时运 %2$s。",
+      "segments": [
+        {"color": "§7", "text": "Grants ", "zh": "内，", "order": 2},
+        {"color": "§6", "text": "%1$s ⸕ Mining Speed ", "zh": "⸕ 挖掘速度 %1$s", "order": 3},
+        {"color": "§7", "text": "and ", "zh": "，", "order": 4},
+        {"color": "§6", "text": "%2$s ☘ Ore Fortune", "zh": "☘ 矿石时运 %2$s", "order": 5},
+        {"color": "§7", "text": " while in the ⏣ ", "zh": "在 ⏣ ", "order": 0},
+        {"color": "§2", "text": "Mines of Divan", "zh": "Divan 矿场", "order": 1},
+        {"color": "§7", "text": ".", "zh": "。", "order": 6}
+      ],
+      "samples": [
+        [
+          "§7Grants §85§8§l→§6+10  Mining Speed §7and",
+          "§82.5§8§l→§6+5  Ore Fortune§7 while in the",
+          "§7 §2Mines of Divan§7."
+        ]
+      ]
+    },
+    {
+      "id": "shard_lore_freezing_spread_icon",
+      "map_refs": [{"text": "Glacite Mineshafts", "zh": "极冰矿井"}],
+      "context": "属性菜单 Freezing Spread 效果（含地标图标 ⏣）",
+      "text": "Grants %1$s ▚ Gemstone Spread for every %2$s ❄ Cold Resistance you have while in the ⏣ Glacite Mineshafts.",
+      "raw": "§7Grants §e%1$s ▚ Gemstone Spread §7for every §b%2$s ❄ Cold Resistance §7you have while in the ⏣ §bGlacite Mineshafts§7.",
+      "placeholders": [
+        {"token": "%1$s", "type": "attribute_value", "example": "+0.5", "desc": "宝石扩散加成值"},
+        {"token": "%2$s", "type": "attribute_value", "example": "25→+24", "desc": "每点抗寒阈值或升级预览值"}
+      ],
+      "gloss": "",
+      "translate": true,
+      "zh": "在 ⏣ 极冰矿井内，每有 %2$s ❄ 抗寒，▚ 宝石扩散 %1$s。",
+      "segments": [
+        {"color": "§7", "text": "Grants ", "zh": "，", "order": 4},
+        {"color": "§e", "text": "%1$s ▚ Gemstone Spread ", "zh": "▚ 宝石扩散 %1$s", "order": 5},
+        {"color": "§7", "text": "for every ", "zh": "内，每有 ", "order": 2},
+        {"color": "§b", "text": "%2$s ❄ Cold Resistance ", "zh": "%2$s ❄ 抗寒", "order": 3},
+        {"color": "§7", "text": "you have while in the ⏣ ", "zh": "在 ⏣ ", "order": 0},
+        {"color": "§b", "text": "Glacite Mineshafts", "zh": "极冰矿井", "order": 1},
+        {"color": "§7", "text": ".", "zh": "。", "order": 6}
+      ],
+      "samples": [
+        [
+          "§7Grants §e+0.5  Gemstone Spread §7for",
+          "§7every §825§8§l→§b+24  Cold Resistance",
+          "§7you have while in the  §bGlacite",
+          "§bMineshafts§7."
+        ]
+      ]
+    },
+    {
+      "id": "shard_lore_splendor_icon",
+      "map_refs": [{"text": "Critter Safari", "zh": "小动物游猎"}],
+      "item_refs": [{"text": "Rainbow Feather", "zh": "彩虹羽毛"}],
+      "context": "属性菜单 Splendor 效果（含地标图标 ⏣）",
+      "text": "Grants a %1$s chance to get a bonus Rainbow Feather when hunting a SPARKLING  Critter in the ⏣ Critter Safari.",
+      "raw": "§7Grants a §6%1$s§7 chance to get a bonus §5Rainbow Feather§7 when §ehunting §7a §6§lSPARKLING §a Critter§7 in the ⏣ §2Critter Safari§7.",
+      "placeholders": [
+        {"token": "%1$s", "type": "attribute_value", "example": "2.5→+5%", "desc": "额外获得概率或升级预览值"}
+      ],
+      "gloss": "",
+      "translate": true,
+      "zh": "在 ⏣ 小动物游猎中狩猎闪耀  小动物时，有 %1$s 的概率额外获得一根彩虹羽毛。",
+      "segments": [
+        {"color": "§7", "text": "Grants a ", "zh": "时，有 ", "order": 6},
+        {"color": "§6", "text": "%1$s", "zh": "%1$s", "order": 7},
+        {"color": "§7", "text": " chance to get a bonus ", "zh": " 的概率额外获得一根", "order": 8},
+        {"color": "§5", "text": "Rainbow Feather", "zh": "彩虹羽毛", "order": 9},
+        {"color": "§7", "text": " when ", "zh": "中", "order": 2},
+        {"color": "§e", "text": "hunting ", "zh": "狩猎", "order": 3},
+        {"color": "§7", "text": "a ", "zh": "", "omit": true, "order": 10},
+        {"color": "§6§l", "text": "SPARKLING ", "zh": "闪耀 ", "order": 4},
+        {"color": "§a", "text": " Critter", "zh": " 小动物", "order": 5},
+        {"color": "§7", "text": " in the ⏣ ", "zh": "在 ⏣ ", "order": 0},
+        {"color": "§2", "text": "Critter Safari", "zh": "小动物游猎", "order": 1},
+        {"color": "§7", "text": ".", "zh": "。", "order": 11}
+      ],
+      "samples": [
+        [
+          "§7Grants a §82.5§8§l→§6+5%§7 chance to get a",
+          "§7bonus §5Rainbow Feather§7 when §ehunting",
+          "§7a §6§lSPARKLING §a Critter§7 in the ",
+          "§2Critter Safari§7."
+        ]
+      ]
+    }
+  ]
+}

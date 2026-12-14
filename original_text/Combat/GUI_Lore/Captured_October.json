@@ -29,20 +29,20 @@
     },
     {
       "id": "effect_burning_live",
-      "context": "燃烧药水效果",
-      "text": "Increases the duration of fire damage that you inflict on enemies by %s%.",
-      "raw": "§7Increases the duration of fire damage that you inflict on enemies by §a%s%§7.",
+      "context": "燃烧药水及 Ignition 属性效果",
+      "text": "Increases the duration of fire damage that you inflict on enemies by %s.",
+      "raw": "§7Increases the duration of fire damage that you inflict on enemies by §a%s§7.",
       "placeholders": [
         {
           "token": "%s",
-          "type": "number",
-          "example": "20",
-          "desc": "动态数值"
+          "type": "attribute_value",
+          "example": "20%",
+          "desc": "动态百分比或升级预览值"
         }
       ],
       "gloss": "",
       "translate": true,
-      "zh": "对敌人造成的燃烧伤害持续时间延长 %s%。",
+      "zh": "对敌人造成的燃烧伤害持续时间延长 %s。",
       "segments": [
         {
           "color": "§7",
@@ -51,14 +51,21 @@
         },
         {
           "color": "§a",
-          "text": "%s%",
-          "zh": "%s%"
+          "text": "%s",
+          "zh": "%s"
         },
         {
           "color": "§7",
           "text": ".",
           "zh": "。"
         }
+      ],
+      "samples": [
+        [
+          "§7Increases the duration of fire",
+          "§7damage that you inflict on enemies by",
+          "§830%§8§l→§a+60%§7."
+        ]
       ]
     },
     {
