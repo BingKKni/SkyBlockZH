@@ -43,6 +43,13 @@ public final class TooltipTranslator {
 	private static final Pattern STACK_COUNT = Pattern.compile(" x[0-9][0-9,]*$");
 	private static final Pattern ICON_TOKEN = Pattern.compile(Capture.of("icon").regex());
 	private static final Pattern TERMINAL_TITLE = Pattern.compile("What starts with: '[A-Z]'\\?");
+	private static final Pattern SHARD_MENU_PAGE = Pattern.compile("^\\(\\d+/\\d+\\)\\s+");
+	private static final Pattern SHARD_RARITY_LINE = Pattern.compile(
+		"^(?:COMMON|UNCOMMON|RARE|EPIC|LEGENDARY|MYTHIC|DIVINE|SPECIAL|VERY SPECIAL) (?:[A-Z]+ )?SHARD \\(ID [A-Z0-9]+\\)$");
+	private static final Set<String> SHARD_MENUS = Set.of(
+		"Oddities ➜ Shards", "Hunting Box", "Fusion Box", "Shard Fusion", "Confirm Fusion",
+		"Black Hole Shards", "Fishing Net Shards", "Lasso Shards", "Salvage Safari Shards", "Shard Trap"
+	);
 	// Reforge prefixes and their Chinese live in _shared/Terms.json under type "reforge". Only names
 	// written there count; a broader first-word heuristic would turn an ordinary item's first word
 	// into a reforge prefix.
@@ -70,7 +77,7 @@ public final class TooltipTranslator {
 		}
 	}
 
-	private record CacheKey(List<LineKey> lines, String hintKey, boolean terminalNames, boolean original,
+	private record CacheKey(List<LineKey> lines, String hintKey, boolean terminalNames, boolean shardMenu, boolean original,
 		boolean skyBlockName, Font font, TranslationIndex index) {}
 
 	private static final Map<CacheKey, List<Component>> CACHE = new LinkedHashMap<>(64, 0.75f, true) {
@@ -87,13 +94,13 @@ public final class TooltipTranslator {
 	 * the second frame on the finished list is found without flattening a line to build the key above.
 	 * A few are kept for screens that draw two tooltips a frame.
 	 */
-	private record Recent(TextShape[] lines, String hintKey, boolean terminalNames, boolean original,
+	private record Recent(TextShape[] lines, String hintKey, boolean terminalNames, boolean shardMenu, boolean original,
 		boolean skyBlockName, Font font, TranslationIndex index, List<Component> presented) {
-		boolean matches(List<Component> lines, String hintKey, boolean terminalNames, boolean original,
+		boolean matches(List<Component> lines, String hintKey, boolean terminalNames, boolean shardMenu, boolean original,
 			boolean skyBlockName, Font font, TranslationIndex index) {
-			if (this.lines.length != lines.size() || this.terminalNames != terminalNames || this.original != original
-				|| this.skyBlockName != skyBlockName || this.font != font || this.index != index
-				|| !Objects.equals(this.hintKey, hintKey)) return false;
+			if (this.lines.length != lines.size() || this.terminalNames != terminalNames || this.shardMenu != shardMenu
+				|| this.original != original || this.skyBlockName != skyBlockName || this.font != font
+				|| this.index != index || !Objects.equals(this.hintKey, hintKey)) return false;
 			for (int i = 0; i < this.lines.length; i++) {
 				if (!this.lines[i].matches(lines.get(i))) return false;
 			}
@@ -254,6 +261,48 @@ public final class TooltipTranslator {
 		return title != null && TERMINAL_TITLE.matcher(StyledText.of(title).plain().trim()).matches();
 	}
 
+	/** Menus that list Attribute Shards by their base name without the trailing "Shard" suffix. */
+	public static boolean isShardMenu(Component title) {
+		if (title == null) return false;
+		String plain = SHARD_MENU_PAGE.matcher(StyledText.of(title).plain().trim()).replaceFirst("");
+		return SHARD_MENUS.contains(plain) || plain.endsWith("➜ Shards") || plain.startsWith("Shards ➜ ");
+	}
+
+	private static boolean hasShardRarityLine(List<Component> lines) {
+		for (int i = 1; i < lines.size(); i++) {
+			if (SHARD_RARITY_LINE.matcher(StyledText.of(lines.get(i)).canonical().trim()).matches()) return true;
+		}
+		return false;
+	}
+
+	/**
+	 * Whether this tooltip's first line names an Attribute Shard item (rather than a Bestiary mob or a
+	 * menu button). Shard entries omit "Shard" in Hunting Box / Fusion Box / Oddities -> Shards and
+	 * therefore collide with mob-name records if judged by the first line alone.
+	 */
+	public static boolean isShardItemName(boolean shardMenu, List<Component> lines) {
+		if (lines.isEmpty()) return false;
+		boolean shardLore = hasShardRarityLine(lines);
+		if (!shardMenu && !shardLore) return false;
+		String plain = STACK_COUNT.matcher(StyledText.of(lines.getFirst()).canonical()).replaceFirst("").trim();
+		int start = leadingIconEnd(plain);
+		String name = start > 0 ? plain.substring(start).trim() : plain;
+		if (name.isEmpty()) return false;
+		return ItemNames.isBaseName(name + " Shard") || (name.endsWith(" Shard") && ItemNames.isBaseName(name));
+	}
+
+	/**
+	 * Translates a tooltip's first line while keeping Shard item names strictly governed by the
+	 * item-name toggle rather than the mob-name toggle.
+	 */
+	public static Translator.Result translateTooltipNameAvailable(Component itemName, boolean shardItem) {
+		if (shardItem) {
+			if (!ItemNamePolicy.enabled()) return new Translator.Result(itemName.copy(), null, null, null);
+			return ItemNamePolicy.asItemName(() -> translateItemNameAvailable(itemName));
+		}
+		return translateItemNameAvailable(itemName);
+	}
+
 	public static List<Component> translate(Font font, List<Component> lines) {
 		SkyZHConfig config = SkyZHConfig.get();
 
@@ -263,9 +312,11 @@ public final class TooltipTranslator {
 
 		Minecraft minecraft = Minecraft.getInstance();
 		Screen screen = minecraft == null ? null : ClientGui.screen(minecraft);
-		boolean terminalNames = screen instanceof AbstractContainerScreen<?> && requiresOriginalName(screen.getTitle());
+		Component title = screen instanceof AbstractContainerScreen<?> ? screen.getTitle() : null;
+		boolean terminalNames = requiresOriginalName(title);
+		boolean shardMenu = isShardMenu(title);
 		String hintKey = config.originalTips && screen != null ? HoldOriginal.keyName() : null;
-		return present(font, lines, terminalNames, hintKey, HoldOriginal.active());
+		return present(font, lines, terminalNames, shardMenu, hintKey, HoldOriginal.active());
 	}
 
 	/** High/Force tooltip entry: translate and remember changed lines so late font hooks protect them. */
@@ -296,6 +347,11 @@ public final class TooltipTranslator {
 	/** Layout after the runtime boundary; kept separate for original-mode regression checks. */
 	private static List<Component> present(Font font, List<Component> lines, boolean terminalNames,
 		String hintKey, boolean original) {
+		return present(font, lines, terminalNames, false, hintKey, original);
+	}
+
+	private static List<Component> present(Font font, List<Component> lines, boolean terminalNames, boolean shardMenu,
+		String hintKey, boolean original) {
 		// Original lore needs no snapshot, matching or layout work; only an optional name hint does.
 		if (original && (hintKey == null || terminalNames)) return lines;
 		boolean skyBlockName = SkyZHConfig.get().translateSkyBlockName;
@@ -309,7 +365,7 @@ public final class TooltipTranslator {
 				cachedNames = ItemNamePolicy.state();
 			}
 
-			List<Component> recent = recent(lines, hintKey, terminalNames, original, skyBlockName, font, index);
+			List<Component> recent = recent(lines, hintKey, terminalNames, shardMenu, original, skyBlockName, font, index);
 
 			if (recent != null) {
 				return recent;
@@ -318,13 +374,13 @@ public final class TooltipTranslator {
 
 		// Complete style equality prevents hash collisions and colour-only updates from reusing pixels.
 		CacheKey cacheKey = new CacheKey(lines.stream().map(LineKey::of).toList(), hintKey,
-			terminalNames, original, skyBlockName, font, index);
+			terminalNames, shardMenu, original, skyBlockName, font, index);
 
 		synchronized (CACHE) {
 			List<Component> cached = CACHE.get(cacheKey);
 
 			if (cached != null) {
-				recent(lines, hintKey, terminalNames, original, skyBlockName, font, index, cached);
+				recent(lines, hintKey, terminalNames, shardMenu, original, skyBlockName, font, index, cached);
 				return cached;
 			}
 		}
@@ -341,7 +397,7 @@ public final class TooltipTranslator {
 
 		List<Component> result = new ArrayList<>(lines.size());
 		Component itemName = lines.getFirst();
-		Translator.Result translatedName = translateItemNameAvailable(itemName);
+		Translator.Result translatedName = translateTooltipNameAvailable(itemName, isShardItemName(shardMenu, lines));
 		boolean hint = hintKey != null && !terminalNames && OriginalTips.eligibleName(itemName, translatedName);
 
 		if (original) {
@@ -363,18 +419,18 @@ public final class TooltipTranslator {
 
 		synchronized (CACHE) {
 			CACHE.put(cacheKey, immutable);
-			recent(lines, hintKey, terminalNames, original, skyBlockName, font, index, immutable);
+			recent(lines, hintKey, terminalNames, shardMenu, original, skyBlockName, font, index, immutable);
 		}
 
 		return immutable;
 	}
 
-	private static List<Component> recent(List<Component> lines, String hintKey, boolean terminalNames,
+	private static List<Component> recent(List<Component> lines, String hintKey, boolean terminalNames, boolean shardMenu,
 		boolean original, boolean skyBlockName, Font font, TranslationIndex index) {
 		for (int i = 0; i < RECENT.length && RECENT[i] != null; i++) {
 			Recent recent = RECENT[i];
 
-			if (recent.matches(lines, hintKey, terminalNames, original, skyBlockName, font, index)) {
+			if (recent.matches(lines, hintKey, terminalNames, shardMenu, original, skyBlockName, font, index)) {
 				System.arraycopy(RECENT, 0, RECENT, 1, i);
 				RECENT[0] = recent;
 				return recent.presented();
@@ -385,8 +441,8 @@ public final class TooltipTranslator {
 	}
 
 	/** Remembers a presented list unless a line is not literal text, which only the key can match. */
-	private static void recent(List<Component> lines, String hintKey, boolean terminalNames, boolean original,
-		boolean skyBlockName, Font font, TranslationIndex index, List<Component> presented) {
+	private static void recent(List<Component> lines, String hintKey, boolean terminalNames, boolean shardMenu,
+		boolean original, boolean skyBlockName, Font font, TranslationIndex index, List<Component> presented) {
 		TextShape[] shapes = new TextShape[lines.size()];
 
 		for (int i = 0; i < shapes.length; i++) {
@@ -399,6 +455,6 @@ public final class TooltipTranslator {
 		}
 
 		System.arraycopy(RECENT, 0, RECENT, 1, RECENT.length - 1);
-		RECENT[0] = new Recent(shapes, hintKey, terminalNames, original, skyBlockName, font, index, presented);
+		RECENT[0] = new Recent(shapes, hintKey, terminalNames, shardMenu, original, skyBlockName, font, index, presented);
 	}
 }

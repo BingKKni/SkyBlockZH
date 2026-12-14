@@ -154,6 +154,80 @@ public final class ItemNameHarness {
 		}
 	}
 
+	private static void checkShardMenuPolicy() {
+		var config = SkyZHConfig.get();
+		boolean previousItems = config.translateItemNames, previousMobs = config.translateMobNames;
+		try {
+			check(TooltipTranslator.isShardMenu(Component.literal("(1/12) Oddities ➜ Shards")), "识别集市 Shards 分页菜单");
+			check(TooltipTranslator.isShardMenu(Component.literal("(1/5) Hunting Box")), "识别狩猎箱分页菜单");
+			check(TooltipTranslator.isShardMenu(Component.literal("(1/4) Fusion Box")), "识别融合箱分页菜单");
+			check(TooltipTranslator.isShardMenu(Component.literal("Shard Fusion")), "识别碎片融合菜单");
+			check(!TooltipTranslator.isShardMenu(Component.literal("Bestiary ➜ Deep Caverns")), "生物图鉴不是 Shards 菜单");
+			check(!TooltipTranslator.isShardMenu(Component.literal("(1/12) Attribute Menu")), "属性菜单不是 Shards 物品菜单");
+
+			List<Component> bazaarLapis = List.of(
+				Component.literal("§fLapis Zombie"),
+				Component.literal("§7Buy price: §61,000 coins"));
+			List<Component> huntingPower = List.of(
+				Component.literal("§6Power Dragon"),
+				Component.literal("§8Dragon Family"),
+				Component.literal("§6§lLEGENDARY COMBAT SHARD §8(ID L20)"));
+			List<Component> bazaarGrove = List.of(
+				Component.literal("§fGrove"),
+				Component.literal("§7Buy price: §6100 coins"));
+			List<Component> buttonFilter = List.of(
+				Component.literal("§aFilter"),
+				Component.literal("§eClick to switch filter!"));
+			List<Component> fusionResult = List.of(
+				Component.literal("§3Fusion Result"),
+				Component.literal("§9§lRARE FOREST SHARD §8(ID R46)"));
+			List<Component> secondShardButton = List.of(
+				Component.literal("§eSecond Shard"),
+				Component.literal("§9§lRARE FOREST SHARD §8(ID R46)"));
+			List<Component> bestiaryLapis = List.of(
+				Component.literal("§fLapis Zombie"),
+				Component.literal("§7Kills: §a120"));
+
+			check(TooltipTranslator.isShardItemName(true, bazaarLapis), "Shards 菜单中省略 Shard 后缀的生物同名条目识别为碎片物品");
+			check(TooltipTranslator.isShardItemName(false, huntingPower), "Lore 含 SHARD (ID ...) 的碎片卡片跨菜单识别为碎片物品");
+			check(TooltipTranslator.isShardItemName(true, bazaarGrove), "Shards 菜单中无 mob_refs 的碎片名识别为碎片物品");
+			check(!TooltipTranslator.isShardItemName(true, buttonFilter), "Shards 菜单中的普通按钮不被误判为碎片物品");
+			check(!TooltipTranslator.isShardItemName(true, fusionResult), "Confirm Fusion 的 Fusion Result 按钮不被误判为碎片物品");
+			check(!TooltipTranslator.isShardItemName(true, secondShardButton), "Shard Fusion 的 Second Shard 槽位按钮不被误判为碎片物品");
+			check(!TooltipTranslator.isShardItemName(false, bestiaryLapis), "生物图鉴中的同名生物不被误判为碎片物品");
+
+			// Item names OFF, Mob names ON: shard items must stay English while Bestiary mobs and buttons stay Chinese.
+			config.translateItemNames = false;
+			config.translateMobNames = true;
+			SkyZHConfig.bumpGeneration();
+			check(StyledText.of(TooltipTranslator.translateTooltipNameAvailable(bazaarLapis.getFirst(), true).padded()).plain().equals("Lapis Zombie"),
+				"关闭物品名且开启生物名时，Shards 菜单的 Lapis Zombie 显示英文");
+			check(StyledText.of(TooltipTranslator.translateTooltipNameAvailable(huntingPower.getFirst(), true).padded()).plain().equals("Power Dragon"),
+				"关闭物品名且开启生物名时，狩猎箱的 Power Dragon 显示英文");
+			check(StyledText.of(TooltipTranslator.translateTooltipNameAvailable(bazaarGrove.getFirst(), true).padded()).plain().equals("Grove"),
+				"关闭物品名且开启生物名时，Shards 菜单的 Grove 显示英文");
+			check(StyledText.of(TooltipTranslator.translateTooltipNameAvailable(bestiaryLapis.getFirst(), false).padded()).plain().equals("青金石僵尸"),
+				"关闭物品名且开启生物名时，生物图鉴的 Lapis Zombie 仍显示中文");
+			check(StyledText.of(TooltipTranslator.translateTooltipNameAvailable(buttonFilter.getFirst(), false).padded()).plain().equals("筛选"),
+				"关闭物品名时 Shards 菜单按钮仍显示中文");
+
+			// Item names ON, Mob names OFF: shard items stay Chinese while Bestiary mobs turn English.
+			config.translateItemNames = true;
+			config.translateMobNames = false;
+			SkyZHConfig.bumpGeneration();
+			check(StyledText.of(TooltipTranslator.translateTooltipNameAvailable(bazaarLapis.getFirst(), true).padded()).plain().equals("青金石僵尸"),
+				"开启物品名且关闭生物名时，Shards 菜单的 Lapis Zombie 仍按物品名显示中文");
+			check(StyledText.of(TooltipTranslator.translateTooltipNameAvailable(huntingPower.getFirst(), true).padded()).plain().equals("力量巨龙"),
+				"开启物品名且关闭生物名时，狩猎箱的 Power Dragon 仍按物品名显示中文");
+			check(StyledText.of(TooltipTranslator.translateTooltipNameAvailable(bestiaryLapis.getFirst(), false).padded()).plain().equals("Lapis Zombie"),
+				"开启物品名且关闭生物名时，生物图鉴的 Lapis Zombie 显示英文");
+		} finally {
+			config.translateItemNames = previousItems;
+			config.translateMobNames = previousMobs;
+			SkyZHConfig.bumpGeneration();
+		}
+	}
+
 	public static void main(String[] args) throws Exception {
 		var files = TranslationLoader.readDirectory(Path.of(args[0]));
 		var index = TranslationLoader.compile(files);
@@ -257,6 +331,7 @@ public final class ItemNameHarness {
 			check(TooltipTranslator.translateItemName(Component.literal("Ancient Mineral Helmet ✪✪")).padded().getString()
 				.equals("Ancient Mineral Helmet ✪✪"), "完整名称、重铸及星级保留英文");
 			check(TooltipTranslator.translateItemName(Component.literal("Close")).padded().getString().equals("关闭"), "菜单按钮继续翻译");
+			checkShardMenuPolicy();
 			for (String type : List.of("catalog_item_name", "loot_item_name", "guide_item_name", "loadout_item_name")) {
 				var entry = TranslationEntry.compile(new TranslationEntry.Definition("dynamic", "fixture",
 					List.of(new TranslationEntry.Segment("Item: %s", "物品: %s")),

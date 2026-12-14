@@ -6,6 +6,7 @@ import java.util.function.Supplier;
 /** Display choice scoped separately from corpus compilation and capture coverage. */
 public final class ItemNamePolicy {
 	private static final ThreadLocal<Boolean> OVERRIDE = new ThreadLocal<>();
+	private static final ThreadLocal<Boolean> IGNORE_MOB_TOGGLE = new ThreadLocal<>();
 
 	private ItemNamePolicy() {}
 
@@ -16,7 +17,9 @@ public final class ItemNamePolicy {
 
 	public static boolean mobNames() {
 		Boolean override = OVERRIDE.get();
-		return override == null ? SkyZHConfig.get().translateMobNames : override;
+		if (override != null) return override;
+		if (Boolean.TRUE.equals(IGNORE_MOB_TOGGLE.get())) return true;
+		return SkyZHConfig.get().translateMobNames;
 	}
 
 	public static boolean maps() { return OVERRIDE.get() != null || SkyZHConfig.get().translateMapNames; }
@@ -48,6 +51,21 @@ public final class ItemNamePolicy {
 		finally {
 			if (previous == null) OVERRIDE.remove();
 			else OVERRIDE.set(previous);
+		}
+	}
+
+	/**
+	 * Translates a shard item name under the item-name policy rather than the mob-name policy:
+	 * shard names in Hunting Box / Oddities -> Shards share spelling with Bestiary mobs, so the
+	 * mob toggle must not override an enabled item-name display.
+	 */
+	public static <T> T asItemName(Supplier<T> operation) {
+		Boolean previous = IGNORE_MOB_TOGGLE.get();
+		IGNORE_MOB_TOGGLE.set(true);
+		try { return operation.get(); }
+		finally {
+			if (previous == null) IGNORE_MOB_TOGGLE.remove();
+			else IGNORE_MOB_TOGGLE.set(previous);
 		}
 	}
 }
