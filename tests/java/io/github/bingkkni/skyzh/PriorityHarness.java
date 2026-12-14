@@ -86,6 +86,7 @@ public final class PriorityHarness {
 			check("超长未知文本不进入匹配", PriorityText.component(Component.literal("x".repeat(8193)).getVisualOrderText()) == null);
 			check("默认档不修改最终文本", PriorityText.resolve(server.getVisualOrderText()) == null);
 		} finally { sources.clear(); packets.clear(); }
+		checkBossBars();
 		checkLunarCompatibility();
 		checkPinnedSidebarLayout();
 		checkForceChatHistory();
@@ -816,6 +817,31 @@ public final class PriorityHarness {
 		} catch (ReflectiveOperationException error) {
 			throw new AssertionError(error);
 		}
+	}
+
+	private static void checkBossBars() throws Exception {
+		var capture = PriorityText.class.getDeclaredMethod("captureBossBars", PriorityText.BossBars.class);
+		var advance = PriorityText.class.getDeclaredMethod("advanceHud");
+		capture.setAccessible(true);
+		advance.setAccessible(true);
+		var title = Component.literal("PASSIVE EVENT 2X POWDER RUNNING FOR 5m");
+		var bar = new net.minecraft.client.gui.components.LerpingBossEvent(java.util.UUID.randomUUID(), title, 1f,
+			net.minecraft.world.BossEvent.BossBarColor.BLUE, net.minecraft.world.BossEvent.BossBarOverlay.PROGRESS,
+			false, false, false);
+		PriorityText.BossBars bars = () -> java.util.List.of(bar);
+		try {
+			check("未观察到的 BossBar 不补译", result(title, true) == null);
+			capture.invoke(null, bars);
+			check("Lunar 活动 BossBar", result(title, true).getString().equals("活动「双倍粉末」进行中,剩余 5m"));
+			check("BossBar 保留原组件", bar.getName() == title);
+			var changed = Component.literal("PASSIVE EVENT 2X POWDER RUNNING FOR 4m");
+			bar.setName(changed);
+			advance.invoke(null);
+			capture.invoke(null, bars);
+			check("BossBar 计时更新", result(title, true) == null && result(changed, true).getString().endsWith("4m"));
+			advance.invoke(null);
+			check("移除 BossBar 后停止补译", result(changed, true) == null);
+		} finally { sources.clear(); }
 	}
 
 	private static Component result(Component input, boolean force) throws Exception {

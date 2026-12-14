@@ -43,6 +43,9 @@ public final class RenderMixinHarness {
 				}
 				if (!wrapped) throw new AssertionError("Missing full entity extraction wrapper");
 			}
+			Class<?> bossOverlay = Class.forName("net.minecraft.client.gui.components.BossHealthOverlay", false, loader);
+			if (!loader.loadClass("io.github.bingkkni.skyzh.hook.PriorityText$BossBars").isAssignableFrom(bossOverlay))
+				throw new AssertionError("Missing server BossBar source for Lunar");
 			Class<?> sign = Class.forName("net.minecraft.world.level.block.entity.SignText", false, loader);
 			if (!loader.loadClass("io.github.bingkkni.skyzh.text.SignDisplayCache$Owner").isAssignableFrom(sign))
 				throw new AssertionError("SignText instance cache mixin was not applied");

@@ -5,6 +5,7 @@ import io.github.bingkkni.skyzh.HypixelServer;
 import io.github.bingkkni.skyzh.HoldOriginal;
 import io.github.bingkkni.skyzh.SkyZHConfig;
 import io.github.bingkkni.skyzh.compat.LunarClient;
+import io.github.bingkkni.skyzh.platform.ClientGui;
 import io.github.bingkkni.skyzh.text.Glyphs;
 import io.github.bingkkni.skyzh.text.StyledText;
 import io.github.bingkkni.skyzh.text.Surface;
@@ -13,6 +14,7 @@ import java.util.BitSet;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.components.LerpingBossEvent;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.util.FormattedCharSequence;
@@ -93,6 +95,15 @@ public final class PriorityText {
 			|| customSidebar && SidebarCompatibility.defaultAdapterInstalled());
 	}
 
+	/** Lunar can cancel vanilla drawing and read the active server bars directly. */
+	public interface BossBars {
+		Iterable<LerpingBossEvent> skyzh$activeBossBars();
+	}
+
+	private static void captureBossBars(BossBars bars) {
+		for (var bar : bars.skyzh$activeBossBars()) put(HUD, bar.getName(), Surface.BOSS_BAR);
+	}
+
 	public static void tick() {
 		Minecraft minecraft = Minecraft.getInstance();
 		boolean verified = HypixelServer.isSkyBlock();
@@ -105,6 +116,8 @@ public final class PriorityText {
 		if (!collecting(verified) || minecraft.level == null) return;
 		advanceHud();
 		captureSidebar(minecraft);
+		if (SkyZHConfig.get().displayPriority != DisplayPriority.DEFAULT && LunarClient.present()
+			&& ClientGui.bossOverlay(minecraft) instanceof BossBars bars) captureBossBars(bars);
 		if (SkyZHConfig.get().displayPriority != DisplayPriority.DEFAULT && minecraft.getConnection() != null) {
 			for (var info : minecraft.getConnection().getListedOnlinePlayers()) {
 				if (info.getTabListDisplayName() != null) put(HUD, info.getTabListDisplayName(), Surface.TABLIST);

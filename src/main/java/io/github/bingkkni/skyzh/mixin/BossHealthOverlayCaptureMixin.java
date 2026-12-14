@@ -30,10 +30,12 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
  * with its observed values listed rather than as six hundred near-identical records.
  */
 @Mixin(BossHealthOverlay.class)
-public abstract class BossHealthOverlayCaptureMixin {
+public abstract class BossHealthOverlayCaptureMixin implements io.github.bingkkni.skyzh.hook.PriorityText.BossBars {
 	@Shadow
 	@Final
 	private Map<UUID, LerpingBossEvent> events;
+
+	@Override public Iterable<LerpingBossEvent> skyzh$activeBossBars() { return this.events.values(); }
 
 	@Inject(method = "update", at = @At("TAIL"), require = 0)
 	private void skyzh$captureBossBar(ClientboundBossEventPacket packet, CallbackInfo info) {

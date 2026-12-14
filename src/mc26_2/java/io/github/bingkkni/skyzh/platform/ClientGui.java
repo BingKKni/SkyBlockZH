@@ -14,7 +14,6 @@ import net.minecraft.network.chat.Component;
  * and nowhere else. Shared code calls these methods and never mentions a version. A class belongs here
  * only when the API it names genuinely differs between targets — everything else, including all the
  * reasoning about <em>why</em> a call is made, stays in {@code src/main} where there is one copy of it.
- * As of 26.1/26.2 that is four methods, and it should not grow without a reason of the same kind.
  *
  * <p>26.2 split {@code Gui} in two: the HUD it used to be became {@code Hud}, reachable as
  * {@code gui.hud}, and what is left owns the screen stack — so {@code setScreen}, which used to be
@@ -60,6 +59,10 @@ public final class ClientGui {
 		}
 
 		gui.hud.getChat().rescaleChat();
+	}
+
+	public static net.minecraft.client.gui.components.BossHealthOverlay bossOverlay(Minecraft minecraft) {
+		return minecraft.gui.hud.getBossOverlay();
 	}
 
 	public static int guiTicks(Minecraft minecraft) { return minecraft.gui.hud.getGuiTicks(); }

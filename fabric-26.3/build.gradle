@@ -16,8 +16,3 @@ ext {
 }
 
 apply from: rootProject.file('gradle/target.gradle')
-
-if (providers.gradleProperty('skyzh.clickDebug').orNull == 'true') {
-	sourceSets.main.resources.srcDir(rootProject.file('src/clickDebug/resources'))
-	tasks.named('shadowJar') { archiveClassifier = 'click-debug' }
-}
