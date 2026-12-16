@@ -11,6 +11,7 @@
 def mcVersion = project.ext.mcVersion
 def mcRange = project.ext.mcRange
 def modMenuVersion = project.ext.modMenuVersion
+def moulConfigVersion = project.findProperty('moulConfigVersion') ?: rootProject.moulconfig_version
 def versionSourceDirs = project.ext.versionSourceDirs
 def artifactTag = project.ext.artifactTag
 
@@ -22,9 +23,7 @@ base {
 	archivesName = rootProject.archives_base_name
 }
 
-// `SkyBlockZH-0.8.4-Fabric-26.1.jar` is the file a player installs. The Minecraft tag is deliberately
-// the target generation rather than the exact patch used for compilation, so a build against 26.1.2
-// still produces the same 26.1 artifact. The update channel lives in metadata, not the filename.
+// Filenames identify the target generation. The update channel lives in metadata.
 def archiveVersion = rootProject.version.toString().replaceFirst(/-beta(?:\.\d+)?$/, '') + "-Fabric-${artifactTag}"
 version = archiveVersion
 group = rootProject.group
@@ -63,6 +62,10 @@ sourceSets {
 	}
 }
 
+// Only targets with verified third-party mixins supply the optional config.
+def platformMixins = sourceSets.main.resources.matching { include 'skyzh.platform.mixins.json' }.singleFile
+def compatMixins = sourceSets.main.resources.matching { include 'skyzh.compat.mixins.json' }.files
+
 configurations {
 	shade { transitive = false }
 	implementation.extendsFrom shade
@@ -88,7 +91,7 @@ dependencies {
 
 	// The settings screen's MoulConfig, built for this target's Minecraft. `shade` puts it on the
 	// ordinary classpaths under its own name; shadowJar relocates it into the installable jar.
-	shade "org.notenoughupdates.moulconfig:modern-${artifactTag}:${rootProject.moulconfig_version}"
+	shade "org.notenoughupdates.moulconfig:modern-${artifactTag}:${moulConfigVersion}"
 	implementation "org.jetbrains.kotlin:kotlin-stdlib:${rootProject.kotlin_stdlib_version}"
 	include("org.jetbrains.kotlin:kotlin-stdlib:${rootProject.kotlin_stdlib_version}") { transitive = false }
 
@@ -150,7 +153,7 @@ processResources {
 	filesMatching('fabric.mod.json') {
 		// `minecraft_range` rather than a literal, so the one file that says which Minecraft this jar
 		// is for says it from the same place the compile classpath was chosen.
-		if (artifactTag == '26.1') {
+		if (compatMixins.empty) {
 			filter { String line -> line.trim() == '"skyzh.compat.mixins.json",' ? null : line }
 		}
 		expand('version': modVersion, 'minecraft_range': mcRange, 'loader_range': rootProject.loader_version) {
@@ -193,9 +196,7 @@ processResources {
 // A source set of its own rather than src/test, because this is not a JUnit suite and should not
 // make the `test` task claim it has tests. It compiles against the mod and runs as a plain main().
 //
-// It lives in every target, not just the newest, and runs there: the engine is shared source compiled
-// against different Minecraft versions, and "the corpus still matches on 26.1" is a claim worth having
-// checked rather than reasoned about.
+// Check the shared engine against each Minecraft version on its own classpath.
 sourceSets {
 	harness {
 		java.srcDirs = [rootProject.file('tests/java')] + versionSourceDirs.collect {
@@ -278,17 +279,15 @@ harnessTask('checkChatCompatibility', 'io.github.bingkkni.skyzh.ChatCompatibilit
 	args rootProject.file('original_text').absolutePath
 }
 
-if (artifactTag != '26.1') {
-	harnessTask('checkChatModIntegration', 'io.github.bingkkni.skyzh.ChatModIntegrationHarness',
-		'Loads real chat Mod mixins with Knot; requires -PchatCompatGameDir pointing to an isolated instance.') {
-		doFirst {
-			if (!project.hasProperty('chatCompatGameDir')) throw new GradleException('Supply -PchatCompatGameDir=<isolated instance>')
-			args rootProject.file(project.property('chatCompatGameDir')).absolutePath,
-				sourceSets.harness.output.classesDirs.singleFile.absolutePath,
-				rootProject.file('original_text').absolutePath
-			if (project.hasProperty('chatCompatProduction')) systemProperty 'fabric.development', 'false'
-			if (project.hasProperty('chatCompatCompositionOnly')) args 'composition-only'
-		}
+harnessTask('checkChatModIntegration', 'io.github.bingkkni.skyzh.ChatModIntegrationHarness',
+	'Loads real chat Mod mixins with Knot; requires -PchatCompatGameDir pointing to an isolated instance.') {
+	doFirst {
+		if (!project.hasProperty('chatCompatGameDir')) throw new GradleException('Supply -PchatCompatGameDir=<isolated instance>')
+		args rootProject.file(project.property('chatCompatGameDir')).absolutePath,
+			sourceSets.harness.output.classesDirs.singleFile.absolutePath,
+			rootProject.file('original_text').absolutePath
+		if (project.hasProperty('chatCompatProduction')) systemProperty 'fabric.development', 'false'
+		if (project.hasProperty('chatCompatCompositionOnly')) args 'composition-only'
 	}
 }
 
@@ -372,8 +371,7 @@ harnessTask('checkMinifiedCorpus', 'io.github.bingkkni.skyzh.MinifiedCorpusCheck
 // no record covers, what a captured line draws as, what one hand-written line draws as. None of that
 // is a question about a Minecraft version, and `./gradlew probe` matching several projects would print the
 // same report repeatedly and read as though they disagreed about something. The checks above are the
-// opposite case and deliberately run on every target: "the corpus still matches on 26.1" is exactly a
-// question about a Minecraft version.
+// opposite case and deliberately run on every target.
 if (project.ext.has('primary') && project.ext.primary) {
 	harnessTask('benchmarkPerformance', 'io.github.bingkkni.skyzh.PerformanceBenchmark',
 		'Measures offline matching and allocation costs; does not measure client FPS.') {
@@ -457,7 +455,8 @@ tasks.register('checkMixinTargets', Exec) {
 		rootProject.file('src/main/resources/skyzh.mixins.json').absolutePath,
 		sourceSets.main.output.classesDirs.singleFile.absolutePath,
 		mixinClasspathFile.get().asFile.absolutePath
-	if (artifactTag != '26.1') args rootProject.file('src/mc26_2/resources/skyzh.compat.mixins.json').absolutePath
+	args platformMixins.absolutePath
+	args compatMixins*.absolutePath
 	workingDir rootProject.projectDir
 
 	// Python decides stdout's encoding from the console codepage, which on a Chinese Windows install

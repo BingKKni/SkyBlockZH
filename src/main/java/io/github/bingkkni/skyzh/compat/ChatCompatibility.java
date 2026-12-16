@@ -88,15 +88,15 @@ public final class ChatCompatibility {
 	}
 
 	private static final class Mods {
-		static final boolean BETTER_CHAT = FabricLoader.getInstance().isModLoaded("better_hypixel_chat");
-		static final boolean RELAYS = FabricLoader.getInstance().isModLoaded("skyhanni")
-			|| FabricLoader.getInstance().isModLoaded("skyblocker")
-			|| FabricLoader.getInstance().isModLoaded("skyblock-api");
-		static final boolean COUNTERS = FabricLoader.getInstance().isModLoaded("compacting")
-			|| FabricLoader.getInstance().isModLoaded("enhanced_chat")
-			|| FabricLoader.getInstance().isModLoaded("stfu");
-		static final boolean CHAT_PATCHES = FabricLoader.getInstance().isModLoaded("chatpatches");
-		static final boolean ALLINONE = FabricLoader.getInstance().isModLoaded("translate_allinone");
+		private static boolean installed(String id) {
+			return io.github.bingkkni.skyzh.platform.ClientPlatform.CHAT_ADAPTERS && FabricLoader.getInstance().isModLoaded(id);
+		}
+
+		static final boolean BETTER_CHAT = installed("better_hypixel_chat");
+		static final boolean RELAYS = installed("skyhanni") || installed("skyblocker") || installed("skyblock-api");
+		static final boolean COUNTERS = installed("compacting") || installed("enhanced_chat") || installed("stfu");
+		static final boolean CHAT_PATCHES = installed("chatpatches");
+		static final boolean ALLINONE = installed("translate_allinone");
 	}
 
 	private static final class BetterChat {

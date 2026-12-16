@@ -25,6 +25,13 @@ public final class CommandHarness {
 		check("翻译重载已提供补全", SkyZHCommand.PLAIN.contains("reload"), true);
 		check("更新检查补全包含两类更新和开关", SkyZHCommand.UPDATE_CHECK_ARGUMENTS, List.of("mod", "translate", "on", "off"));
 		check("仅保留两个正式别名", SkyZHCommand.ALIASES, List.of("skyzh", "skyblockzh"));
+		var tree = new com.mojang.brigadier.tree.RootCommandNode<Object>();
+		new CommandSuggestions<>().register(tree);
+		for (String name : SkyZHCommand.ALIASES) {
+			var alias = tree.getChild(name);
+			check("更新检查补全可执行 " + name, alias.getChild("updatecheck").getChild("translate").getCommand() != null, true);
+			check("代理地址可补全 " + name, alias.getChild("proxy").getChild("url").getChild("https").getChild("address") != null, true);
+		}
 		check("不注册拼写错误的长别名", SkyZHCommand.parse("skyblozkzh"), null);
 		check("不注册截断的拼写错误别名", SkyZHCommand.parse("skyblozk"), null);
 		for (String alias : SkyZHCommand.ALIASES) {

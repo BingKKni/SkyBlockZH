@@ -1,6 +1,7 @@
 package io.github.bingkkni.skyzh.hook;
 
 import io.github.bingkkni.skyzh.compat.LunarClient;
+import io.github.bingkkni.skyzh.platform.ClientPlatform;
 import java.lang.reflect.Method;
 import java.lang.reflect.Modifier;
 import java.util.function.BooleanSupplier;
@@ -17,7 +18,8 @@ public final class SidebarCompatibility {
 	}
 
 	private static final class DefaultAdapter {
-		static final boolean INSTALLED = FabricLoader.getInstance().isModLoaded("customscoreboard")
+		static final boolean INSTALLED = ClientPlatform.SIDEBAR_ADAPTERS
+			&& FabricLoader.getInstance().isModLoaded("customscoreboard")
 			&& FabricLoader.getInstance().getModContainer("minecraft").map(mod -> {
 				String version = mod.getMetadata().getVersion().getFriendlyString();
 				return version.equals("26.2") || version.equals("26.3");
@@ -82,7 +84,7 @@ public final class SidebarCompatibility {
 	}
 
 	private static BooleanSupplier installed(String id, ProbeFactory probe) {
-		if (!FabricLoader.getInstance().isModLoaded(id)) return () -> false;
+		if (!ClientPlatform.SIDEBAR_ADAPTERS || !FabricLoader.getInstance().isModLoaded(id)) return () -> false;
 		try { return probe.create(); }
 		catch (ReflectiveOperationException | RuntimeException | LinkageError failure) { return () -> true; }
 	}

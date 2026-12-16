@@ -322,19 +322,21 @@ public final class UpdateHarness {
 	private static void mods(Path root) throws Exception {
 		JsonObject release = new JsonObject(); release.addProperty("tag_name", "0.9");
 		var assets = new com.google.gson.JsonArray(); release.add("assets", assets);
-		for (String target : new String[] {"26.1", "26.2", "26.3"}) {
+		for (String target : new String[] {"26.2", "26.3", "26.4"}) {
 			JsonObject asset = new JsonObject(); asset.addProperty("name", "SkyBlockZH-0.9-Beta-Fabric-" + target + ".jar");
 			asset.addProperty("size", 1024); asset.addProperty("digest", "sha256:" + "a".repeat(64));
 			asset.addProperty("browser_download_url", "https://skyblock.xbdqaq.com/skyzh-updates/mod/" + "a".repeat(64) + "/SkyBlockZH-0.9-Fabric-" + target + ".jar"); assets.add(asset);
 		}
 		check("自动下载只选对应 Minecraft 附件", ModUpdate.select(release, "26.2").download().uri().toString().endsWith("-Fabric-26.2.jar"));
-		assets.get(1).getAsJsonObject().remove("digest");
+		check("匹配 26.4 附件", ModUpdate.select(release, "26.4").download().uri().toString().endsWith("-Fabric-26.4.jar"));
+		fails("拒绝已停用的目标", () -> ModUpdate.select(release, "26.1"));
+		assets.get(0).getAsJsonObject().remove("digest");
 		fails("缺少可信摘要不自动安装 Mod", () -> ModUpdate.select(release, "26.2"));
 		Path jar = root.resolve("test-mod.jar");
 		modJar(jar, "skyzh", "0.9+mc26.2", ">=26.2 <26.3");
 		ModUpdate.validate(jar, "v0.9", "26.2", "0.19.3");
 		check("正确 Mod 版本和游戏依赖通过", true);
-		fails("拒绝不兼容 Minecraft", () -> ModUpdate.validate(jar, "0.9", "26.1", "0.19.3"));
+		fails("拒绝不兼容 Minecraft", () -> ModUpdate.validate(jar, "0.9", "26.4", "0.19.3"));
 		fails("拒绝错误发布版本", () -> ModUpdate.validate(jar, "1.0", "26.2", "0.19.3"));
 		modJar(jar, "other", "0.9+mc26.2", ">=26.2 <26.3");
 		fails("拒绝非 SkyZH Mod", () -> ModUpdate.validate(jar, "0.9", "26.2", "0.19.3"));
@@ -432,20 +434,19 @@ public final class UpdateHarness {
 					&& Files.readString(jar).equals("old installed mod") && ProcessHandle.of(installerPid).map(ProcessHandle::isAlive).orElse(false));
 				holder.close();
 			}
-			waitUntil(() -> {
-				try { String status = ModUpdate.plan(directory).getProperty("status"); return status.equals("installed") || status.equals("failed"); }
-				catch (Exception e) { return false; }
-			}, 10_000);
+			// Opening the plan while the helper atomically replaces it can block the rename on Windows.
+			// The helper removes its marker only after publishing the final status, including on failure.
+			waitUntil(() -> !Files.exists(directory.resolve("installer.ready")), 10_000);
+			var result = ModUpdate.plan(directory);
 			check(removed ? "等待期间删除目标不复活旧备份" : corruptDownload ? "下载包被改动时保留当前 Mod" : "允许覆盖手动替换的 JAR，保留原文件名 " + scenario,
 				removed ? !Files.exists(jar) : Files.readString(jar).equals(corruptDownload ? "old installed mod" : "new downloaded mod"));
-			check("安装结果正确 " + scenario, ModUpdate.plan(directory).getProperty("status").equals(corruptDownload || removed ? "failed" : "installed"));
-			if (removed) check("缺失目标在备份阶段失败且清理 staging", ModUpdate.plan(directory).getProperty("error", "").contains("NoSuchFileException")
+			check("安装结果正确 " + scenario + " " + result.getProperty("error", ""),
+				(corruptDownload || removed ? "failed" : "installed").equals(result.getProperty("status")));
+			if (removed) check("缺失目标在备份阶段失败且清理 staging", result.getProperty("error", "").contains("NoSuchFileException")
 				&& !Files.exists(jar.resolveSibling(jar.getFileName() + ".skyzh-new")));
 			check("备份对应实际被替换的文件 " + scenario, Files.readString(directory.resolve("previous-mod.jar"))
 				.equals(corruptDownload || removed ? "earlier backup" : manualReplacement ? "user replaced mod" : "old installed mod"));
-			if (held) check("释放后完成安装并清除占用记录", ModUpdate.plan(directory).getProperty("error") == null);
-			// Written before the installer's own cleanup runs, so give that a moment on every outcome.
-			waitUntil(() -> !Files.exists(directory.resolve("installer.ready")), 5_000);
+			if (held) check("释放后完成安装并清除占用记录", result.getProperty("error") == null);
 			check("安装程序结束时清理就绪标记 " + scenario, true);
 		} finally {
 			if (holder != null) holder.close();

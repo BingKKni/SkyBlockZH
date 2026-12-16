@@ -3,7 +3,7 @@ package io.github.bingkkni.skyzh.platform;
 import net.minecraft.client.Minecraft;
 import org.lwjgl.glfw.GLFW;
 
-/** Physical mouse state for 26.1/26.2, including buttons bound while a GUI is open. */
+/** Physical mouse state for 26.2, including buttons bound while a GUI is open. */
 public final class ClientInput {
 	private ClientInput() {
 	}

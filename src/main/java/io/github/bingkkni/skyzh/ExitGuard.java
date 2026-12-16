@@ -15,8 +15,7 @@ import org.slf4j.LoggerFactory;
  * an executor without ever shutting it down supplies exactly that. Minecraft 26.2 onwards waits
  * fifteen seconds after closing and then kills itself with a crash report; until then the "closed"
  * game still holds every mod JAR open, which is what stops the post-exit installer in
- * {@code update/} from replacing this one. 26.1 exits by itself while closing, so the game thread
- * never ends there and this never acts.
+ * {@code update/} from replacing this one.
  *
  * <p>So this is a fallback, not a shortcut. It does nothing until the game thread has ended after a
  * normal stop, gives everything else {@link #GRACE} to finish, and only then exits — with status

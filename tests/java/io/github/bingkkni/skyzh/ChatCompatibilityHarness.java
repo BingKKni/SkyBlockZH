@@ -67,7 +67,7 @@ public final class ChatCompatibilityHarness {
 		// It recognizes a 320px server anchor even when the user's chat is only 120px wide.
 		var font = new net.minecraft.client.gui.Font(null) {
 			@Override public int width(net.minecraft.network.chat.FormattedText text) {
-				return text.getString().codePoints().map(cp -> cp == ' ' ? 4 : 6).sum();
+				return io.github.bingkkni.skyzh.platform.PlatformFixtures.plain(text).codePoints().map(cp -> cp == ' ' ? 4 : 6).sum();
 			}
 			@Override public int width(net.minecraft.util.FormattedCharSequence text) {
 				int[] width = {0};

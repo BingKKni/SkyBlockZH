@@ -1,5 +1,6 @@
 package io.github.bingkkni.skyzh.text;
 
+import io.github.bingkkni.skyzh.platform.ClientPlatform;
 import java.util.Arrays;
 import java.util.IdentityHashMap;
 import java.util.Map;
@@ -33,7 +34,7 @@ public final class StyledText {
 	public static StyledText of(Component component) {
 		Builder builder = new Builder();
 		HoverSnapshots hovers = new HoverSnapshots();
-		component.visit((style, string) -> {
+		ClientPlatform.visit(component, (style, string) -> {
 			Style base = hovers.snapshot(style);
 			Style current = base;
 			int start = 0;
@@ -51,7 +52,7 @@ public final class StyledText {
 			}
 			builder.append(string, start, string.length(), current);
 			return Optional.empty();
-		}, Style.EMPTY);
+		});
 		return builder.build();
 	}
 
@@ -116,10 +117,10 @@ public final class StyledText {
 			// A mod can point hover text back at its own button. Preserve that text, but stop the
 			// recursive hover inside the hover; a cyclic graph cannot be a stable cache key.
 			MutableComponent visible = Component.empty();
-			source.visit((style, text) -> {
+			ClientPlatform.visit(source, (style, text) -> {
 				visible.append(Component.literal(text).setStyle(style.withHoverEvent(null)));
 				return Optional.empty();
-			}, Style.EMPTY);
+			});
 			return visible;
 		}
 		try {

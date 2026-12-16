@@ -126,7 +126,7 @@ class PublicationTests(unittest.TestCase):
 
     def test_release_versioned_jar_is_not_published_as_beta(self):
         with zipfile.ZipFile(self.jars[0], "w") as bundle:
-            bundle.writestr("fabric.mod.json", json.dumps({"id": "skyzh", "version": "0.8+mc26.1"}))
+            bundle.writestr("fabric.mod.json", json.dumps({"id": "skyzh", "version": "0.8+mc26.2"}))
         with self.assertRaises(RuntimeError):
             publisher.prepare(True)
 
@@ -217,21 +217,33 @@ class PublicationTests(unittest.TestCase):
     def test_legacy_beta_reads_original_url_and_stages_new_domain_path(self):
         payload = b"legacy beta"
         digest = hashlib.sha256(payload).hexdigest()
-        name = "SkyBlockZH-0.7-Beta-Fabric-26.1.jar"
+        name = "SkyBlockZH-0.7-Beta-Fabric-26.2.jar"
         url = publisher.beta_url(digest, name).replace(publisher.PAGES, publisher.LEGACY_PAGES)
         file = self.root / "skyzh-updates/update.json"
         file.parent.mkdir()
-        file.write_text(json.dumps({"mod_beta": {"assets": {"26.1": {
+        file.write_text(json.dumps({"mod_beta": {"assets": {"26.2": {
             "download_url": url, "size": len(payload), "sha256": digest}}}}))
         with patch.object(publisher, "fetch", return_value=payload) as transfer:
             self.stage()
         transfer.assert_called_once_with(url, len(payload), digest)
         self.assertEqual((self.root / f"build/pages/skyzh-updates/mod/{digest}/{name}").read_bytes(), payload)
 
+    def test_retired_targets_are_not_staged_again(self):
+        file = self.root / "skyzh-updates/update.json"
+        file.parent.mkdir()
+        retired = {"name": "SkyBlockZH-0.9.2-Fabric-26.1.jar"}
+        file.write_text(json.dumps({"mod_beta": {"assets": {"26.1": {"download_url": publisher.PAGES}}},
+                                    "mod_release": {"assets": [retired]}, "previous_release_assets": [retired]}))
+        with patch.object(publisher, "fetch") as transfer:
+            update = self.stage()
+        transfer.assert_not_called()
+        self.assertEqual(set(update["mod_beta"]["assets"]), {"26.2", "26.3", "26.4"})
+        self.assertEqual(update["previous_release_assets"], [])
+
     def test_previous_formal_release_survives_other_deployments(self):
         payload = b"old release"
         digest = hashlib.sha256(payload).hexdigest()
-        name = "SkyBlockZH-0.7-Fabric-26.1.jar"
+        name = "SkyBlockZH-0.7-Fabric-26.2.jar"
         asset = {"name": name, "size": len(payload), "digest": "sha256:" + digest,
                  "browser_download_url": publisher.beta_url(digest, name)}
         file = self.root / "skyzh-updates/update.json"
@@ -372,20 +384,30 @@ class LegacyCompatibilityTests(unittest.TestCase):
 
 
 class ReleaseMirrorTests(unittest.TestCase):
-    def release(self):
+    def release(self, version="0.9.3", targets=publisher.TARGETS):
         assets, payloads = [], {}
-        for target in publisher.TARGETS:
+        for target in targets:
             stream = io.BytesIO()
             with zipfile.ZipFile(stream, "w") as jar:
-                jar.writestr("fabric.mod.json", json.dumps({"id": "skyzh", "version": f"0.8+mc{target}"}))
+                jar.writestr("fabric.mod.json", json.dumps({"id": "skyzh", "version": f"{version}+mc{target}"}))
                 jar.writestr("skyzh-build.properties", "channel=release\n")
             payload = stream.getvalue()
-            name = f"SkyBlockZH-0.8-Fabric-{target}.jar"
-            url = f"https://github.com/BingKKni/SkyBlockZH/releases/download/0.8/{name}"
+            name = f"SkyBlockZH-{version}-Fabric-{target}.jar"
+            url = f"https://github.com/BingKKni/SkyBlockZH/releases/download/{version}/{name}"
             assets.append({"name": name, "size": len(payload), "digest": "sha256:" + hashlib.sha256(payload).hexdigest(),
                            "browser_download_url": url})
             payloads[url] = payload
-        return {"tag_name": "0.8", "assets": assets}, payloads
+        return {"tag_name": version, "assets": assets}, payloads
+
+    def test_beta_transition_keeps_only_supported_release_assets(self):
+        release, payloads = self.release("0.9.2", ("26.1", "26.2", "26.3"))
+        with patch.dict(publisher.os.environ, {"GITHUB_TOKEN": "test"}), \
+                patch.object(publisher, "request", return_value=release), \
+                patch.object(publisher, "fetch", side_effect=lambda url, *args: payloads[url]):
+            result, files = publisher.release_assets()
+            self.assertFalse(publisher.release_changed(result))
+        self.assertEqual(len(files), 2)
+        self.assertEqual([a["name"] for a in result["assets"]], [a["name"] for a in release["assets"][1:]])
 
     def test_release_change_detection_covers_version_and_replaced_attachments(self):
         release, _ = self.release()
@@ -407,7 +429,7 @@ class ReleaseMirrorTests(unittest.TestCase):
         with patch.dict(publisher.os.environ, {"GITHUB_TOKEN": "test"}), \
                 patch.object(publisher, "request", return_value=release), patch.object(publisher, "fetch", side_effect=transfer):
             result, files = publisher.release_assets()
-        self.assertEqual(result["tag_name"], "0.8")
+        self.assertEqual(result["tag_name"], "0.9.3")
         self.assertEqual(len(files), 3)
         for asset, (path, payload) in zip(result["assets"], files):
             self.assertEqual(asset["browser_download_url"], publisher.PAGES + path)

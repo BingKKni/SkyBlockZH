@@ -3,6 +3,7 @@ package io.github.bingkkni.skyzh.mixin;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import io.github.bingkkni.skyzh.HypixelServer;
+import io.github.bingkkni.skyzh.platform.ClientPlatform;
 import io.github.bingkkni.skyzh.text.Surface;
 import io.github.bingkkni.skyzh.text.Translator;
 import java.util.List;
@@ -24,7 +25,7 @@ import org.spongepowered.asm.mixin.injection.At;
  * different line shape, and the label text is only part of a row.
  *
  * <p>Both hooks sit on the <em>source</em> of the text rather than on the call that draws it, for the
- * same reason {@link HudScoreboardMixin} does. {@code extractRenderState} walks every row once to
+ * same reason {@link HudScoreboardMixin} does. Vanilla walks every row once to
  * find the widest, and that measurement decides how wide each column is and where the list is
  * centred on screen; the same call's result is what ends up being drawn. Translating there means the
  * columns are cut for the Chinese. Translating at the draw call would size them for English and drop
@@ -42,7 +43,7 @@ public abstract class PlayerTabOverlayMixin {
 	 * two in step.
 	 */
 	@WrapOperation(
-		method = "extractRenderState",
+		method = ClientPlatform.TAB_CONTENTS,
 		at = @At(
 			value = "INVOKE",
 			target = "Lnet/minecraft/client/gui/components/PlayerTabOverlay;getNameForDisplay(Lnet/minecraft/client/multiplayer/PlayerInfo;)Lnet/minecraft/network/chat/Component;"
@@ -60,7 +61,7 @@ public abstract class PlayerTabOverlayMixin {
 	 * vanilla re-break and re-centre the Chinese itself.
 	 */
 	@WrapOperation(
-		method = "extractRenderState",
+		method = ClientPlatform.TAB_CONTENTS,
 		at = @At(
 			value = "INVOKE",
 			target = "Lnet/minecraft/client/gui/Font;split(Lnet/minecraft/network/chat/FormattedText;I)Ljava/util/List;"

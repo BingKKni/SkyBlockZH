@@ -23,13 +23,14 @@ PAGES = "https://skyblock.xbdqaq.com/"
 LEGACY_PAGES = "https://bingkkni.github.io/SkyBlockZH/"
 MAX_ZIP = 64 * 1024 * 1024
 RETAIN_PREVIOUS = 2
+TARGETS = ("26.2", "26.3", "26.4")
+RELEASE_JAR = re.compile(r"SkyBlockZH-[0-9A-Za-z.+-]+-Fabric-(" + "|".join(map(re.escape, TARGETS)) + r")\.jar")
 INPUTS = (
     "original_text", "gradle.properties", "build.gradle", "gradle/target.gradle",
     "tools/export_translations.py", "tools/publish_updates.py", ".github/workflows/translations.yml",
     # Test Mod builds: any source or target change publishes a new one.
-    "src", "settings.gradle", "gradle/wrapper", "fabric-26.1", "fabric-26.2", "fabric-26.3",
+    "src", "settings.gradle", "gradle/wrapper", *(f"fabric-{target}" for target in TARGETS),
 )
-TARGETS = ("26.1", "26.2", "26.3")
 BETA_VERSION = re.compile(r"[0-9][0-9A-Za-z.-]*\+mc26\.[0-9]+\.beta\.[0-9]+")
 
 
@@ -138,7 +139,7 @@ def release_assets() -> tuple[dict, list[tuple[str, bytes]]]:
     assets, files, targets = [], [], set()
     for asset in release["assets"]:
         name = asset["name"]
-        match = re.fullmatch(r"SkyBlockZH-[0-9A-Za-z.+-]+-Fabric-(26\.[123])\.jar", name)
+        match = RELEASE_JAR.fullmatch(name)
         if not match:
             continue
         target = match[1]
@@ -164,8 +165,12 @@ def release_assets() -> tuple[dict, list[tuple[str, bytes]]]:
         url = beta_url(digest, name)
         assets.append({"name": name, "size": size, "digest": f"sha256:{digest}", "browser_download_url": url})
         files.append((url[len(PAGES):], payload))
-    if targets != set(TARGETS):
-        raise ValueError("正式 Release 必须包含全部三个 Minecraft 目标的 JAR。")
+    # The last release before the target change is still live while 26.4 is beta-only.
+    required = set(TARGETS)
+    if version.lstrip("vV") == "0.9.2":
+        required.discard("26.4")
+    if missing := required - targets:
+        raise ValueError(f"正式 Release 缺少 Minecraft 目标：{', '.join(sorted(missing))}。")
     return {"tag_name": version, "prerelease": False, "assets": assets}, files
 
 
@@ -188,7 +193,7 @@ def release_changed(previous: dict) -> bool:
     def signature(release):
         return (release.get("tag_name", "0"), sorted(
             (asset["name"], asset["size"], asset.get("digest", "")) for asset in release.get("assets", [])
-            if re.fullmatch(r"SkyBlockZH-[0-9A-Za-z.+-]+-Fabric-26\.[123]\.jar", asset["name"])))
+            if RELEASE_JAR.fullmatch(asset["name"])))
 
     return signature(current) != signature(previous)
 
@@ -233,7 +238,9 @@ def prepare(force: bool) -> bool:
     update["mod_release"] = release
     # Clients may still be downloading the previous test build; keep its files for one more deployment.
     current = {asset["sha256"] for asset in assets.values()}
-    for asset in previous.get("mod_beta", {}).get("assets", {}).values():
+    for target, asset in previous.get("mod_beta", {}).get("assets", {}).items():
+        if target not in TARGETS:
+            continue
         if asset.get("sha256") in current or not str(asset.get("download_url", "")).startswith((PAGES, LEGACY_PAGES)):
             continue
         name = asset["download_url"].rsplit("/", 1)[-1]
@@ -245,6 +252,8 @@ def prepare(force: bool) -> bool:
     current_release = {asset["digest"] for asset in release["assets"]}
     retained_release = []
     for asset in [*previous.get("mod_release", {}).get("assets", []), *previous.get("previous_release_assets", [])]:
+        if not RELEASE_JAR.fullmatch(asset["name"]):
+            continue
         if asset["digest"] in current_release or any(old["name"].rsplit("-Fabric-", 1)[-1] == asset["name"].rsplit("-Fabric-", 1)[-1]
                                                      for old in retained_release):
             continue

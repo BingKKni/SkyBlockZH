@@ -2,7 +2,6 @@ package io.github.bingkkni.skyzh.platform;
 
 import com.mojang.blaze3d.platform.InputConstants;
 import net.minecraft.client.KeyMapping;
-import net.minecraft.client.input.KeyEvent;
 import org.lwjgl.sdl.SDLMouse;
 
 /** Exercises SDL button numbering without loading a native library or opening a window. */
@@ -30,8 +29,8 @@ public final class InputHarness {
 
 		// 26.3 keys are physical SDL scancodes; keycode is no longer a fallback binding type.
 		binding.setKey(InputConstants.getKey("key.keyboard.x"));
-		expect(binding.matches(new KeyEvent(InputConstants.KEY_X, InputConstants.KEYCODE_Y, 0)), true);
-		expect(binding.matches(new KeyEvent(InputConstants.KEY_Y, InputConstants.KEYCODE_X, 0)), false);
+		expect(binding.matches(PlatformFixtures.key(InputConstants.KEY_X, InputConstants.KEYCODE_Y)), true);
+		expect(binding.matches(PlatformFixtures.key(InputConstants.KEY_Y, InputConstants.KEYCODE_X)), false);
 		System.out.println("SDL 鼠标主键/侧键、组合状态、编号边界和物理键绑定通过");
 	}
 

@@ -1,5 +1,6 @@
 package io.github.bingkkni.skyzh;
 
+import io.github.bingkkni.skyzh.platform.ClientPlatform;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.Comparator;
@@ -28,9 +29,10 @@ public final class RenderMixinHarness {
 			check(loader, "net.minecraft.client.renderer.blockentity.AbstractSignRenderer",
 				"io/github/bingkkni/skyzh/text/SignDisplayCache$Owner", "skyzh$displayCache");
 			var renderer = check(loader, "net.minecraft.client.renderer.entity.EntityRenderer",
-				"io/github/bingkkni/skyzh/hook/NameTag$Extraction", "display", "close");
-			// 26.2+ splits out extractNameTags. The base method returns before Lunar's living-entity pass.
-			if (renderer.methods.stream().anyMatch(m -> m.name.equals("extractNameTags"))) {
+				"io/github/bingkkni/skyzh/hook/NameTag", "translate");
+			if (ClientPlatform.LUNAR) {
+				check(loader, "net.minecraft.client.renderer.entity.EntityRenderer",
+					"io/github/bingkkni/skyzh/hook/NameTag$Extraction", "display", "close");
 				boolean wrapped = false;
 				for (var method : renderer.methods) {
 					if (!method.name.equals("createRenderState") || method.desc.startsWith("()")) continue;
@@ -49,13 +51,27 @@ public final class RenderMixinHarness {
 			Class<?> sign = Class.forName("net.minecraft.world.level.block.entity.SignText", false, loader);
 			if (!loader.loadClass("io.github.bingkkni.skyzh.text.SignDisplayCache$Owner").isAssignableFrom(sign))
 				throw new AssertionError("SignText instance cache mixin was not applied");
-			check(loader, "me.owdding.customscoreboard.core.CustomScoreboardRenderer",
-				"io/github/bingkkni/skyzh/hook/ForceSidebar", "withRenderer");
-			check(loader, "at.hannibal2.skyhanni.features.gui.customscoreboard.CustomScoreboard",
-				"io/github/bingkkni/skyzh/hook/ForceSidebar", "withRenderer");
-			check(loader, "com.github.noamm9.features.impl.visual.Scoreboard$hud$1",
-				"io/github/bingkkni/skyzh/hook/ForceSidebar", "withRenderer", "withRendererResult");
-			System.out.println("Render mixin composition passed (vanilla + optional renderer signatures)");
+			check(loader, "net.minecraft.client.gui.components.PlayerTabOverlay",
+				"io/github/bingkkni/skyzh/text/Translator", "translateRow", "translateBlock");
+			check(loader, "net.minecraft.client.multiplayer.ClientPacketListener",
+				"io/github/bingkkni/skyzh/SkyZHCommand", "run");
+			check(loader, "net.minecraft.client.gui.components.ChatComponent", "io/github/bingkkni/skyzh/hook/ForceChat", "lines");
+			if (io.github.bingkkni.skyzh.platform.PlatformFixtures.SLOT_WIDGETS) {
+				check(loader, "net.minecraft.commands.SuggestionBox", "io/github/bingkkni/skyzh/CommandSuggestions", "register");
+				check(loader, "net.minecraft.client.gui.components.Tooltip", "io/github/bingkkni/skyzh/platform/ClientTooltip", "display");
+				check(loader, "net.minecraft.client.gui.GuiGraphicsExtractor", "io/github/bingkkni/skyzh/platform/ClientTooltip", "display");
+			} else {
+				check(loader, "net.minecraft.client.multiplayer.ClientPacketListener", "io/github/bingkkni/skyzh/CommandSuggestions", "register");
+			}
+			if (ClientPlatform.SIDEBAR_ADAPTERS) {
+				check(loader, "me.owdding.customscoreboard.core.CustomScoreboardRenderer",
+					"io/github/bingkkni/skyzh/hook/ForceSidebar", "withRenderer");
+				check(loader, "at.hannibal2.skyhanni.features.gui.customscoreboard.CustomScoreboard",
+					"io/github/bingkkni/skyzh/hook/ForceSidebar", "withRenderer");
+				check(loader, "com.github.noamm9.features.impl.visual.Scoreboard$hud$1",
+					"io/github/bingkkni/skyzh/hook/ForceSidebar", "withRenderer", "withRendererResult");
+			}
+			System.out.println("Render mixin composition passed");
 		} finally {
 			removeTree(game);
 			removeTree(exports);

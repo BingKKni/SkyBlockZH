@@ -19,7 +19,7 @@ public final class ModUpdate {
 
 	public static Asset select(JsonObject release, String target) throws IOException {
 		String version = UpdateFiles.string(release, "tag_name");
-		if (!target.matches("26\\.[123]")) throw new IOException("无法识别当前 Minecraft 构建目标");
+		if (!target.matches("26\\.[234]")) throw new IOException("无法识别当前 Minecraft 构建目标");
 		Asset selected = null;
 		if (!release.has("assets") || !release.get("assets").isJsonArray()) throw new IOException("GitHub 发布缺少附件");
 		for (var value : release.getAsJsonArray("assets")) {

@@ -6,8 +6,6 @@ import io.github.bingkkni.skyzh.hook.ForceChat;
 import java.util.List;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.ActiveTextCollector;
-import net.minecraft.client.gui.Font;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.ChatComponent;
 import net.minecraft.client.multiplayer.chat.GuiMessage;
 import org.spongepowered.asm.mixin.Final;
@@ -33,10 +31,11 @@ public abstract class ForceChatMixin {
 	@Unique private boolean skyzh$usingForceView;
 	@Unique private boolean skyzh$updatingVanilla;
 
-	@WrapMethod(method = "extractRenderState(Lnet/minecraft/client/gui/GuiGraphicsExtractor;Lnet/minecraft/client/gui/Font;IIILnet/minecraft/client/gui/components/ChatComponent$DisplayMode;Z)V", require = 0)
-	private void skyzh$drawSource(GuiGraphicsExtractor graphics, Font font, int tick, int mouseX, int mouseY,
-		ChatComponent.DisplayMode mode, boolean hovered, Operation<Void> original) {
-		skyzh$withSource(() -> original.call(graphics, font, tick, mouseX, mouseY, mode, hovered));
+	// All targets route drawing through this overload, including clients that keep mouse coordinates on the extractor.
+	@WrapMethod(method = "extractRenderState(Lnet/minecraft/client/gui/components/ChatComponent$ChatGraphicsAccess;IILnet/minecraft/client/gui/components/ChatComponent$DisplayMode;)V", require = 0)
+	private void skyzh$drawSource(ChatComponent.ChatGraphicsAccess graphics, int height, int tick,
+		ChatComponent.DisplayMode mode, Operation<Void> original) {
+		skyzh$withSource(() -> original.call(graphics, height, tick, mode));
 	}
 
 	@WrapMethod(method = "captureClickableText", require = 0)

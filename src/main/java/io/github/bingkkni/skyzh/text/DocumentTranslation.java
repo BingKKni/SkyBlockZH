@@ -76,14 +76,14 @@ public final class DocumentTranslation {
 	/** Only the book's own tooltip records; commands, page targets and other hover kinds stay live. */
 	private static Component hoverText(Component source) {
 		MutableComponent result = Component.empty();
-		source.visit((style, text) -> {
+		io.github.bingkkni.skyzh.platform.ClientPlatform.visit(source, (style, text) -> {
 			if (style.getHoverEvent() instanceof net.minecraft.network.chat.HoverEvent.ShowText hover) {
 				Component translated = available(hover.value(), Surface.BOOK);
 				style = style.withHoverEvent(new net.minecraft.network.chat.HoverEvent.ShowText(translated));
 			}
 			result.append(Component.literal(text).setStyle(style));
 			return java.util.Optional.empty();
-		}, net.minecraft.network.chat.Style.EMPTY);
+		});
 		return result;
 	}
 }

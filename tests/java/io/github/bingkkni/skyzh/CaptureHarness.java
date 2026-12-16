@@ -1275,13 +1275,13 @@ public final class CaptureHarness {
 	private static String clickedFile(Component message) {
 		StringBuilder path = new StringBuilder();
 
-		message.visit((style, text) -> {
+		io.github.bingkkni.skyzh.platform.ClientPlatform.visit(message, (style, text) -> {
 			if (path.isEmpty() && style.getClickEvent() instanceof net.minecraft.network.chat.ClickEvent.OpenFile open) {
 				path.append(open.file().getPath());
 			}
 
 			return java.util.Optional.empty();
-		}, net.minecraft.network.chat.Style.EMPTY);
+		});
 
 		return path.toString();
 	}

@@ -516,7 +516,9 @@ public final class PerformanceHarness {
 		Component source = (Component) java.lang.reflect.Proxy.newProxyInstance(Component.class.getClassLoader(),
 			new Class<?>[] {Component.class}, (proxy, method, arguments) -> {
 				Object result = method.invoke(split, arguments);
-				if (method.getName().equals("visit")) TranslationHarness.installIndex(replacement);
+				if (method.getName().equals("visit") || method.getName().equals("visitWithoutResult")) {
+					TranslationHarness.installIndex(replacement);
+				}
 				return result;
 			});
 		try {

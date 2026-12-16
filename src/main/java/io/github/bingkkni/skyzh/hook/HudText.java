@@ -22,13 +22,6 @@ import net.minecraft.network.chat.Component;
  *
  * <p>The HUD fields behind these — {@code overlayMessageString}, {@code title}, {@code subtitle},
  * {@code lastToolHighlight} — are all left alone.
- *
- * <p><b>Why this is not in the mixin.</b> The class that draws the HUD is {@code Gui} up to 26.1.2 and
- * {@code Hud} from 26.2 on, so the {@code @Mixin} that attaches to it has to be written twice, once
- * per target. What it does when it fires does not differ at all, and duplicating <em>that</em> would
- * mean two copies of the centring argument above, drifting apart the first time one of them is
- * corrected. So the per-version files under {@code mixin/} hold the annotations and one delegating
- * line each, and everything worth reading is here.
  */
 public final class HudText {
 	private HudText() {

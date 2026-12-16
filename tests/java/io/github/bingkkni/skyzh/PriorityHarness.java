@@ -636,7 +636,7 @@ public final class PriorityHarness {
 
 		// 4. TooltipTranslator cache must distinguish custom ComponentContents (e.g. SkyBlocker GridComponent) even when plain text is empty.
 		var font = new net.minecraft.client.gui.Font(null) {
-			@Override public int width(net.minecraft.network.chat.FormattedText text) { return text.getString().length() * 6; }
+			@Override public int width(net.minecraft.network.chat.FormattedText text) { return io.github.bingkkni.skyzh.platform.PlatformFixtures.plain(text).length() * 6; }
 			@Override public int width(FormattedCharSequence text) {
 				int[] w = {0};
 				text.accept((i, s, cp) -> { w[0] += 6; return true; });

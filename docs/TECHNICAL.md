@@ -7,7 +7,7 @@
 
 [中文技术文档](TECHNICAL_zh-CN.md) · [English](TECHNICAL.md)
 
-A Chinese translation layer for Hypixel SkyBlock. Minecraft 26.1.x, 26.2 and 26.3 / Fabric, client only —
+A Chinese translation layer for Hypixel SkyBlock. Minecraft 26.2, 26.3 and 26.4 / Fabric, client only —
 one jar per Minecraft, from one source tree. See [Building](#building).
 
 SkyBlock has no official Chinese, so Chinese-speaking players either work through the English or
@@ -226,7 +226,7 @@ explicit references across surfaces, refreshing existing chat and tooltips when 
   completion or exceptions; High restores the custom panel. Wrappers preserve third-party settings, data,
   arguments and return values.
 
-Lunar 26.1 - 26.3 name tags use a vanilla extraction scope: on verified SkyBlock only, temporarily replace
+Lunar 26.2 - 26.3 name tags use a vanilla extraction scope: on verified SkyBlock only, temporarily replace
 its display-state name field while Lunar builds its RETURN-stage cache, restoring the original on completion
 or exception. Entity names and Lunar classes are untouched. Other clients skip this path after a single
 read-only font-bridge probe. Lunar's custom sidebar uses `high` or `force` to translate complete known server
@@ -429,7 +429,7 @@ that instance exits. When the previous installation never completed (it failed, 
 installer too and require another launch.
 `ExitGuard` is the exit fallback: five seconds after a normally stopped game's main thread has ended, a JVM still held by non-daemon threads other mods left behind
 is ended with status 0 (shutdown hooks still run) after logging those threads, instead of Minecraft 26.2 onwards killing itself with a crash report at fifteen seconds.
-It does nothing when the process exits by itself or the game ended abnormally; 26.1 exits by itself while closing, so it never acts there. `checkUpdates` covers loopback transfers, real child-JVM installation,
+It does nothing when the process exits by itself or the game ended abnormally. `checkUpdates` covers loopback transfers, real child-JVM installation,
 waiting on a held JAR (Windows only) and the exit fallback;
 `checkUpdatePublisher` covers publication order without GitHub writes. Full client/launcher behavior still needs in-game verification.
 
@@ -772,39 +772,29 @@ or run time.
 ```
 
 Requires JDK 25. Minecraft 26.x ships unobfuscated, so there is no mapping layer, mods are ordinary
-dependencies, and Loom has no `remapJar` step. `shadowJar` produces the installable file: it bundles and relocates each target's MoulConfig 4.8.0, merges its access widener and service declarations, and nests Kotlin's standard library. Players need no extra dependency mod. `jar` only produces an unrelocated development artifact under `build/devlibs/`, not a distributable.
+dependencies, and Loom has no `remapJar` step. `shadowJar` produces the installable file: it bundles and relocates each target's MoulConfig (4.8.0 on 26.2 and 26.3, 4.8.1-beta.1 on 26.4), merges its access widener and service declarations, and nests Kotlin's standard library. Players need no extra dependency mod. `jar` only produces an unrelocated development artifact under `build/devlibs/`, not a distributable.
 
 ### Three Minecraft versions, one source tree
 
 | | jar | Minecraft it declares | Mod Menu compiled against |
 |---|---|---|---|
-| `fabric-26.1/` | `SkyBlockZH-<version>-Fabric-26.1.jar` | `>=26.1 <26.2` | 18.0.0 |
 | `fabric-26.2/` | `SkyBlockZH-<version>-Fabric-26.2.jar` | `>=26.2 <26.3` | 20.0.1 |
 | `fabric-26.3/` | `SkyBlockZH-<version>-Fabric-26.3.jar` | `>=26.3 <26.4` | 21.0.0 |
+| `fabric-26.4/` | `SkyBlockZH-<version>-Fabric-26.4.jar` | `>=26.4 <26.5` | 22.0.0-rc.1 |
 
 Every target compiles `src/main/` and selects platform sources through `versionSourceDirs`.
-26.1 uses `src/mc26_1/`; 26.2 and 26.3 share the GUI and Mixin code in `src/mc26_2/`.
-26.1/26.2 read mouse state through `src/glfw/`, while 26.3 uses the SDL adapter in `src/mc26_3/`.
+26.2 reads mouse state through `src/glfw/`. 26.3 and 26.4 use the SDL adapter in `src/mc26_3/`.
 `ClientInput` isolates native input; the toggle policy stays shared. SDL uses one-based mouse button
 IDs and a bit mask, and physical keyboard scancodes; version-specific harnesses check these differences.
 `gradle/target.gradle` defines packaging and verification for every target. Corpus tools such as
 `probe` and `auditLog` are registered only on the newest target.
 
-The three GUI differences are:
-
-| What moved | 26.1.x | 26.2 / 26.3 |
-|---|---|---|
-| The class that draws the HUD | `Gui` | `Hud`, split out of `Gui` |
-| `SubmitNodeCollector#submitNameTag` | takes a trailing `double` | does not |
-| Who owns the chat box and the screen stack | `Gui#getChat`, `Minecraft#setScreen` | `Gui.hud#getChat`, `Gui#setScreen` |
-
-The last row is `platform/ClientGui`, one copy per target with the same signature. The first two are
-`mixin/HudMixin`, `mixin/HudScoreboardMixin` and `mixin/EntityRendererMixin` — the annotations only;
-what they do when they fire is shared code in `hook/`, written once.
-
-One jar covers all of 26.1, 26.1.1 and 26.1.2: every class this mod touches is byte-identical across
-the three. All ranges are closed at the top so Fabric only loads each jar on its supported Minecraft
-versions. `require = 0` allows missing injection points; it does not establish cross-version compatibility.
+26.2 and 26.3 share the GUI adapters and optional renderer hooks in `src/mc26_2/`.
+The 26.3 tooltip signature lives in `src/tooltip26_3/`. On 26.4, `src/mc26_4/` handles slot tooltips in
+`Tooltip.createForItem` and direct draws in `GuiGraphicsExtractor.createTooltipComponents`.
+Tab text is translated before measurement in `extractContents`. Command suggestions use `SuggestionBox.fromPacket`.
+26.4 initially targets vanilla Fabric. Enable Lunar, chat and sidebar adapters independently in `ClientPlatform`
+and register their hooks in that target's `skyzh.platform.mixins.json` after validation.
 
 ### Checking that the injectors still apply
 
@@ -812,8 +802,8 @@ versions. `require = 0` allows missing injection points; it does not establish c
 ./gradlew checkMixinTargets     # part of `check`, run for every target
 ```
 
-`./gradlew checkRenderMixins` additionally exercises real Knot/MixinExtras weaving against vanilla and
-signature-only fixtures of the three optional sidebar renderers; it is not a full Mod-pack visual test.
+`./gradlew checkRenderMixins` exercises real Knot/MixinExtras weaving against vanilla.
+26.2 and 26.3 also check signature-only fixtures of the three optional sidebar renderers.
 
 This is the check `require = 0` makes necessary. It reads the annotations back out of the *compiled*
 mixins — the real `@Mixin` value, the real `method` list, the real `At.target` — and resolves every one
@@ -822,12 +812,7 @@ which are not `require = 0` and crash at apply time rather than failing quietly.
 mod's source agrees with itself and proves nothing at all about whether the injection points still
 exist. See `tests/check_mixin_targets.py`.
 
-To check the shipped classes against a Minecraft the build is not currently pointed at — which is how
-`>=26.1 <26.2` was established rather than assumed:
-
-```bash
-./gradlew :fabric-26.1:build -Pmc26_1_version=26.1.2   # compile the 26.1 tree against a later patch
-```
+Run `./gradlew :fabric-26.4:checkMixinTargets` to check the newest target alone.
 
 ## Author
 

@@ -13,6 +13,6 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public abstract class KeyboardHandlerMixin {
 	@Inject(method = "keyPress", at = @At("HEAD"), require = 0)
 	private void skyzh$observeKey(long window, int action, KeyEvent event, CallbackInfo info) {
-		HoldOriginal.keyEvent(window, action, event);
+		if (!io.github.bingkkni.skyzh.platform.ClientPlatform.repeat(event)) HoldOriginal.keyEvent(window, action, event);
 	}
 }

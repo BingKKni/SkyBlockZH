@@ -39,7 +39,7 @@ import io.github.notenoughupdates.moulconfig.gui.editors.GuiOptionEditorButton;
 import io.github.notenoughupdates.moulconfig.gui.editors.GuiOptionEditorDropdown;
 import io.github.notenoughupdates.moulconfig.gui.editors.GuiOptionEditorInfoText;
 import io.github.notenoughupdates.moulconfig.platform.MoulConfigPlatform;
-import io.github.notenoughupdates.moulconfig.platform.MoulConfigScreenComponent;
+import io.github.bingkkni.skyzh.platform.ConfigScreenBase;
 import io.github.notenoughupdates.moulconfig.processor.ProcessedCategory;
 import io.github.notenoughupdates.moulconfig.processor.ProcessedOption;
 import java.lang.reflect.Type;
@@ -363,7 +363,7 @@ public final class SkyZHConfigScreen {
 	}
 
 	/** MoulConfig's own close leaves no screen at all; this one returns to whatever opened it, saving on the way. */
-	private static final class SettingsScreen extends MoulConfigScreenComponent {
+	private static final class SettingsScreen extends ConfigScreenBase {
 		private final SkyZHConfig config = SkyZHConfig.get();
 		private final boolean captureInitiallyEnabled = this.config.captureUntranslated;
 		private final boolean legacyFontInitially = this.config.legacyFont;
@@ -406,8 +406,7 @@ public final class SkyZHConfigScreen {
 		}
 
 		@Override
-		public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
-			super.extractRenderState(graphics, mouseX, mouseY, partialTick);
+		protected void extractPreedit(GuiGraphicsExtractor graphics) {
 			if (this.preeditOverlay != null) {
 				// Keep composition anchored while the pointer moves. Vanilla also positions the OS candidate window.
 				this.preeditOverlay.updateInputPosition(this.preeditX, this.preeditY);

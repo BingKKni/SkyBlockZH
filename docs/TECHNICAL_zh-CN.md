@@ -6,7 +6,7 @@
 
 [中文](TECHNICAL_zh-CN.md) · [English technical documentation](TECHNICAL.md)
 
-Hypixel SkyBlock 中文翻译 Mod。Minecraft 26.1.x、26.2 与 26.3 / Fabric，仅客户端——一套源码，
+Hypixel SkyBlock 中文翻译 Mod。Minecraft 26.2、26.3 与 26.4 / Fabric，仅客户端——一套源码，
 每个 Minecraft 一个 jar，见[构建](#构建)。
 
 SkyBlock 没有官方中文，中文玩家要么花时间啃英文，要么截图分享给朋友时对方看一眼就划走。这个 Mod
@@ -179,7 +179,7 @@ Compacting、Enhanced Chat、Stfu 的灰色重复计数（含组合尾标）仅�
   Widget 点击仍用低频调用栈检查。未安装或关闭的面板不扫描。
   帧结束或异常均解除拦截，切回高档恢复对方面板；包装不改第三方设置、数据、参数或返回值。
 
-Lunar 26.1 - 26.3 的头顶文字在原版提取阶段适配：仅在已验证的空岛环境中，短暂替换显示状态的名牌字段，
+Lunar 26.2 - 26.3 的头顶文字在原版提取阶段适配：仅在已验证的空岛环境中，短暂替换显示状态的名牌字段，
 供 Lunar 的返回阶段建立显示缓存，结束或异常时恢复原文；不修改实体名称，不注入 Lunar 类。
 其他客户端在一次只读字体桥接检测后跳过此路径。Lunar 的自绘计分板使用 `high` 或 `force` 补译已确认的服务器完整行，
 两档都保留它的颜色、布局和隐藏规则，不额外绘制原版面板。其 HUD 缓存可能绕过原版提交入口，
@@ -320,7 +320,7 @@ Mod 读取打包时删除译者说明字段后的 JSON，运行时字段保持�
 测试版渠道：同一个 Actions 在打包输入（含 `src/`、各 `fabric-26.x/`）变化时以 `-Pskyzh.channel=beta` 构建三个目标的 JAR，版本为 `<版本>+mc26.x.beta.<提交数>`，放到 Pages 的 `skyzh-updates/mod/<SHA-256>/`，并在 `update.json` 的 `mod_beta.assets` 中按目标记录版本、大小与摘要；部署时保留上一组测试版文件。所有 JAR 内的 `skyzh-build.properties` 记录渠道与提交数：测试版按提交数比较（同基础版本下提交数更大才更新），切回正式版渠道时，同版本的正式版会替换测试版。
 Mod 通道从站点 `release.json` 选择当前 Minecraft 目标的正式 JAR，要求镜像时验证的 SHA-256，并检查 `fabric.mod.json` 的 Mod ID、版本及 Minecraft、Fabric Loader、Java 依赖。校验通过后保存在 `skyzh-updates/mod-update.jar`。独立的 JDK 安装程序从内嵌 `skyzh-updater.jar` 启动，确认准备完成才提示用户；等待游戏 PID 及启动时间对应的进程退出后，再校验下载文件、备份当前 JAR 并替换原文件名，避免 `mods/` 同时存在两个版本。手动替换视为手动更新，旧安装记录不阻止后续自动更新；等待退出期间手动放入的 JAR 也允许覆盖，替换前备份实际文件。下载文件仍须通过摘要校验；替换失败记录到 `mod-install.properties` 与 `installer.log`，后续允许继续尝试。开发环境、嵌套 Mod 及当前实例 `mods/` 之外的安装不自动替换。Windows 不允许替换仍被游戏加载的 JAR：前一个实例尚未退出完就启动下一个时，安装程序把状态记为 `blocked` 并每 0.5 秒重试、等待文件释放（最长 12 小时；其他系统与只读或无写权限的 JAR 不属于此类等待），在占用它的实例退出后完成安装。上次安装未完成（失败，或安装程序在等待中被结束）时，重新安排同一版本的那条提示会说明上次未成功。启动器结束整个进程树时安装程序随之终止，需再次启动后重试。
 
-`ExitGuard` 是退出兜底：游戏正常停止且主线程结束 5 秒后，Java 进程若仍被其他 Mod 遗留的非守护线程拖住，就在日志列出这些线程并以状态 0 结束进程（照常执行关闭钩子），避免 Minecraft 26.2 起在 15 秒后以崩溃报告自杀，也让 JAR 及时释放。进程能自行退出或游戏非正常结束时不介入；26.1 关闭时自行退出，兜底不会触发。
+`ExitGuard` 是退出兜底：游戏正常停止且主线程结束 5 秒后，Java 进程若仍被其他 Mod 遗留的非守护线程拖住，就在日志列出这些线程并以状态 0 结束进程（照常执行关闭钩子），避免 Minecraft 26.2 起在 15 秒后以崩溃报告自杀，也让 JAR 及时释放。进程能自行退出或游戏非正常结束时不介入。
 
 `checkUpdates` 使用本地 HTTP 服务验证中断续传、取消、超时、校验失败、冷却持久化、安装优先级、按钮文字／样式／本地动作、立即重试与卸载重载，以及真实子 JVM 退出后的 JAR 替换、JAR 被占用时的等待（仅 Windows）与退出兜底；`checkUpdatePublisher` 验证 Pages 文件暂存、前两版保留、下载校验与清单发布顺序，不写 GitHub。完整客户端与启动器组合仍需实机验证。
 
@@ -392,8 +392,8 @@ HEAD，提交采集时复用 `TextCapture.ready()` 的开关与服务器门控�
 尚未打开的服务器书本。候选按原始快照去重，超限逐出最旧候选，单份超过字符上限不暂存；换连接、换世界、
 断线及清空采集时丢弃，不读取本地编辑内容补齐。告示牌仍只处理采集门控已经通过时收到的包。
 告示牌从区块初始方块实体 NBT 与方块实体更新包直接用该版本的 SignText codec 解码，限定普通/悬挂告示牌，
-不读取世界里的最终 SignBlockEntity 或渲染缓存。26.1、26.2、26.3 的 codec、实体类型常量及区块遍历差异
-由 `platform/ServerSignData` 适配；26.2 单独选择 `src/sign26_2/`，26.3 仍复用其 GUI 源码。
+不读取世界里的最终 SignBlockEntity 或渲染缓存。`platform/ServerSignData` 适配 codec 和区块遍历的差异。
+26.2 使用 `src/sign26_2/`，26.3 与 26.4 共用 `src/mc26_3/`。
 
 输出分别在 `Book/Books.json` 和 `Sign/Signs.json`。书页按整页保存换行、颜色、原始空格，
 `_capture.book_contexts` 保存标题、作者、包槽位、总页数、从 1 开始的目标页码与完整目标页；空页保留在原始
@@ -613,37 +613,25 @@ Hologram 的明确职务语料可翻译绿色 NPC 名牌，不按颜色一刀切
 ```
 
 需要 JDK 25。Minecraft 26.x 不再混淆，因此没有映射层，Mod 之间是普通依赖关系，
-Loom 也不再有 `remapJar` 这一步。可安装文件由 `shadowJar` 生成：按目标内置并重定位 MoulConfig 4.8.0，合并其 access widener 与服务声明，另嵌套 Kotlin 标准库，无需玩家额外安装依赖。`jar` 只生成 `build/devlibs/` 下未重定位的开发文件，不可用于分发。
+Loom 也不再有 `remapJar` 这一步。可安装文件由 `shadowJar` 生成：按目标内置并重定位 MoulConfig（26.2 和 26.3 用 4.8.0，26.4 用 4.8.1-beta.1），合并其 access widener 与服务声明，另嵌套 Kotlin 标准库，无需玩家额外安装依赖。`jar` 只生成 `build/devlibs/` 下未重定位的开发文件，不可用于分发。
 
 ### 三个 Minecraft 版本，一套源码
 
 | | jar | 声明的 Minecraft | 编译时用的 Mod Menu |
 |---|---|---|---|
-| `fabric-26.1/` | `SkyBlockZH-<版本>-Fabric-26.1.jar` | `>=26.1 <26.2` | 18.0.0 |
 | `fabric-26.2/` | `SkyBlockZH-<版本>-Fabric-26.2.jar` | `>=26.2 <26.3` | 20.0.1 |
 | `fabric-26.3/` | `SkyBlockZH-<版本>-Fabric-26.3.jar` | `>=26.3 <26.4` | 21.0.0 |
+| `fabric-26.4/` | `SkyBlockZH-<版本>-Fabric-26.4.jar` | `>=26.4 <26.5` | 22.0.0-rc.1 |
 
-所有目标都编译 `src/main/`，并通过 `versionSourceDirs` 选择平台源码。26.1 使用 `src/mc26_1/`，
-26.2 和 26.3 共用 `src/mc26_2/` 的 GUI 与 Mixin；26.1/26.2 使用 `src/glfw/` 读取鼠标状态，
-26.3 使用 `src/mc26_3/` 的 SDL 适配。`ClientInput` 隔离底层输入接口，热键开关逻辑仍共用。
+所有目标都编译 `src/main/`，通过 `versionSourceDirs` 选择平台源码。26.2 使用 `src/glfw/` 读取鼠标状态，
+26.3 与 26.4 共用 `src/mc26_3/` 的 SDL 适配。`ClientInput` 隔离底层输入接口，热键开关逻辑仍共用。
 SDL 鼠标编号从 1 开始且使用位掩码，键盘使用物理扫描码；版本专用自检会验证这些差异。
 所有目标的打包与检查都由 `gradle/target.gradle` 定义；`probe`、`auditLog` 等语料工具仅在最新目标注册。
 
-GUI 的三处版本差异如下：
-
-| 动了什么 | 26.1.x | 26.2 / 26.3 |
-|---|---|---|
-| 画 HUD 的类 | `Gui` | 从 `Gui` 里拆出来的 `Hud` |
-| `SubmitNodeCollector#submitNameTag` | 末尾多一个 `double` | 没有 |
-| 谁持有聊天框和屏幕栈 | `Gui#getChat`、`Minecraft#setScreen` | `Gui.hud#getChat`、`Gui#setScreen` |
-
-最后一行是 `platform/ClientGui`，每个目标一份，方法签名相同。前两行是 `mixin/HudMixin`、
-`mixin/HudScoreboardMixin` 和 `mixin/EntityRendererMixin`——**只有注解**；
-它们被触发之后做什么，是 `hook/` 里的共享代码，只写一遍。
-
-一个 jar 覆盖 26.1、26.1.1、26.1.2 全部三个版本：这个 Mod 碰到的每一个类，
-在三个版本里的字节码完全一致。所有版本范围都设有上界，让 Fabric 只在受支持的 Minecraft 版本上加载对应 jar。
-`require = 0` 允许注入点缺失，并不代表跨版本兼容。
+26.2 和 26.3 共用 `src/mc26_2/` 的界面适配与可选渲染钩子，26.3 的物品提示签名单独放在 `src/tooltip26_3/`。
+26.4 使用 `src/mc26_4/`，格子物品在 `Tooltip.createForItem` 翻译，直接绘制在 `GuiGraphicsExtractor.createTooltipComponents` 翻译。
+Tab 行与页眉页脚在 `extractContents` 测量前翻译。命令补全挂在 `SuggestionBox.fromPacket`。
+26.4 默认仅启用原版路径。后续可按功能启用 `ClientPlatform` 的 Lunar、聊天或计分板开关，并在该目标的 `skyzh.platform.mixins.json` 注册相应钩子。
 
 ### 怎么确认注入点还在
 
@@ -651,7 +639,7 @@ GUI 的三处版本差异如下：
 ./gradlew checkMixinTargets     # 是 `check` 的一部分，所有目标都会跑
 ```
 
-`./gradlew checkRenderMixins` 另用真实 Knot/MixinExtras 验证原版及三个可选计分板签名样例的注入组合；不替代完整 Mod 组合的实机检查。
+`./gradlew checkRenderMixins` 另用真实 Knot/MixinExtras 验证原版注入，26.2 与 26.3 还验证三个可选计分板签名样例。
 
 这是 `require = 0` 让人不得不做的检查。它把**编译产物**里的注解读回来——真正的 `@Mixin` 值、
 真正的 `method` 列表、真正的 `At.target`——然后逐个去那个目标编译时用的 Minecraft 里查，
@@ -659,12 +647,7 @@ GUI 的三处版本差异如下：
 能编译只能证明这个 Mod 的源码自己跟自己一致，完全不能证明注入点还在。
 见 `tests/check_mixin_targets.py`。
 
-想拿现有产物去对一个当前没在编译的 Minecraft——`>=26.1 <26.2` 这个范围就是这么定下来的，
-不是猜的：
-
-```bash
-./gradlew :fabric-26.1:build -Pmc26_1_version=26.1.2   # 用后面的补丁版本重新编译 26.1 这棵树
-```
+仅核对最新目标可执行 `./gradlew :fabric-26.4:checkMixinTargets`。
 
 ## 作者
 

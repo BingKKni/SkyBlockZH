@@ -8,11 +8,8 @@ ext {
 	mcVersion = rootProject.mc26_3_version
 	mcRange = rootProject.mc26_3_range
 	modMenuVersion = rootProject.modmenu_26_3_version
-	versionSourceDirs = ['mc26_2', 'mc26_3']
+	versionSourceDirs = ['mc26_2', 'mc26_3', 'tooltip26_3']
 	artifactTag = '26.3'
-
-	// Corpus tools run once, on the newest target; verification runs on every target.
-	primary = true
 }
 
 apply from: rootProject.file('gradle/target.gradle')

@@ -41,15 +41,9 @@ import net.minecraft.network.chat.Component;
  *
  * <p>Unchanged text reuses bounded display results keyed by complete styles. Each cache miss shares
  * one flattened snapshot across timer, mob, eligibility and translation checks.
- *
- * <p><b>Why this is not in the mixin.</b> The target descriptor changed in 26.2:
- * {@code submitNameTag} lost a {@code double} parameter. A {@code @ModifyArg} has to match that
- * descriptor exactly, and a {@code require = 0} hook answers a stale descriptor by silently not
- * applying. The descriptor is therefore written once per target; the decision about what text to
- * translate is written here.
  */
 public final class NameTag {
-	/** Entity metadata indices fixed by the vanilla protocol for both supported versions. */
+	/** Entity metadata indices fixed by the vanilla protocol for all supported versions. */
 	private static final int SHARED_FLAGS = 0;
 	private static final int CUSTOM_NAME = 2;
 	private static final int CUSTOM_NAME_VISIBLE = 3;

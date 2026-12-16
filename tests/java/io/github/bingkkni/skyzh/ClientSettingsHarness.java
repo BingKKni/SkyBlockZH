@@ -28,7 +28,7 @@ import java.util.Map;
 import java.util.Set;
 import java.util.TreeMap;
 import net.minecraft.client.KeyMapping;
-import net.minecraft.client.input.KeyEvent;
+import io.github.bingkkni.skyzh.platform.PlatformFixtures;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.packs.PackResources;
@@ -391,9 +391,9 @@ public final class ClientSettingsHarness {
 		check("更高发布版本会提示", UpdateChecker.isNewer("0.5.1", "0.5"), true);
 		check("等价的补零版本不重复提示", UpdateChecker.isNewer("0.5.0", "0.5"), false);
 		check("发布版本高于同号预发布", UpdateChecker.isNewer("0.5", "0.5-beta.1"), true);
-		check("带 v 前缀的发布标签可识别", UpdateChecker.isNewer("v0.6", "0.5+mc26.1"), true);
+		check("带 v 前缀的发布标签可识别", UpdateChecker.isNewer("v0.6", "0.5+mc26.4"), true);
 		check("无效发布标签不提示", UpdateChecker.isNewer("latest", "0.5"), false);
-		for (String target : List.of("26.1", "26.2", "26.3")) {
+		for (String target : List.of("26.2", "26.3", "26.4")) {
 			check("0.5 可发现正式 0.6 - " + target, UpdateChecker.isNewer("0.6", "0.5+mc" + target), true);
 			check("0.6 不提示同版本 - " + target, UpdateChecker.isNewer("v0.6", "0.6+mc" + target), false);
 			check("0.6 不提示旧发布 - " + target, UpdateChecker.isNewer("0.5", "0.6+mc" + target), false);
@@ -422,8 +422,8 @@ public final class ClientSettingsHarness {
 		binding.setKey(InputConstants.getKey("key.keyboard.r"));
 		KeyMapping.resetMapping();
 		check("原版改键后保存新键", binding.saveString(), "key.keyboard.r");
-		check("改键后 X 不再匹配", binding.matches(new KeyEvent(InputConstants.KEY_X, 0, 0)), false);
-		check("改键后 R 匹配", binding.matches(new KeyEvent(InputConstants.KEY_R, 0, 0)), true);
+		check("改键后 X 不再匹配", binding.matches(PlatformFixtures.key(InputConstants.KEY_X, 0)), false);
+		check("改键后 R 匹配", binding.matches(PlatformFixtures.key(InputConstants.KEY_R, 0)), true);
 		check("原版 options 字符串可读回", InputConstants.getKey(binding.saveString()).getValue(), InputConstants.KEY_R);
 
 		binding.setKey(InputConstants.getKey("key.mouse.4"));
@@ -435,7 +435,7 @@ public final class ClientSettingsHarness {
 		KeyMapping.resetMapping();
 		check("原版 NONE 是未绑定", binding.isUnbound(), true);
 		check("解绑后不提示 X", HoldOriginal.keyName(), null);
-		check("NONE 不会退回 X", binding.matches(new KeyEvent(InputConstants.KEY_X, 0, 0)), false);
+		check("NONE 不会退回 X", binding.matches(PlatformFixtures.key(InputConstants.KEY_X, 0)), false);
 		check("NONE 可持久化", InputConstants.getKey(binding.saveString()), InputConstants.UNKNOWN);
 
 		binding.setKey(binding.getDefaultKey());

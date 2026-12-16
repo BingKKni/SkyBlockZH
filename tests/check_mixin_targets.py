@@ -380,21 +380,37 @@ def main(argv):
         tooltip_member = {
             "GuiGraphicsExtractorMixin": "skyzh$translateTooltip",
             "PriorityTooltipMixin": "skyzh$lateTooltip",
+            "ItemTooltipMixin": "skyzh$translateSlotTooltip",
         }.get(simple)
         if tooltip_member:
             graphics = "net/minecraft/client/gui/GuiGraphicsExtractor"
-            callers = [
-                ("net/minecraft/client/gui/screens/inventory/AbstractContainerScreen", "extractTooltip", None),
-                (graphics, "setTooltipForNextFrame",
-                 "(Lnet/minecraft/client/gui/Font;Lnet/minecraft/world/item/ItemStack;II)V"),
-            ]
+            tooltip = "net/minecraft/client/gui/components/Tooltip"
+            item = "Lnet/minecraft/world/item/ItemStack;"
             methods = [method for injector in injectors if injector["member"] == tooltip_member
                        for method in injector["methods"]]
+            # Follow the actual item path. In 26.4 SlotWidget builds a Tooltip separately from
+            # the two direct GuiGraphicsExtractor overloads, before converting lines to glyphs.
+            entry = graphics
+            callers = [(graphics, "setTooltipForNextFrame", f"(Lnet/minecraft/client/gui/Font;{item}II)V")]
+            if simple == "ItemTooltipMixin":
+                entry = tooltip
+                short = f"(Ljava/util/List;{item})L{tooltip};"
+                callers = [(tooltip, "createForItem", short)]
+                provider = target_class("net/minecraft/client/gui/components/inventory/SlotWidget$TooltipProvider$WithDefaultFilledSlot")
+                checked += 1
+                if not provider or not any(f"{tooltip}.createForItem:{short}" in body
+                                           for body in provider.bodies("forFilledSlot", None)):
+                    problems.append("SlotWidget 未调用物品 Tooltip 创建入口")
+            elif "ItemTooltipMixin" in names:
+                callers.append((graphics, "setTooltipForNextFrame", f"(Lnet/minecraft/client/gui/Font;{item}"
+                                "Lnet/minecraft/client/gui/screens/inventory/tooltip/ClientTooltipPositioner;II)V"))
+            else:
+                callers.append(("net/minecraft/client/gui/screens/inventory/AbstractContainerScreen", "extractTooltip", None))
             for owner, caller, descriptor in callers:
                 disassembly = target_class(owner)
                 bodies = disassembly.bodies(caller, descriptor) if disassembly else []
                 needles = [needle for method in methods
-                           for needle in callsite_needles("L" + graphics + ";" + method)]
+                           for needle in callsite_needles("L" + entry + ";" + method)]
                 checked += 1
                 if not any(needle in body for needle in needles for body in bodies):
                     problems.append("%s#%s: %s#%s 没有调用翻译入口（旧重载可能仍存在）"

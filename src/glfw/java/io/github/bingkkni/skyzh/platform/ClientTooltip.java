@@ -7,7 +7,7 @@ import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent
 import net.minecraft.client.gui.screens.inventory.tooltip.DefaultTooltipPositioner;
 import net.minecraft.resources.Identifier;
 
-/** Tooltip API shared by 26.1 and 26.2. */
+/** Tooltip API for 26.2. */
 public final class ClientTooltip {
 	public static final String COMPONENT_METHOD = "setTooltipForNextFrame(Lnet/minecraft/client/gui/Font;Ljava/util/List;Ljava/util/Optional;IILnet/minecraft/resources/Identifier;)V";
 	private ClientTooltip() {}

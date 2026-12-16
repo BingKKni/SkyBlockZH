@@ -1,0 +1,18 @@
+plugins {
+	id 'net.fabricmc.fabric-loom'
+	id 'com.gradleup.shadow'
+}
+
+ext {
+	mcVersion = rootProject.mc26_4_version
+	mcRange = rootProject.mc26_4_range
+	modMenuVersion = rootProject.modmenu_26_4_version
+	moulConfigVersion = rootProject.moulconfig_26_4_version
+	versionSourceDirs = ['mc26_4', 'mc26_3']
+	artifactTag = '26.4'
+
+	// Corpus tools run once, on the newest target. Verification runs on every target.
+	primary = true
+}
+
+apply from: rootProject.file('gradle/target.gradle')
