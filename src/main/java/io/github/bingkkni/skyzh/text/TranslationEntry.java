@@ -171,6 +171,7 @@ public final class TranslationEntry {
 	private final Set<Integer> notMobArguments;
 	private final List<ItemReference> itemReferences;
 	private final boolean itemName;
+	private final boolean checkItemCatalog;
 	/**
 	 * The character families of each group's declared {@code example}, so a value cannot swallow a
 	 * value of another kind. Absent for groups whose record wrote no example. @see ValueShape
@@ -208,6 +209,7 @@ public final class TranslationEntry {
 			.map(Map.Entry::getKey).collect(java.util.stream.Collectors.toUnmodifiableSet());
 		this.itemReferences = definition.options().itemReferences();
 		this.itemName = definition.options().itemName();
+		this.checkItemCatalog = this.sourceFile.contains("/GUI_Item/") || this.sourceFile.startsWith("_shared/");
 		this.shapes = shapes;
 		this.continuation = definition.options().continuation();
 		this.layout = definition.options().layout();
@@ -219,11 +221,11 @@ public final class TranslationEntry {
 	}
 
 	/** Shares compiled, immutable structures while retaining this occurrence's diagnostic identity. */
-	TranslationEntry identifiedBy(String id, String sourceFile) {
-		return new TranslationEntry(this, id, sourceFile);
+	TranslationEntry identifiedBy(String id, String sourceFile, boolean checkItemCatalog) {
+		return new TranslationEntry(this, id, sourceFile, checkItemCatalog);
 	}
 
-	private TranslationEntry(TranslationEntry shared, String id, String sourceFile) {
+	private TranslationEntry(TranslationEntry shared, String id, String sourceFile, boolean checkItemCatalog) {
 		this.id = id;
 		this.sourceFile = sourceFile;
 		this.pattern = shared.pattern;
@@ -237,6 +239,7 @@ public final class TranslationEntry {
 		this.notMobArguments = shared.notMobArguments;
 		this.itemReferences = shared.itemReferences;
 		this.itemName = shared.itemName;
+		this.checkItemCatalog = checkItemCatalog;
 		this.shapes = shared.shapes;
 		this.continuation = shared.continuation;
 		this.layout = shared.layout;
@@ -972,8 +975,7 @@ public final class TranslationEntry {
 	public Set<Integer> itemArguments() { return this.itemArguments; }
 
 	public boolean isItemName(StyledText source) {
-		return this.itemName || (this.sourceFile.contains("/GUI_Item/") || this.sourceFile.startsWith("_shared/"))
-			&& ItemNames.canonical(source.canonical()) != null;
+		return this.itemName || this.checkItemCatalog && ItemNames.canonical(source.canonical()) != null;
 	}
 
 	private boolean notMobArgument(int group) {

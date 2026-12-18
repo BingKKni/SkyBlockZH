@@ -410,7 +410,10 @@ public final class TranslationLoader {
 			definitions.put(definition, TranslationEntry.compile(definition));
 		}
 		TranslationEntry shared = definitions.get(definition);
-		return shared == null ? null : shared.identifiedBy(id, relative);
+		// Keep the referring file for diagnostics, but check live names against the catalog
+		// when a hologram, title, etc. reuses a GUI_Item record (including name templates).
+		boolean checkItemCatalog = surface == Surface.ITEM || string(record, "ref").contains("/GUI_Item/");
+		return shared == null ? null : shared.identifiedBy(id, relative, checkItemCatalog);
 	}
 
 	private static List<TranslationEntry.ItemReference> itemReferences(JsonObject source, String relative, Map<String, JsonObject> byReference) {
