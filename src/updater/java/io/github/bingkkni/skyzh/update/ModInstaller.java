@@ -5,6 +5,7 @@ import java.io.InputStream;
 import java.io.OutputStream;
 import java.nio.channels.FileChannel;
 import java.nio.file.AtomicMoveNotSupportedException;
+import java.nio.file.FileSystemException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.StandardCopyOption;
@@ -144,7 +145,22 @@ public final class ModInstaller {
 	private static void write(Path file, Properties properties) throws IOException {
 		Path temporary = file.resolveSibling(file.getFileName() + ".tmp");
 		try (OutputStream output = Files.newOutputStream(temporary)) { properties.store(output, "SkyZH installation state"); }
-		move(temporary, file);
+		// Windows can deny the atomic rename while a reader has the status file open. Retry only
+		// this publication, never the JAR replacement or backup that may have already succeeded.
+		for (int attempt = 0;; attempt++) {
+			try {
+				move(temporary, file);
+				return;
+			} catch (FileSystemException busy) {
+				if (attempt >= 10 || !System.getProperty("os.name", "").startsWith("Windows")
+					|| !Files.isRegularFile(temporary) || !Files.isRegularFile(file) || !Files.isWritable(file)) throw busy;
+				try { Thread.sleep(Math.min(100, 10L << attempt)); }
+				catch (InterruptedException interrupted) {
+					Thread.currentThread().interrupt();
+					throw new IOException("Interrupted while publishing installation status", interrupted);
+				}
+			}
+		}
 	}
 
 	private static void move(Path source, Path target) throws IOException {

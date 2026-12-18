@@ -40,7 +40,10 @@ public final class UpdateHarness {
 			installer(root.resolve("damaged-download"), InstalledChange.NONE, true);
 			installer(root.resolve("removed-install"), InstalledChange.REMOVE, false);
 			// Only Windows refuses to rename over a file that is open; elsewhere there is no wait to observe.
-			if (System.getProperty("os.name").startsWith("Windows")) installer(root.resolve("held-install"), InstalledChange.HOLD, false);
+			if (System.getProperty("os.name").startsWith("Windows")) {
+				installer(root.resolve("held-install"), InstalledChange.HOLD, false);
+				installer(root.resolve("busy-plan"), InstalledChange.READ_PLAN, false);
+			}
 			else System.out.println("  - 跳过 JAR 被占用时的等待（仅 Windows 会锁定已打开的文件）");
 			exitGuard(root);
 		} finally {
@@ -375,7 +378,7 @@ public final class UpdateHarness {
 		}
 	}
 
-	private enum InstalledChange { NONE, REPLACE, REMOVE, HOLD }
+	private enum InstalledChange { NONE, REPLACE, REMOVE, HOLD, READ_PLAN }
 
 	/** A child JVM on this harness's own classpath, passed by argument file because it is long. */
 	private static Process childJvm(Path directory, String name, Class<?> main, String argument) throws Exception {
@@ -421,8 +424,17 @@ public final class UpdateHarness {
 			if (removed) Files.delete(jar);
 			if (corruptDownload) Files.writeString(directory.resolve("mod-update.jar"), "corrupted download");
 			if (held) holder = new java.io.RandomAccessFile(jar.toFile(), "r");
+			if (change == InstalledChange.READ_PLAN)
+				holder = new java.io.RandomAccessFile(directory.resolve("mod-install.properties").toFile(), "r");
 			Files.writeString(directory.resolve("parent.exit"), "exit");
 			check("父 JVM 正常退出 " + scenario, parent.waitFor(10, TimeUnit.SECONDS) && parent.exitValue() == 0);
+			if (change == InstalledChange.READ_PLAN) {
+				// Keep the reader open until the helper tries to publish the final state.
+				waitUntil(() -> Files.exists(directory.resolve("mod-install.properties.tmp"))
+					|| !Files.exists(directory.resolve("installer.ready")), 5_000);
+				Thread.sleep(120);
+				holder.close();
+			}
 			if (held) {
 				waitUntil(() -> {
 					try { return "blocked".equals(ModUpdate.plan(directory).getProperty("status")); }
@@ -446,6 +458,8 @@ public final class UpdateHarness {
 				&& !Files.exists(jar.resolveSibling(jar.getFileName() + ".skyzh-new")));
 			check("备份对应实际被替换的文件 " + scenario, Files.readString(directory.resolve("previous-mod.jar"))
 				.equals(corruptDownload || removed ? "earlier backup" : manualReplacement ? "user replaced mod" : "old installed mod"));
+			if (change == InstalledChange.READ_PLAN) check("短暂读取安装状态后成功写回并清理临时文件",
+				result.getProperty("error") == null && !Files.exists(directory.resolve("mod-install.properties.tmp")));
 			if (held) check("释放后完成安装并清除占用记录", result.getProperty("error") == null);
 			check("安装程序结束时清理就绪标记 " + scenario, true);
 		} finally {
